@@ -1,0 +1,24 @@
+{
+  "name": "Pablo Figueroa Álvarez",
+  "measured": "2026-12-07",
+  "window": {
+    "from": "2026-09-16",
+    "to": "2026-12-07",
+    "days": 82
+  },
+  "prs_merged": 3630,
+  "commits_main": 9028,
+  "ci_runs": 16156,
+  "runners": 23,
+  "machines": 5,
+  "agent_sessions": 7694,
+  "peak_agents": 28,
+  "briefs": 1726,
+  "briefs_peak_day": 121,
+  "notes": 6473,
+  "fleet_scripts": 399,
+  "loc": 608279,
+  "test_files": 1964,
+  "e2e_specs": 84,
+  "email": "pablobfa1999@gmail.com"
+}
