@@ -1,0 +1,10 @@
+# Datos del sitio que no dependen del idioma. Lo lee scripts/build_site.py.
+
+# Dirección pública, terminada en "/". Sale en canonical, hreflang, Open Graph y sitemap.
+# Con un dominio propio: se agrega en el proyecto de Vercel y se cambia aquí.
+url = "https://pablofigueroa.vercel.app/"
+
+github = "https://github.com/pabloalvarez99"
+
+# Repositorio público del kit de la flota. Mientras esté vacío, la página no lo menciona.
+kit_url = "https://github.com/pabloalvarez99/agent-fleet-kit"

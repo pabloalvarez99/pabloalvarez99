@@ -1,0 +1,435 @@
+# Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
+# y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que en.toml.
+
+title = "Pablo Figueroa Álvarez, ingeniero de IA"
+description = "Opero una flota de agentes de Claude Code que construye y mantiene una plataforma de seguridad en producción: {prs} pull requests fusionados en {days} días. Ningún agente aprueba su propio trabajo."
+job = "Ingeniero de IA"
+skip = "Saltar al contenido"
+other = "English"
+nav_label = "Secciones"
+months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+months_long = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+date_short = "{day} {month}"
+date_long = "{day} de {month}"
+date_year = "{day} de {month} de {year}"
+
+[nav]
+numbers = "Cifras"
+round = "La ronda"
+tools = "Herramientas"
+failures = "Fallas"
+product = "Producto"
+contact = "Contacto"
+
+[hero]
+aria = "Una sesión de terminal con seis paneles"
+window = "flota"
+count = "6 paneles"
+replay = "Repetir"
+tagline = "Ingeniero de IA. Sistemas de agentes en producción."
+story = "Opero una flota de agentes de Claude Code que construye y mantiene una plataforma de seguridad en producción: {prs} pull requests fusionados en {days} días. Ningún agente aprueba su propio trabajo."
+status = "busco trabajo en ingeniería de IA"
+stamp = "VERIFY APPROVED"
+strip = "Los paneles de los agentes"
+bar = ["{prs} PR fusionados en {days} días", "{runners} runners en {machines} máquinas", "{sessions} sesiones de agentes"]
+measured = "medido el {measured}"
+caption = "En los paneles, el orquestador lanza un agente para el pull request 4288. El agente lo arregla, abre el pull request y cierra su turno hasta que la CI avise. Otro agente verifica el trabajo y firma el veredicto. La sesión es una ilustración, abreviada, con las herramientas que uso todos los días."
+write = "Escríbeme a {email}"
+profile = "Perfil de GitHub"
+kit = "Kit abierto de la flota"
+
+[panes]
+orq-general = [
+  "$ orq-estado",
+  "  24 paneles   9 PR abiertos   CI 19 de {runners} ocupados",
+  "$ herdr-agente arregla-4288 ~/wt/4288 brief.md",
+  "  arregla-4288   opus xhigh   trabajando",
+  "$ espera-ci 4288 --al-despertar verify",
+  "  turno cerrado, sigue cuando la CI avise",
+]
+arregla-4288 = [
+  "$ wt-new 4288 fix/ronda-sin-senal",
+  "$ heavy npm test -w server",
+  "  1.863 pasaron",
+  "$ gh pr create",
+  "  PR #4288, dueño arregla-4288",
+  "$ espera-ci 4288",
+  "  espera un evento, 0 tokens",
+]
+verify-4288 = [
+  "$ verify-pr 4288",
+  "  unit 1.863 ok   e2e 390px 158 ok   android ok",
+  "  autor arregla-4288, verificador verify-4288",
+  "  registro  unit-test-verified",
+]
+vigia-pr = [
+  "$ vigia-pr  # cada 10 min",
+  "  CI roja, sin dueño  -> arregla-*",
+  "  sin veredicto       -> verify-*",
+  "  PR sin dueño           0",
+  "$ ci-idle-watch",
+  "  runners ociosos        0 de {runners}",
+]
+cerebro = [
+  "$ cb q \"por qué falló la compuerta\"",
+  "  2026-11-24-release  12-16",
+  "$ cb l orquestador/estado -s hoy",
+  "  38 líneas, de {notes} notas",
+  "$ meditate  # cada noche",
+  "  3 lecciones -> 1 lint, 2 hooks",
+]
+
+[numbers]
+h = "Medido el {measured}"
+p = [
+  "Soy ingeniero de IA en Chile. Desde septiembre de 2026 opero una flota de agentes de Claude Code que construye y mantiene SAFEDIPRO, una plataforma para empresas de seguridad física: una app Android para guardias, un centro de mando para supervisores, un portal para residentes y la API que los une.",
+  "Los agentes escriben el código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
+  "El repositorio del producto es privado porque opera un servicio real. Todas estas cifras se midieron en él, y en una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
+]
+chart_title = "Pull requests fusionados por día"
+chart_sub = "{prs} entre el {from_long} y el {to_long}, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
+chart_aria = "Gráfico de barras de pull requests fusionados por día, del {from_long} al {to_long}. {prs} en total. El día con más fusiones fue el {peak_day}, con {peak}."
+peak = "{peak} el {peak_day}, {peak_batch} de un solo plan"
+slider = "Día. Usa las flechas para leer cada día."
+unit = "fusionados"
+unit_one = "fusionado"
+table_summary = "Leer cada día en una tabla"
+table_caption = "Pull requests fusionados por día, una fila por semana"
+week_of = "Semana del"
+total = "Total"
+days = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+cols = ["Cifra", "Qué", "Cómo se contó"]
+
+heat_title = "Sesiones de Claude Code trabajando, hora por hora"
+heat_sub = "Cuatro semanas, del {heat_from} al {heat_to}, en hora de Chile. Cada celda cuenta las sesiones que trabajaron durante esa hora."
+heat_aria = "Mapa de calor de sesiones de Claude Code trabajando en cada hora, del {heat_from} al {heat_to}. Una fila por día y una columna por hora. {heat_active} de las {heat_hours} horas tuvieron sesiones trabajando. La hora con más actividad tuvo {heat_peak}."
+heat_note = "En esas cuatro semanas trabajaron {heat_sessions} sesiones. El {heat_night} % de esa actividad ocurrió entre la medianoche y las 7 de la mañana. En {heat_full} de los 28 días hubo sesiones trabajando las 24 horas. La hora con más actividad tuvo {heat_peak} sesiones."
+heat_legend = "Sesiones en la hora"
+heat_classes = ["ninguna", "1 a 9", "10 a 24", "25 a 39", "40 o más"]
+heat_unit = "sesiones"
+heat_unit_one = "sesión"
+heat_table_summary = "Leer cada hora en una tabla"
+heat_table_caption = "Sesiones de Claude Code trabajando en cada hora, una fila por día"
+day = "Día"
+
+[[numbers.rows]]
+n = "{prs}"
+what = "Pull requests fusionados en {days} días"
+how = "API de GitHub en el repo del producto, desde su primer pull request el 16 de septiembre. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevar a `main` los ya verificados."
+[[numbers.rows]]
+n = "{cycle} h"
+what = "Mediana del tiempo entre abrir un pull request y fusionarlo"
+how = "API de GitHub, sobre los mismos {prs} pull requests. El {day_pct} % se fusionó en menos de un día."
+[[numbers.rows]]
+n = "{commits}"
+what = "Commits en `main`"
+how = "`git rev-list --count origin/main`"
+[[numbers.rows]]
+n = "{ci_runs}"
+what = "Corridas de CI"
+how = "API de GitHub Actions."
+[[numbers.rows]]
+n = "{runners}"
+what = "Runners propios en {machines} máquinas"
+how = "API de runners de Actions. Cuatro PC y un notebook, uno con Windows y WSL, con emuladores de Android."
+[[numbers.rows]]
+n = "{sessions}"
+what = "Sesiones de agentes"
+how = "Transcripciones de Claude Code en la estación de trabajo, que guarda los últimos 30 días."
+[[numbers.rows]]
+n = "{peak_agents}"
+what = "Agentes en una misma foto de auditoría"
+how = "Registro de auditoría de la flota, 18 de octubre."
+[[numbers.rows]]
+n = "{briefs}"
+what = "Briefs escritos para agentes"
+how = "Archivos de brief. El día con más tuvo {briefs_peak}."
+[[numbers.rows]]
+n = "{notes}"
+what = "Notas en la memoria de la flota"
+how = "Notas Markdown del vault."
+
+[[numbers.rows]]
+n = "{lessons}"
+what = "Lecciones que registró la flota"
+how = "Notas de lección en el vault. Una regla que se repite suma a su cuenta en vez de crear otra nota. La más repetida se registró {lesson_top} veces."
+[[numbers.rows]]
+n = "{scripts}"
+what = "Scripts y CLI escritos para la flota"
+how = "Herramientas de orquestación, CI, verificación y memoria. Sin contar respaldos."
+[[numbers.rows]]
+n = "{loc}"
+what = "Líneas de código en `main`"
+how = "TypeScript, Kotlin, SQL, shell, Python y Go. Sin dependencias ni archivos generados."
+[[numbers.rows]]
+n = "{tests}"
+what = "Archivos de prueba"
+how = "Unitarias y de integración, más {e2e} pruebas de punta a punta en Playwright y Maestro."
+
+[round]
+h = "Cómo llega un cambio a producción"
+p = "Cada cambio hace la misma ronda, como un guardia que recorre su turno y marca cada punto de control. Un cambio que se salta un punto no se fusiona, y el agente que lo escribió nunca es el que lo aprueba."
+back = "Una falla encontrada en producción vuelve como un brief con una prueba que falla."
+
+[[round.stops]]
+name = "Brief"
+tool = "brief-lint"
+text = "Corto, y apunta a notas en vez de pegar un prompt largo."
+[[round.stops]]
+name = "Agente"
+tool = "herdr-agente"
+text = "Panel propio, worktree propio. Un solo dueño por PR."
+[[round.stops]]
+name = "Pull request"
+tool = "wip-gate"
+text = "El arreglo llega con la prueba que lo demuestra."
+[[round.stops]]
+name = "CI"
+tool = "heavy, ci-local"
+text = "{runners} runners propios en {machines} máquinas, Android incluido."
+[[round.stops]]
+name = "Verificación"
+tool = "verify-pr"
+text = "Otro agente revisa y firma el veredicto."
+[[round.stops]]
+name = "Tren de fusiones"
+tool = "merge_train"
+text = "Las fusiones entran en orden y main sigue verde."
+[[round.stops]]
+name = "Compuerta de release"
+tool = "release-gate"
+text = "Evidencia por etapa: comando, log y SHA."
+[[round.stops]]
+name = "Producción"
+tool = "verify-scg"
+text = "Android, web y API, manejados como lo hacen los usuarios."
+
+[tools]
+h = "Lo que construí alrededor de los agentes"
+kit = "`herdr-agente`, `vigia-pr`, `espera-ci` y `cb` son de código abierto, con sus pruebas, en [agent-fleet-kit]({kit_url})."
+credits = "La flota también se apoya en trabajo de otros: [Claude Code](https://claude.com/claude-code), [herdr](https://github.com/herdrdev/herdr) para los paneles, [pstack](https://github.com/ericlitman/open-pstack) para las skills de ingeniería y [hyprland-mcp](https://github.com/alderban107/hyprland-mcp) para el control del escritorio."
+
+[[tools.rows]]
+name = "`herdr-agente`"
+text = "Lanza un agente en su propio panel de terminal y su propio worktree de git, con el modelo y el esfuerzo que pide su rol, un brief corto y las reglas del equipo."
+[[tools.rows]]
+name = "`vigia-pr`"
+text = "Cada diez minutos busca pull requests que nadie está llevando. Si la CI está roja, lanza un agente que arregla. Si está verde y falta el veredicto, lanza un verificador."
+[[tools.rows]]
+name = "`espera-ci`"
+text = "Un agente que espera la CI cierra su turno. Cuando la corrida termina, su sesión se reanuda con la caché todavía caliente, así que esperar no gasta tokens."
+[[tools.rows]]
+name = "`verify-pr`"
+text = "Una skill que planifica las comprobaciones a partir del diff (suites unitarias, Playwright a 390 px, el carril de Android, ratchets) y publica un veredicto firmado que lee la política de fusión."
+[[tools.rows]]
+name = "`verify-scg`"
+text = "Una skill que maneja el producto desplegado como lo hacen sus usuarios: las apps web por el Chrome DevTools Protocol y la app del guardia en un emulador de Android por adb. Deja capturas como evidencia."
+[[tools.rows]]
+name = "Tren de fusiones y compuerta de release"
+text = "Las fusiones entran en orden para que `main` siga verde. Un release pasa solo con un archivo de evidencia por etapa."
+[[tools.rows]]
+name = "`ci-local`"
+text = "Lee el workflow de GitHub Actions de un commit y corre sus jobs en mis propias máquinas, para probar un release antes de que llegue a la CI."
+[[tools.rows]]
+name = "`cerebro` y `cb`"
+text = "Un vault de Obsidian como memoria compartida de la flota. Los agentes lo leen con una CLI que devuelve una sección y no el archivo entero, porque cada línea cuesta tokens. Cada noche una pasada destila las bitácoras del día en estado vigente y lecciones."
+[[tools.rows]]
+name = "`pablo-mode`"
+text = "Una skill con mis prioridades, mis límites y las preguntas que los agentes no deben hacerme, para que decidan como yo lo haría y sigan trabajando."
+[[tools.rows]]
+name = "`heavy`"
+text = "Un solo carril para las pruebas pesadas. Vigila la carga, la memoria y la temperatura para que veinte agentes no boten la estación de trabajo."
+[[tools.rows]]
+name = "Asignación de modelos"
+text = "Un script si un script puede hacer el trabajo, un modelo chico si no, y un modelo grande para revisar, diseñar, pagos y producción. Una tabla asigna a cada rol un modelo y un nivel de esfuerzo."
+
+[failures]
+h = "Fallas que se volvieron código"
+p = "Una corrección que doy dos veces deja de ser una frase en un prompt. Pasa a ser un lint, un hook o un script, con su prueba. Cada una de estas cinco está en el código de la flota junto a la fecha de la falla que la produjo."
+kit = "Las dos listas están en el código de [agent-fleet-kit]({kit_url}), junto a sus pruebas."
+limits_h = "Límites, en números"
+limits_p = "Cada límite de la flota es un número en el código, y cada número está ahí porque algo cuesta: tokens, carga de la máquina o mi atención."
+cols = ["Fecha", "Qué falló", "Qué hace el código ahora"]
+
+[[failures.rows]]
+date = "2026-11-16"
+fail = "En cuatro días se juntaron 84 reportes de sesión en la carpeta de runbooks, uno por pull request."
+rule = "`cb` guarda una nota con fecha como sección de la bitácora de ese día. En la carpeta de runbooks quedan solo runbooks."
+
+[[failures.rows]]
+date = "2026-11-25"
+fail = "Dos paneles verificaron el mismo commit con el mismo nombre, y los dos firmaron."
+rule = "`nombre-unico` entrega un nombre que nunca se usó, bajo un candado. A cada verificador se le dice con qué nombre firma su veredicto."
+
+[[failures.rows]]
+date = "2026-11-25"
+fail = "El vigía lanzó unas 20 sesiones de una vez, y la carga de la máquina llegó a 138."
+rule = "`vigia-pr` tiene un cupo por vuelta. Por defecto son dos sesiones."
+
+[[failures.rows]]
+date = "2026-12-03"
+fail = "Un comentario citó «VERIFY CHANGES» en medio de una frase. Devolvió un pull request a un agente de arreglo cada tres horas, y nunca llegó a un verificador."
+rule = "Un veredicto solo cuenta como primera línea de un comentario, sola: `VERIFY APPROVED <sha>`."
+
+[[failures.rows]]
+date = "2026-12-06"
+fail = "Dos lanzamientos escribieron el registro a través del mismo archivo temporal, y se perdió una fila."
+rule = "`herdr-agente` escribe el registro bajo `flock`."
+
+[[failures.limits]]
+name = "25 líneas"
+text = "Lo máximo que puede tener un brief. Lo que todo agente debe saber vive en una sola nota, y un lint marca el brief que la copia."
+
+[[failures.limits]]
+name = "4 verificadores"
+text = "Los que pueden trabajar a la vez antes de que uno nuevo tenga que esperar a que baje la carga."
+
+[[failures.limits]]
+name = "55 minutos, 150.000 tokens"
+text = "Un agente que espera la CI cierra su turno. Su conversación se retoma solo si el último turno tiene menos de 55 minutos y el contexto no pasa de 150.000 tokens, mientras la caché del prompt sigue tibia. Si no, parte una sesión nueva con el resultado en una línea."
+
+[[failures.limits]]
+name = "1.000 tokens"
+text = "El paquete de contexto con que parte una sesión: la ficha del proyecto, su estado, tres decisiones recientes, las cinco lecciones más repetidas y los runbooks. Recorta primero su sección más larga."
+
+[[failures.limits]]
+name = "40 líneas"
+text = "Lo máximo que puede tener una nota de estado. El estado se sobrescribe y la historia se agrega."
+
+[[failures.limits]]
+name = "0,34"
+text = "La similitud desde la que una lección nueva suma a una guardada, medida con BM25 y sin modelo. Sale de un set de pruebas donde 14 paráfrasis deben sumarse y 20 reglas distintas no."
+
+[[failures.limits]]
+name = "2 segundos"
+text = "El tope del hook que pone ese contexto frente al agente. Siempre sale con 0, así que un vault roto nunca detiene una sesión."
+
+[product]
+h = "SAFEDIPRO, el producto"
+p = "Operación en tiempo real para empresas de guardias. El teléfono del guardia tiene tres acciones grandes: ronda, reporte y SOS. Todo lo demás vive en el centro de mando."
+cols = ["Parte", "Para", "Hecho con"]
+agents_h = "Hecho también para agentes"
+agents_p = "Cada comando de `safedipro` es una herramienta generada desde el contrato OpenAPI, así que la terminal, un cliente MCP y la API no pueden desalinearse."
+shell = [
+  "$ safedipro rondas en curso -o tabla   # rondas en curso, como tabla",
+  "$ safedipro incidentes ver <id>        # un incidente con su evidencia fotográfica",
+  "$ safedipro mcp                        # las mismas herramientas por MCP, para Claude Code u otro cliente",
+]
+agents_list = [
+  "Un token de integración abre solo estas herramientas, con su propio alcance y dentro de su propia empresa. Lo hace cumplir el servidor.",
+  "Las respuestas son cortas a propósito: 20 filas y un aviso como «20 de 143», columnas por defecto, sin nulos. Cada línea que lee un agente cuesta tokens.",
+  "Una herramienta que cambia datos muestra lo que haría y solo se ejecuta con `confirmar: true`.",
+  "Ninguna herramienta llega al SOS.",
+  "Hoy tiene 11 herramientas para turnos, rondas, incidentes, sitios y reportes. Aparece una nueva cuando un endpoint se marca `x-agent` en el contrato.",
+]
+assistant_h = "Un asistente dentro del producto"
+assistant_p = "SAFEDIPRO tiene un asistente para supervisores, residentes y guardias, construido sobre la API de Claude. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
+
+[[product.rows]]
+name = "App del guardia"
+who = "Guardias en su puesto o en ronda"
+how = "Android nativo en Kotlin y Jetpack Compose. Puntos de control con QR y NFC, GPS solo durante el turno, sincronización que funciona sin señal."
+[[product.rows]]
+name = "Mando"
+who = "Supervisores y administradores"
+how = "Next.js. Rondas en vivo, la cola de incidentes y SOS, turnos y reportes diarios de actividad."
+[[product.rows]]
+name = "Residente"
+who = "Residentes"
+how = "Next.js, pensado primero para el teléfono. Visitas y encomiendas."
+[[product.rows]]
+name = "API"
+who = "Todas las partes"
+how = "Node y TypeScript sobre PostgreSQL con PostGIS, detrás de un contrato OpenAPI congelado."
+[[product.rows]]
+name = "`safedipro`"
+who = "Personas y agentes"
+how = "La CLI y el servidor MCP propios del producto, en Go y sin dependencias."
+
+[[product.assistant]]
+name = "Los nombres no salen."
+text = "El modelo lee un identificador como h4 donde iría el nombre de un sitio. El servidor repone el nombre en la respuesta, así que los nombres de los clientes nunca llegan al proveedor."
+[[product.assistant]]
+name = "El modelo propone y una persona decide."
+text = "Una escritura llega como una tarjeta con Confirmar y Descartar. Cuando un residente invita a alguien, escribe el nombre del invitado en la tarjeta. El modelo nunca lo ve."
+[[product.assistant]]
+name = "El aislamiento vive en la base de datos."
+text = "Cada transacción del asistente toma un rol restringido de Postgres bajo seguridad a nivel de fila. Si no puede tomar el rol, el asistente queda apagado."
+[[product.assistant]]
+name = "El despliegue tiene tres modos."
+text = "Apagado, sombra y encendido, con un presupuesto por empresa."
+[[product.assistant]]
+name = "Las evaluaciones corren en la CI."
+text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos, más una suite en vivo contra el modelo real."
+
+[public]
+h = "Trabajo público que puedes ejecutar"
+p = "Cinco sistemas de mi escalera de ingeniería de IA, cada uno con la etiqueta `v1.0.0`. Corren sin clave de API, y su CI corre con los secretos de proveedores vacíos."
+also = "También son públicos [pharma-server](https://github.com/pabloalvarez99/pharma-server), un ERP y punto de venta en Rust que funciona sin conexión, y [GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App), captura de geología de terreno en Android, web y escritorio."
+
+[[public.rows]]
+repo = "production-rag"
+text = "Recuperación híbrida (densa, BM25, RRF). Las respuestas citan su evidencia o se niegan a responder."
+[[public.rows]]
+repo = "agentic-rag-research"
+text = "Un agente de investigación que planifica, recupera y critica con un presupuesto de pasos, con trazas."
+[[public.rows]]
+repo = "multi-agent-orchestration"
+text = "Roles explícitos, un presupuesto de traspasos y un modo degradado con tipos."
+[[public.rows]]
+repo = "repomind"
+text = "Preguntas sobre código con fragmentos cortados según el AST y citas `ruta:línea`."
+[[public.rows]]
+repo = "ai-platform"
+text = "Una pasarela con autenticación, límites de tasa, proxy por prefijo y estado agregado."
+
+[work]
+h = "Cómo trabajo"
+list = [
+  "El autor nunca aprueba su propio trabajo. Otro agente lo verifica y firma con su propio nombre.",
+  "Cada pull request tiene un solo dueño. Un vigía le asigna uno cuando falta.",
+  "Los agentes esperan eventos, no temporizadores.",
+  "El trabajo lo hace el ejecutor más barato que pueda hacerlo.",
+  "Una corrección que doy dos veces se vuelve un lint, un hook o un script, no un prompt más largo.",
+  "«Listo» viene con el comando, el log y el commit.",
+]
+
+[ask]
+h = "Pregúntame por"
+list = [
+  "Cómo trabajan {peak_agents} agentes en paralelo sin tocarse los archivos",
+  "Por qué el nombre de un verificador firma su veredicto y nunca se reutiliza",
+  "Qué debe recordar una flota, y cómo lograr que leer esa memoria salga barato",
+  "Cómo responder preguntas sobre clientes sin que sus nombres lleguen al proveedor del modelo",
+  "Cuándo un modelo es la herramienta equivocada y un script de 20 líneas es la correcta",
+  "Cómo mantener ocupada la CI en cinco máquinas sin recalentar ninguna",
+]
+
+[stack]
+h = "Tecnologías"
+[[stack.rows]]
+name = "IA"
+text = "Claude Code, API de Claude, Model Context Protocol, skills y hooks, arenas de diseño con varios modelos"
+[[stack.rows]]
+name = "Lenguajes"
+text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
+[[stack.rows]]
+name = "Producto"
+text = "Express, Postgres con seguridad a nivel de fila, Next.js, Jetpack Compose, Playwright, Maestro"
+[[stack.rows]]
+name = "Infraestructura"
+text = "GitHub Actions en runners propios, Docker, Hetzner, Linux"
+
+[contact]
+h = "Contacto"
+p = "Busco trabajo en ingeniería de IA. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
+github = "Perfil de GitHub"
+
+[footer]
+made = "Medido el {measured}. Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."
+fonts = "Compuesta en iA Writer Quattro e iA Writer Mono, bajo la [SIL Open Font License]({root}fonts/OFL.txt)."
+
+[notfound]
+title = "Página no encontrada"
+p = "Esa dirección no tiene página."
+home = "Ir al inicio"
