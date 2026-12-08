@@ -332,7 +332,7 @@ name = "Prueba en tu máquina"
 text = "`pirca selftest` intenta 30 salidas desde adentro de una jaula e imprime lo que el kernel respondió a cada una."
 [[pirca.rows]]
 name = "Pruebas"
-text = "271. Entre ellas, 450 sesiones al azar comparadas con lo que muestra el kernel, commits interrumpidos a la mitad y fallas sembradas a propósito para ver que la segunda protección aguanta."
+text = "272. Una prueba de modelo compara sesiones al azar con lo que muestra el kernel, 36 en cada corrida y 450 en una corrida larga. Otras interrumpen un commit a la mitad o siembran una falla a propósito para ver que la segunda protección aguanta. La CI las corre en x86-64 y en aarch64, y después `selftest` como usuario y como root."
 [[pirca.rows]]
 name = "Medido"
 text = "Un paso completo cuesta más o menos lo que le cuesta a bubblewrap arrancar un programa: 9,4 ms de CPU contra 8,3 ms, en una máquina ocupada. Buscar el porqué llevó a `pivot_root`, que recorre todas las tareas de la máquina, y a llamarlo una vez en lugar de dos."

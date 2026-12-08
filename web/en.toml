@@ -332,7 +332,7 @@ name = "Proof on your machine"
 text = "`pirca selftest` tries 30 ways out from inside a jail and prints what the kernel answered to each."
 [[pirca.rows]]
 name = "Tests"
-text = "271. Among them 450 random sessions compared with what the kernel shows, commits killed half way, and faults seeded on purpose to see the second guard hold."
+text = "272. A model test compares random sessions with what the kernel shows, 36 on every run and 450 in one long run. Other tests kill a commit half way, or seed a fault on purpose to see the second guard hold. CI runs them on x86-64 and on aarch64, and then `selftest` as a user and as root."
 [[pirca.rows]]
 name = "Measured"
 text = "A whole step costs about what bubblewrap costs to start a program: 9.4 ms of CPU against 8.3 ms, on a busy machine. Finding out why led to `pivot_root`, which visits every task of the machine, and to calling it once instead of twice."

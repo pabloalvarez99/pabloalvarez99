@@ -75,7 +75,7 @@ main moved from step 1 to step 0. A commit would write nothing.
 | The transaction | An append-only journal with a SHA-256 chain. `undo`, `redo`, `goto` and `fork` move heads over sealed layers. `race` runs several attempts at once and keeps the first that passes a test. `replay` runs a step again and says whether it changes the same files. |
 | For agents | Nine tools over MCP. Claude Code with Haiku fixed a failing test with no other tool, and the real directory stayed as it was until a person ran `commit`. |
 | Proof on your machine | `pirca selftest` tries 30 ways out from inside a jail and prints what the kernel answered to each. |
-| Tests | 271. Among them 450 random sessions compared with what the kernel shows, commits killed half way, and faults seeded on purpose to see the second guard hold. |
+| Tests | 272. A model test compares random sessions with what the kernel shows, 36 on every run and 450 in one long run. Other tests kill a commit half way, or seed a fault on purpose to see the second guard hold. CI runs them on x86-64 and on aarch64, and then `selftest` as a user and as root. |
 | Measured | A whole step costs about what bubblewrap costs to start a program: 9.4 ms of CPU against 8.3 ms, on a busy machine. Finding out why led to `pivot_root`, which visits every task of the machine, and to calling it once instead of twice. |
 
 Its [design document](https://github.com/pabloalvarez99/pirca/blob/main/docs/DESIGN.md) records each decision with the measurement or the test behind it, and lists what is still open.
