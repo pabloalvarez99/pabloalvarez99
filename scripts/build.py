@@ -4,26 +4,27 @@
     python3 scripts/build.py
 
 Escribe assets/hero.svg, assets/route-dark.svg y assets/route-light.svg.
-Las fuentes (iA Writer Mono S y Quattro S, licencia SIL OFL) van dentro de cada
-SVG como subconjunto WOFF2, porque GitHub no deja que un SVG cargue recursos externos.
+Las fuentes van dentro de cada SVG como subconjunto WOFF2, porque GitHub no deja que un SVG
+cargue recursos externos. Son subconjuntos de iA Writer Mono S y Quattro S con nombre propio
+(scripts/fuentes.py); su licencia, la SIL OFL, queda en assets/OFL.txt.
 """
 import base64
-import io
 import json
 import pathlib
 from html import escape
 
-from fontTools import subset
 from fontTools.ttLib import TTFont
 
+from fuentes import FONT_DIR, licencia, recorta
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FONT_DIR = pathlib.Path("/usr/share/fonts/ttf-ia-writer")
 FACES = {
     "m": ("iAWriterMonoS-Regular", "PfMono", 400),
     "mb": ("iAWriterMonoS-Bold", "PfMono", 700),
     "q": ("iAWriterQuattroS-Regular", "PfQuattro", 400),
     "qb": ("iAWriterQuattroS-Bold", "PfQuattro", 700),
 }
+NOTICES = []  # avisos de derechos de las fuentes que quedaron dentro de algún SVG
 M = json.loads((ROOT / "metrics.json").read_text())
 
 
@@ -62,23 +63,14 @@ class Svg:
     def font_css(self):
         css = []
         for key, (file, family, weight) in FACES.items():
-            chars = "".join(sorted(self.used[key]))
-            if not chars.strip():
+            chars = {ch for ch in self.used[key] if ch.isprintable()}
+            if not "".join(chars).strip():
                 continue
-            options = subset.Options()
-            options.flavor = "woff2"
-            options.layout_features = ["kern"]
-            font = TTFont(FONT_DIR / f"{file}.ttf")
-            subsetter = subset.Subsetter(options)
-            subsetter.populate(text=chars)
-            subsetter.subset(font)
-            font.flavor = "woff2"
-            buffer = io.BytesIO()
-            font.save(buffer)
-            data = base64.b64encode(buffer.getvalue()).decode()
+            font, notice = recorta(file, chars)
+            NOTICES.append(notice)
             css.append(
                 f"@font-face{{font-family:{family};font-weight:{weight};"
-                f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+                f"src:url(data:font/woff2;base64,{base64.b64encode(font).decode()}) format('woff2')}}"
             )
         return "".join(css)
 
@@ -371,6 +363,7 @@ def main():
     (out / "hero.svg").write_text(hero())
     for theme in THEMES:
         (out / f"route-{theme}.svg").write_text(route(theme))
+    (out / "OFL.txt").write_text(licencia(NOTICES, "these graphics use"))
     for file in sorted(out.glob("*.svg")):
         print(f"{file.relative_to(ROOT)}  {file.stat().st_size / 1024:.0f} KB")
 

@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez, AI engineer. Agent systems in production. I run a fleet of Claude Code agents that builds and operates a security platform in production: 3,630 pull requests merged in 82 days. No agent approves its own work. Open to AI engineering roles.">
+<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez, AI engineer. Agent systems in production. I run a fleet of Claude Code agents that builds and operates a security platform in production: 2,794 pull requests merged in 82 days. No agent approves its own work. Open to AI engineering roles.">
 
 I'm an AI engineer in Chile. Since September 2026 I have run a fleet of Claude Code agents that builds and operates SAFEDIPRO, a platform for physical-security companies: an Android app for guards, a command center for supervisors, a portal for residents and the API behind them.
 
@@ -8,18 +8,22 @@ The product repository is private because it runs a real operation. Every number
 
 I'm open to AI engineering roles. Write to [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com).
 
+This page with its charts, pull requests day by day and agent sessions hour by hour, is at **[pablofigueroa.vercel.app](https://pablofigueroa.vercel.app/)**.
+
 ## Measured on 2026-12-07
 
 | | Count | How it was counted |
 | --- | ---: | --- |
-| Pull requests merged | 3,630&nbsp;in&nbsp;82&nbsp;days | GitHub search `is:pr is:merged` on the product repo, from its first PR on Sep 16. About 44 a day. |
+| Pull requests merged | 2,794&nbsp;in&nbsp;82&nbsp;days | GitHub API on the product repo, from its first PR on Sep 16. About 34 a day. The 836 pull requests that the merge train opened to land verified ones on `main` are not counted. |
+| Median time from opening a pull request to merging it | 7&nbsp;h | GitHub API, over the same 2,794 pull requests. 77% merged within a day. |
 | Commits on `main` | 9,028 | `git rev-list --count origin/main` |
 | CI runs | 16,156 | GitHub Actions API |
 | Self-hosted runners | 23&nbsp;on&nbsp;5&nbsp;machines | Actions runners API. Four PCs and a notebook, one of them Windows with WSL, Android emulators included. |
-| Agent sessions | 7,694 | Claude Code transcripts since Sep 1 |
+| Agent sessions | 7,694 | Claude Code transcripts on the workstation, which keeps the last 30 days |
 | Agents in one audit snapshot | 28 | Fleet audit log, Oct 18 |
 | Briefs written for agents | 1,726 | Brief files. The busiest day had 121. |
-| Notes in the fleet's memory | 6,473 | Markdown notes in the vault |
+| Notes in the fleet's memory | 6,541 | Markdown notes in the vault |
+| Lessons the fleet recorded | 435 | Lesson notes in the vault. A rule that repeats adds to its count instead of making a new note. The most repeated one was recorded 227 times. |
 | Scripts and CLIs written for the fleet | 399 | Orchestration, CI, verification and memory tools. Backups excluded. |
 | Code on `main` | 608,000&nbsp;lines | TypeScript, Kotlin, SQL, shell, Python and Go. Dependencies and build output excluded. |
 | Test files | 1,964 | Unit and integration, plus 84 end-to-end specs in Playwright and Maestro |
@@ -48,6 +52,8 @@ Every change walks the same round, the way a guard walks a patrol and scans each
 | `pablo-mode` | A skill with my priorities, my limits and the questions agents should not ask me, so they decide the way I would and keep going. |
 | `heavy` | One lane for heavy test runs. It watches load, memory and temperature so twenty agents don't take the workstation down. |
 | Model routing | A script if a script can do the job, a small model if not, a large model for review, design, payments and production. A table maps each role to a model and an effort level. |
+
+`herdr-agente`, `vigia-pr`, `espera-ci` and `cb` are open source, with their tests, in **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)**. Its README lists the rules the code enforces, each next to the date of the failure that produced it.
 
 The fleet stands on other people's work too: [Claude Code](https://claude.com/claude-code), [herdr](https://github.com/herdrdev/herdr) for the panes, [pstack](https://github.com/ericlitman/open-pstack) for engineering skills and [hyprland-mcp](https://github.com/alderban107/hyprland-mcp) for desktop control.
 
@@ -137,16 +143,20 @@ Soy Pablo Figueroa Álvarez, ingeniero de IA en Chile. Desde septiembre de 2026 
 
 Los agentes escriben el código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.
 
-- 3.630 pull requests fusionados en 82 días. Ningún agente aprueba su propio trabajo: lo verifica otro.
+- 2.794 pull requests fusionados en 82 días. Ningún agente aprueba su propio trabajo: lo verifica otro.
 - 23 runners propios en 5 máquinas y 16.156 corridas de CI.
-- 7.694 sesiones de agentes, con una memoria compartida de 6.473 notas.
+- 7.694 sesiones de agentes, con una memoria compartida de 6.541 notas y 435 lecciones.
 - 399 scripts y CLI propios para orquestar, verificar y medir el costo.
 - Un asistente dentro del producto, sobre la API de Claude, donde los nombres de los clientes nunca llegan al proveedor del modelo y toda escritura la confirma una persona.
-
 - SAFEDIPRO tiene su propio CLI y servidor MCP, generados desde el contrato OpenAPI, para que también lo operen agentes.
+- `herdr-agente`, `vigia-pr`, `espera-ci` y `cb` son de código abierto, con sus pruebas, en [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit).
 
 El repositorio del producto es privado porque opera un servicio real. Puedo mostrar el código, las herramientas y las transcripciones de los agentes en una entrevista.
 
 Busco trabajo en ingeniería de IA. Escríbeme a [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com).
 
+La página completa, con los gráficos, está en [pablofigueroa.vercel.app/es/](https://pablofigueroa.vercel.app/es/).
+
 </details>
+
+<sub>The graphics are set in PFA Text and PFA Mono, subsets of iA Writer Quattro S and iA Writer Mono S, used under the <a href="assets/OFL.txt">SIL Open Font License</a>.</sub>
