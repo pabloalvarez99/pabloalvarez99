@@ -8,3 +8,6 @@ github = "https://github.com/pabloalvarez99"
 
 # Repositorio público del kit de la flota. Mientras esté vacío, la página no lo menciona.
 kit_url = "https://github.com/pabloalvarez99/agent-fleet-kit"
+
+# Repositorio público de pirca, el shell transaccional para agentes.
+pirca_url = "https://github.com/pabloalvarez99/pirca"

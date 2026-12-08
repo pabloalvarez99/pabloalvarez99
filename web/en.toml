@@ -18,6 +18,7 @@ numbers = "Numbers"
 round = "The round"
 tools = "Tools"
 failures = "Failures"
+pirca = "pirca"
 product = "Product"
 contact = "Contact"
 
@@ -37,6 +38,7 @@ caption = "In the panes, the orchestrator starts an agent for pull request 4288.
 write = "Write to {email}"
 profile = "GitHub profile"
 kit = "Open-source fleet kit"
+pirca = "pirca, a shell for agents"
 
 [panes]
 orq-general = [
@@ -304,6 +306,37 @@ text = "The similarity at which a new lesson adds to a stored one, measured with
 name = "2 seconds"
 text = "The cap on the hook that puts that context in front of an agent. It always exits 0, so a broken vault never stops a session."
 
+[pirca]
+h = "pirca, a transactional shell for agents"
+p = "An agent that runs with every permission can delete what it should not. A sandbox bounds what a command reaches, and what the command did inside the bound is still done. [pirca]({pirca_url}) is open source and covers both halves. Every command runs in a jail that the Linux kernel enforces and leaves a layer that can be read, undone, forked, raced against other attempts and run again. Nothing reaches the real files until `pirca commit`."
+shell = [
+  "$ pirca exec 'rm -rf *; ls | wc -l'",
+  "0",
+  "pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.",
+  "$ pirca undo",
+  "main moved from step 1 to step 0. A commit would write nothing.",
+]
+more = "Its [design document]({pirca_url}/blob/main/docs/DESIGN.md) records each decision with the measurement or the test behind it, and lists what is still open."
+
+[[pirca.rows]]
+name = "The jail"
+text = "User, mount, PID, network, IPC, UTS and cgroup namespaces, a root built on an empty tmpfs, overlayfs, a seccomp filter and Landlock. One Rust binary of 1.4 MB calls them directly, with no dependencies, no daemon and no root."
+[[pirca.rows]]
+name = "The transaction"
+text = "An append-only journal with a SHA-256 chain. `undo`, `redo`, `goto` and `fork` move heads over sealed layers. `race` runs several attempts at once and keeps the first that passes a test. `replay` runs a step again and says whether it changes the same files."
+[[pirca.rows]]
+name = "For agents"
+text = "Nine tools over MCP. Claude Code with Haiku fixed a failing test with no other tool, and the real directory stayed as it was until a person ran `commit`."
+[[pirca.rows]]
+name = "Proof on your machine"
+text = "`pirca selftest` tries 30 ways out from inside a jail and prints what the kernel answered to each."
+[[pirca.rows]]
+name = "Tests"
+text = "271. Among them 450 random sessions compared with what the kernel shows, commits killed half way, and faults seeded on purpose to see the second guard hold."
+[[pirca.rows]]
+name = "Measured"
+text = "A whole step costs about what bubblewrap costs to start a program: 9.4 ms of CPU against 8.3 ms, on a busy machine. Finding out why led to `pivot_root`, which visits every task of the machine, and to calling it once instead of twice."
+
 [product]
 h = "SAFEDIPRO, the product"
 p = "Real-time operations for guard companies. A guard's phone has three big actions: patrol, report and SOS. Everything else lives in the command center."
@@ -364,7 +397,8 @@ text = "Prompt injection, cross-tenant leaks, canary strings and permission snap
 
 [public]
 h = "Public work you can run"
-p = "Five systems from my AI engineering ladder, each tagged `v1.0.0`. They run without an API key, and their CI runs with empty provider secrets."
+first = "[pirca]({pirca_url}), the transactional shell above, and [agent-fleet-kit]({kit_url}), four tools of the fleet with their tests, are the two I would read first."
+p = "Then five systems from my AI engineering ladder, each tagged `v1.0.0`. They run without an API key, and their CI runs with empty provider secrets."
 also = "Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust, and [GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App), field geology capture on Android, web and desktop."
 
 [[public.rows]]
@@ -413,6 +447,9 @@ text = "Claude Code, Claude API, Model Context Protocol, skills and hooks, multi
 [[stack.rows]]
 name = "Languages"
 text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
+[[stack.rows]]
+name = "Systems"
+text = "Linux namespaces, overlayfs, seccomp, Landlock, pseudo terminals"
 [[stack.rows]]
 name = "Product"
 text = "Express, Postgres with row-level security, Next.js, Jetpack Compose, Playwright, Maestro"

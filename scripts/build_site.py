@@ -40,7 +40,7 @@ PANELES = [  # panel, área de la grilla, segundo en que aparece cada línea
     ("vigia-pr", "vig", [0.6, 1.2, 1.5, 1.8, 3.0, 3.5]),
     ("cerebro", "mem", [1.0, 1.8, 2.6, 3.3, 4.2, 4.8]),
 ]
-SECCIONES = ["numbers", "round", "tools", "failures", "product", "contact"]  # las que salen en el menú
+SECCIONES = ["numbers", "round", "tools", "failures", "pirca", "product", "contact"]  # las que salen en el menú
 
 M = json.loads((ROOT / "metrics.json").read_text())
 S = json.loads((ROOT / "data" / "prs-por-dia.json").read_text())
@@ -82,7 +82,7 @@ class Pagina:
             "heat_night": round(sum(v for fila in C["por_hora"] for v in fila[:7]) / sum(horas) * 100),
             "heat_full": sum(all(fila) for fila in C["por_hora"]),
             "name": M["name"], "email": M["email"], "measured": M["measured"], "root": self.raiz,
-            "github": SITIO["github"], "kit_url": SITIO["kit_url"],
+            "github": SITIO["github"], "kit_url": SITIO["kit_url"], "pirca_url": SITIO["pirca_url"],
             "prs": f(M["prs_merged"]), "days": M["window"]["days"], "per_day": round(M["prs_merged"] / M["window"]["days"]),
             "commits": f(M["commits_main"]), "ci_runs": f(M["ci_runs"]), "runners": M["runners"], "machines": M["machines"],
             "sessions": f(M["agent_sessions"]), "peak_agents": M["peak_agents"], "briefs": f(M["briefs"]),
@@ -130,6 +130,7 @@ class Pagina:
             )
         barra = "".join(f"<span>{self.t(segmento)}</span>" for segmento in H["bar"])
         kit = f'<a href="{SITIO["kit_url"]}">{self.t(H["kit"])}</a>' if SITIO["kit_url"] else ""
+        kit += f'<a href="{SITIO["pirca_url"]}">{self.t(H["pirca"])}</a>'
         return f"""<div class="term play" role="group" aria-label="{self.a(H["aria"])}">
 <div class="term-bar"><span class="app">herdr</span><span class="win">{esc(H["window"])}</span><span class="count">{esc(H["count"])}</span><button class="replay" type="button" hidden>{esc(H["replay"])}</button></div>
 <div class="panes">
@@ -273,6 +274,19 @@ class Pagina:
 {self.piezas((esc(f["name"]), self.t(f["text"])) for f in F["limits"])}
 {kit}</section>"""
 
+    def pirca(self):
+        P = self.T["pirca"]
+        sesion = "\n".join(
+            f'<b class="ps">$</b> {esc(linea[2:])}' if linea.startswith("$ ") else f'<span class="out">{esc(linea)}</span>' for linea in P["shell"]
+        )
+        return f"""<section id="pirca" class="wrap">
+<h2>{self.t(P["h"])}</h2>
+<p>{self.t(P["p"])}</p>
+<pre class="shell log">{sesion}</pre>
+{self.piezas((esc(f["name"]), self.t(f["text"])) for f in P["rows"])}
+<p>{self.t(P["more"])}</p>
+</section>"""
+
     def producto(self):
         P = self.T["product"]
         cabeza = "".join(f'<th scope="col">{esc(c)}</th>' for c in P["cols"])
@@ -301,6 +315,7 @@ class Pagina:
         filas = ((f'<a href="{SITIO["github"]}/{f["repo"]}"><code>{f["repo"]}</code></a>', self.t(f["text"])) for f in P["rows"])
         return f"""<section id="public" class="wrap">
 <h2>{self.t(P["h"])}</h2>
+<p>{self.t(P["first"])}</p>
 <p>{self.t(P["p"])}</p>
 {self.piezas(filas)}
 <p>{self.t(P["also"])}</p>
@@ -393,6 +408,7 @@ class Pagina:
 {self.ronda()}
 {self.herramientas()}
 {self.fallas()}
+{self.pirca()}
 {self.producto()}
 {self.publico()}
 {self.cierre()}

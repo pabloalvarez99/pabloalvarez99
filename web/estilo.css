@@ -213,6 +213,8 @@ caption{padding-bottom:8px;text-align:left;font-size:14px;color:var(--muted)}
 .pieces dt{padding-right:28px;font-weight:700}
 .pieces dd{color:var(--soft)}
 .shell{max-width:44rem;margin:18px 0;padding:14px 18px;overflow-x:auto;background:var(--night);border:1px solid var(--t-rule);border-radius:8px;color:var(--t-ink);font:400 13.5px/1.7 var(--mono);white-space:pre-wrap}
+.shell.log{max-width:48rem}
+.shell .out{color:var(--t-muted)}
 .list{max-width:68ch;margin:0 0 14px;padding-left:1.15em}
 .list li{margin:0 0 9px;padding-left:4px}
 .list li::marker{color:var(--muted)}

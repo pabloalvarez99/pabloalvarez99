@@ -57,6 +57,29 @@ Every change walks the same round, the way a guard walks a patrol and scans each
 
 The fleet stands on other people's work too: [Claude Code](https://claude.com/claude-code), [herdr](https://github.com/herdrdev/herdr) for the panes, [pstack](https://github.com/ericlitman/open-pstack) for engineering skills and [hyprland-mcp](https://github.com/alderban107/hyprland-mcp) for desktop control.
 
+## pirca, a transactional shell for agents
+
+An agent that runs with every permission can delete what it should not. A sandbox bounds what a command reaches, and what the command did inside the bound is still done. **[pirca](https://github.com/pabloalvarez99/pirca)** is open source and covers both halves. Every command runs in a jail that the Linux kernel enforces and leaves a layer that can be read, undone, forked, raced against other attempts and run again. Nothing reaches the real files until `pirca commit`.
+
+```console
+$ pirca exec 'rm -rf *; ls | wc -l'
+0
+pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.
+$ pirca undo
+main moved from step 1 to step 0. A commit would write nothing.
+```
+
+| Part | What is there |
+| --- | --- |
+| The jail | User, mount, PID, network, IPC, UTS and cgroup namespaces, a root built on an empty tmpfs, overlayfs, a seccomp filter and Landlock. One Rust binary of 1.4 MB calls them directly, with no dependencies, no daemon and no root. |
+| The transaction | An append-only journal with a SHA-256 chain. `undo`, `redo`, `goto` and `fork` move heads over sealed layers. `race` runs several attempts at once and keeps the first that passes a test. `replay` runs a step again and says whether it changes the same files. |
+| For agents | Nine tools over MCP. Claude Code with Haiku fixed a failing test with no other tool, and the real directory stayed as it was until a person ran `commit`. |
+| Proof on your machine | `pirca selftest` tries 30 ways out from inside a jail and prints what the kernel answered to each. |
+| Tests | 271. Among them 450 random sessions compared with what the kernel shows, commits killed half way, and faults seeded on purpose to see the second guard hold. |
+| Measured | A whole step costs about what bubblewrap costs to start a program: 9.4 ms of CPU against 8.3 ms, on a busy machine. Finding out why led to `pivot_root`, which visits every task of the machine, and to calling it once instead of twice. |
+
+Its [design document](https://github.com/pabloalvarez99/pirca/blob/main/docs/DESIGN.md) records each decision with the measurement or the test behind it, and lists what is still open.
+
 ## SAFEDIPRO, the product
 
 Real-time operations for guard companies. A guard's phone has three big actions: patrol, report and SOS. Everything else lives in the command center.
@@ -97,7 +120,9 @@ SAFEDIPRO has an assistant for supervisors, residents and guards, built on the C
 
 ## Public work you can run
 
-Five systems from my AI engineering ladder, each tagged `v1.0.0`. They run without an API key, and their CI runs with empty provider secrets.
+[pirca](https://github.com/pabloalvarez99/pirca), the transactional shell above, and [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), four tools of the fleet with their tests, are the two I would read first.
+
+Then five systems from my AI engineering ladder, each tagged `v1.0.0`. They run without an API key, and their CI runs with empty provider secrets.
 
 | Repo | What it shows |
 | --- | --- |
@@ -131,6 +156,7 @@ Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), a
 
 - **AI:** Claude Code, Claude API, Model Context Protocol, skills and hooks, multi-model design arenas
 - **Languages:** TypeScript, Kotlin, Go, Python, Rust, SQL, shell
+- **Systems:** Linux namespaces, overlayfs, seccomp, Landlock, pseudo terminals
 - **Product:** Express, Postgres with row-level security, Next.js, Jetpack Compose, Playwright, Maestro
 - **Infrastructure:** GitHub Actions on self-hosted runners, Docker, Hetzner, Linux
 
@@ -150,6 +176,7 @@ Los agentes escriben el código. Mi trabajo es el sistema donde trabajan: cómo 
 - Un asistente dentro del producto, sobre la API de Claude, donde los nombres de los clientes nunca llegan al proveedor del modelo y toda escritura la confirma una persona.
 - SAFEDIPRO tiene su propio CLI y servidor MCP, generados desde el contrato OpenAPI, para que también lo operen agentes.
 - `herdr-agente`, `vigia-pr`, `espera-ci` y `cb` son de código abierto, con sus pruebas, en [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit).
+- [pirca](https://github.com/pabloalvarez99/pirca), de código abierto, es un shell transaccional para agentes. Cada comando corre en una jaula que el kernel de Linux hace cumplir y deja una capa que se puede leer, deshacer, bifurcar y volver a correr. Nada toca los archivos reales hasta `pirca commit`. Un binario de Rust de 1,4 MB sin dependencias, con 271 pruebas.
 
 El repositorio del producto es privado porque opera un servicio real. Puedo mostrar el código, las herramientas y las transcripciones de los agentes en una entrevista.
 

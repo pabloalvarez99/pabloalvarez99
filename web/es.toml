@@ -18,6 +18,7 @@ numbers = "Cifras"
 round = "La ronda"
 tools = "Herramientas"
 failures = "Fallas"
+pirca = "pirca"
 product = "Producto"
 contact = "Contacto"
 
@@ -37,6 +38,7 @@ caption = "En los paneles, el orquestador lanza un agente para el pull request 4
 write = "Escríbeme a {email}"
 profile = "Perfil de GitHub"
 kit = "Kit abierto de la flota"
+pirca = "pirca, un shell para agentes"
 
 [panes]
 orq-general = [
@@ -304,6 +306,37 @@ text = "La similitud desde la que una lección nueva suma a una guardada, medida
 name = "2 segundos"
 text = "El tope del hook que pone ese contexto frente al agente. Siempre sale con 0, así que un vault roto nunca detiene una sesión."
 
+[pirca]
+h = "pirca, un shell transaccional para agentes"
+p = "Un agente que corre con todos los permisos puede borrar lo que no debe. Un sandbox limita lo que un comando alcanza, pero lo que el comando hizo dentro del límite queda hecho. [pirca]({pirca_url}) es de código abierto y cubre las dos mitades. Cada comando corre en una jaula que el kernel de Linux hace cumplir y deja una capa que se puede leer, deshacer, bifurcar, poner a competir con otros intentos y volver a correr. Nada toca los archivos reales hasta `pirca commit`."
+shell = [
+  "$ pirca exec 'rm -rf *; ls | wc -l'",
+  "0",
+  "pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.",
+  "$ pirca undo",
+  "main moved from step 1 to step 0. A commit would write nothing.",
+]
+more = "Su [documento de diseño]({pirca_url}/blob/main/docs/DESIGN.md), en inglés, registra cada decisión con la medición o la prueba que la respalda, y lista lo que sigue abierto."
+
+[[pirca.rows]]
+name = "La jaula"
+text = "Namespaces de usuario, montajes, PID, red, IPC, UTS y cgroup, una raíz armada sobre un tmpfs vacío, overlayfs, un filtro seccomp y Landlock. Los llama directamente un solo binario de Rust de 1,4 MB, sin dependencias, sin demonio y sin root."
+[[pirca.rows]]
+name = "La transacción"
+text = "Un diario que solo crece, con una cadena SHA-256. `undo`, `redo`, `goto` y `fork` mueven cabezas sobre capas selladas. `race` corre varios intentos a la vez y se queda con el primero que pasa una prueba. `replay` vuelve a correr un paso y dice si cambia los mismos archivos."
+[[pirca.rows]]
+name = "Para agentes"
+text = "Nueve herramientas por MCP. Claude Code con Haiku arregló una prueba que fallaba sin ninguna otra herramienta, y el directorio real quedó como estaba hasta que una persona corrió `commit`."
+[[pirca.rows]]
+name = "Prueba en tu máquina"
+text = "`pirca selftest` intenta 30 salidas desde adentro de una jaula e imprime lo que el kernel respondió a cada una."
+[[pirca.rows]]
+name = "Pruebas"
+text = "271. Entre ellas, 450 sesiones al azar comparadas con lo que muestra el kernel, commits interrumpidos a la mitad y fallas sembradas a propósito para ver que la segunda protección aguanta."
+[[pirca.rows]]
+name = "Medido"
+text = "Un paso completo cuesta más o menos lo que le cuesta a bubblewrap arrancar un programa: 9,4 ms de CPU contra 8,3 ms, en una máquina ocupada. Buscar el porqué llevó a `pivot_root`, que recorre todas las tareas de la máquina, y a llamarlo una vez en lugar de dos."
+
 [product]
 h = "SAFEDIPRO, el producto"
 p = "Operación en tiempo real para empresas de guardias. El teléfono del guardia tiene tres acciones grandes: ronda, reporte y SOS. Todo lo demás vive en el centro de mando."
@@ -364,7 +397,8 @@ text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de 
 
 [public]
 h = "Trabajo público que puedes ejecutar"
-p = "Cinco sistemas de mi escalera de ingeniería de IA, cada uno con la etiqueta `v1.0.0`. Corren sin clave de API, y su CI corre con los secretos de proveedores vacíos."
+first = "[pirca]({pirca_url}), el shell transaccional de más arriba, y [agent-fleet-kit]({kit_url}), cuatro herramientas de la flota con sus pruebas, son los dos que yo leería primero."
+p = "Después, cinco sistemas de mi escalera de ingeniería de IA, cada uno con la etiqueta `v1.0.0`. Corren sin clave de API, y su CI corre con los secretos de proveedores vacíos."
 also = "También son públicos [pharma-server](https://github.com/pabloalvarez99/pharma-server), un ERP y punto de venta en Rust que funciona sin conexión, y [GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App), captura de geología de terreno en Android, web y escritorio."
 
 [[public.rows]]
@@ -413,6 +447,9 @@ text = "Claude Code, API de Claude, Model Context Protocol, skills y hooks, aren
 [[stack.rows]]
 name = "Lenguajes"
 text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
+[[stack.rows]]
+name = "Sistemas"
+text = "Namespaces de Linux, overlayfs, seccomp, Landlock, pseudoterminales"
 [[stack.rows]]
 name = "Producto"
 text = "Express, Postgres con seguridad a nivel de fila, Next.js, Jetpack Compose, Playwright, Maestro"
