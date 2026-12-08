@@ -24,7 +24,6 @@
     return `${format.format(day)}: ${count} ${count === '1' ? unitOne : unit}`;
   };
   const clamp = (i) => Math.max(0, Math.min(days.length - 1, i));
-  const margin = parseFloat(getComputedStyle(bars.parentElement).marginLeft);
   let current = -1;
   const select = (i) => {
     if (current >= 0) days[current].classList.remove('on');
@@ -35,6 +34,7 @@
     bar.classList.add('on');
     tip.textContent = describe(i);
     const half = tip.offsetWidth / 2;
+    const margin = parseFloat(getComputedStyle(bars.parentElement).marginLeft);
     tip.style.left = `${Math.max(half - margin, Math.min(bars.offsetWidth - half, bar.offsetLeft + bar.offsetWidth / 2))}px`;
     bars.setAttribute('aria-valuenow', i);
     bars.setAttribute('aria-valuetext', describe(i));

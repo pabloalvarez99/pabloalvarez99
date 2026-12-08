@@ -457,6 +457,7 @@ def servidor(paginas):
     })
     politica = "; ".join([
         "default-src 'none'", "script-src " + " ".join(huellas), "style-src 'unsafe-inline'", "font-src 'self'", "img-src 'self'",
+        "connect-src 'self'",
         "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'",
     ])
     return {
