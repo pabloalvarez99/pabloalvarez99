@@ -249,13 +249,15 @@ footer p{max-width:none;margin:0 0 4px}
   .pieces dd{padding-top:2px;border:0}
 }
 
-/* En papel: siempre los tonos claros, el estado final de la terminal y los rellenos tal como se ven en pantalla. */
+/* En papel: siempre los tonos claros, los rellenos tal como se ven en pantalla, y de la terminal solo la presentación:
+   los paneles de los agentes son la animación de la pantalla. */
 @media print{
   @page{margin:9mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .skip,.top nav,.top>a[hreflang],.replay,.tip,details{display:none}
-  .term,.plot,.heat,.loop,.shell,.tbl tr,.pieces dt,.pieces dd,.list li{break-inside:avoid}
+  .skip,.top nav,.top>a[hreflang],.tip,details,.term-bar,.strip,.cap{display:none}
+  .panes{display:block}
+  .term,.chart,.shell,.tbl tr,.pieces dt,.pieces dd,.list li{break-inside:avoid}
   h2,h3,.pieces dt{break-after:avoid}
   main>section{padding-top:40px}
 }
