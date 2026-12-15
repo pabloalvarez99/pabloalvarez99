@@ -40,7 +40,7 @@ PANELES = [  # panel, área de la grilla, segundo en que aparece cada línea
     ("vigia-pr", "vig", [0.6, 1.2, 1.5, 1.8, 3.0, 3.5]),
     ("cerebro", "mem", [1.0, 1.8, 2.6, 3.3, 4.2, 4.8]),
 ]
-SECCIONES = ["numbers", "round", "tools", "failures", "pirca", "product", "contact"]  # las que salen en el menú
+SECCIONES = ["public", "numbers", "round", "tools", "pirca", "product", "contact"]  # las que salen en el menú
 
 M = json.loads((ROOT / "metrics.json").read_text())
 S = json.loads((ROOT / "data" / "prs-por-dia.json").read_text())
@@ -129,8 +129,6 @@ class Pagina:
                 f'<pre class="tty">{"".join(self.linea(s, l) for s, l in zip(tiempos, lineas))}</pre>{sello}</div>'
             )
         barra = "".join(f"<span>{self.t(segmento)}</span>" for segmento in H["bar"])
-        kit = f'<a href="{SITIO["kit_url"]}">{self.t(H["kit"])}</a>' if SITIO["kit_url"] else ""
-        kit += f'<a href="{SITIO["pirca_url"]}">{self.t(H["pirca"])}</a>'
         return f"""<div class="term play" role="group" aria-label="{self.a(H["aria"])}">
 <div class="term-bar"><span class="app">herdr</span><span class="win">{esc(H["window"])}</span><span class="count">{esc(H["count"])}</span><button class="replay" type="button" hidden>{esc(H["replay"])}</button></div>
 <div class="panes">
@@ -139,6 +137,7 @@ class Pagina:
 <h1>{esc(M["name"])}</h1>
 <p class="tag">{self.t(H["tagline"])}</p>
 <p class="story">{self.t(H["story"])}</p>
+<p class="links"><a href="mailto:{M["email"]}">{self.t(H["write"])}</a>{self.enlaces(H, H["profile"])}</p>
 <pre class="tty last"><span class="l c"><b class="ps">$</b> status</span><span class="l o">  {self.t(H["status"])}<span class="cursor"></span></span></pre>
 </div>
 <div class="strip" role="group" aria-label="{self.a(H["strip"])}">
@@ -147,8 +146,21 @@ class Pagina:
 </div>
 <div class="status"><span class="name">{esc(H["window"])}</span>{barra}<span class="when">{self.t(H["measured"])}</span></div>
 </div>
-<p class="cap">{self.t(H["caption"])}</p>
-<p class="links"><a href="mailto:{M["email"]}">{self.t(H["write"])}</a><a href="{SITIO["github"]}">{self.t(H["profile"])}</a>{kit}</p>"""
+<p class="cap">{self.t(H["caption"])}</p>"""
+
+    def enlaces(self, textos, github):
+        """CV, LinkedIn y GitHub, en el orden en que los busca un reclutador."""
+        return (
+            f'<a href="{self.raiz}{SITIO["cv"]}">{self.t(textos["cv"])}</a>'
+            f'<a href="{SITIO["linkedin"]}">{self.t(textos["linkedin"])}</a><a href="{SITIO["github"]}">{self.t(github)}</a>'
+        )
+
+    def resumen(self):
+        A = self.T["about"]
+        return f"""<section id="about" class="wrap">
+<h2>{self.t(A["h"])}</h2>
+{self.piezas((esc(f["name"]), self.t(f["text"])) for f in A["rows"])}
+</section>"""
 
     # ---------------------------------------------------------------- cifras
 
@@ -315,7 +327,6 @@ class Pagina:
         filas = ((f'<a href="{SITIO["github"]}/{f["repo"]}"><code>{f["repo"]}</code></a>', self.t(f["text"])) for f in P["rows"])
         return f"""<section id="public" class="wrap">
 <h2>{self.t(P["h"])}</h2>
-<p>{self.t(P["first"])}</p>
 <p>{self.t(P["p"])}</p>
 {self.piezas(filas)}
 <p>{self.t(P["also"])}</p>
@@ -335,7 +346,7 @@ class Pagina:
 <h2>{self.t(T["contact"]["h"])}</h2>
 <p>{self.t(T["contact"]["p"])}</p>
 <p><a class="mail" href="mailto:{M["email"]}">{M["email"]}</a></p>
-<p><a href="{SITIO["github"]}">{self.t(T["contact"]["github"])}</a></p>
+<p class="links">{self.enlaces(T["contact"], T["contact"]["github"])}</p>
 </section>"""
 
     # ---------------------------------------------------------------- página
@@ -359,8 +370,12 @@ class Pagina:
                 )
         persona = {
             "@context": "https://schema.org", "@type": "Person", "name": M["name"], "jobTitle": T["job"],
-            "description": T["description"].format_map(self.V), "sameAs": [SITIO["github"]],
-            "address": {"@type": "PostalAddress", "addressCountry": "CL"},
+            "description": T["description"].format_map(self.V), "sameAs": [SITIO["github"], SITIO["linkedin"]],
+            "address": {"@type": "PostalAddress", "addressLocality": "Coquimbo", "addressCountry": "CL"},
+            "worksFor": {"@type": "Organization", "name": "Safety Circle"},
+            "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidad Católica del Norte"},
+            "knowsLanguage": ["es", "en"],
+            "knowsAbout": ["LLM agents", "Retrieval-augmented generation", "Model Context Protocol", "DevOps", "CI/CD", "Docker", "Platform engineering"],
         }
         if url:
             persona["url"] = url + propia
@@ -404,13 +419,14 @@ class Pagina:
 <section class="hero wrap">
 {self.terminal()}
 </section>
+{self.resumen()}
+{self.publico()}
 {self.cifras()}
 {self.ronda()}
 {self.herramientas()}
 {self.fallas()}
 {self.pirca()}
 {self.producto()}
-{self.publico()}
 {self.cierre()}
 </main>
 <footer class="wrap"><div><p>{self.t(pie["made"])}</p><p>{self.t(pie["fonts"])}</p></div></footer>
@@ -556,6 +572,9 @@ def main():
     for destino, pagina in salida.items():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(sella(pagina, nombres))
+    cv = OUT / SITIO["cv"]
+    cv.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(WEB / SITIO["cv"], cv)
     (OUT / "vercel.json").write_text(json.dumps(servidor(salida.values()), indent=2) + "\n")
     (OUT / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0F1B2D"/>'

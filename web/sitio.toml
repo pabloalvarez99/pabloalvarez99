@@ -5,6 +5,10 @@
 url = "https://pablofigueroa.vercel.app/"
 
 github = "https://github.com/pabloalvarez99"
+linkedin = "https://www.linkedin.com/in/pablo-figueroa-alvarez"
+
+# CV público, en web/cv/. Es una copia sin teléfono: no poner aquí la versión que se envía a empresas.
+cv = "cv/Pablo-Figueroa-Alvarez-CV.pdf"
 
 # Repositorio público del kit de la flota. Mientras esté vacío, la página no lo menciona.
 kit_url = "https://github.com/pabloalvarez99/agent-fleet-kit"

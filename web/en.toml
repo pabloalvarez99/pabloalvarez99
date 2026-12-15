@@ -1,9 +1,9 @@
 # Texto de la página en inglés. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que es.toml.
 
-title = "Pablo Figueroa Álvarez, AI engineer"
-description = "I run a fleet of Claude Code agents that builds and operates a security platform in production: {prs} pull requests merged in {days} days. No agent approves its own work."
-job = "AI engineer"
+title = "Pablo Figueroa Álvarez, AI Engineer, DevOps and platform"
+description = "AI Engineer in Chile. LLM agents and an AI assistant in production, plus the CI/CD, Docker and cloud infrastructure they run on. Projects, CV and contact."
+job = "AI Engineer"
 skip = "Skip to content"
 other = "Español"
 nav_label = "Sections"
@@ -14,10 +14,10 @@ date_long = "{month} {day}"
 date_year = "{month} {day}, {year}"
 
 [nav]
+public = "Projects"
 numbers = "Numbers"
 round = "The round"
 tools = "Tools"
-failures = "Failures"
 pirca = "pirca"
 product = "Product"
 contact = "Contact"
@@ -25,20 +25,20 @@ contact = "Contact"
 [hero]
 aria = "A terminal session with six panes"
 window = "fleet"
-count = "6 panes"
+count = "illustrated session"
 replay = "Replay"
-tagline = "AI engineer. Agent systems in production."
-story = "I run a fleet of Claude Code agents that builds and operates a security platform in production: {prs} pull requests merged in {days} days. No agent approves its own work."
-status = "open to AI engineering roles"
+tagline = "AI Engineer. Also DevOps and platform."
+story = "I built and run the AI assistant of a live SaaS product, the fleet of coding agents that ships it ({prs} pull requests merged in {days} days), and the CI/CD and servers it runs on."
+status = "open to AI and platform roles"
 stamp = "VERIFY APPROVED"
 strip = "The agents' panes"
 bar = ["{prs} PRs merged in {days} days", "{runners} runners on {machines} machines", "{sessions} agent sessions"]
 measured = "measured {measured}"
 caption = "In the panes, the orchestrator starts an agent for pull request 4288. The agent fixes it, opens the pull request and ends its turn until CI reports. A different agent verifies the work and signs the verdict. The session is an illustration, shortened, with the tools I use every day."
 write = "Write to {email}"
-profile = "GitHub profile"
-kit = "Open-source fleet kit"
-pirca = "pirca, a shell for agents"
+profile = "GitHub"
+linkedin = "LinkedIn"
+cv = "CV (PDF)"
 
 [panes]
 orq-general = [
@@ -81,12 +81,36 @@ cerebro = [
   "  3 lessons -> 1 lint, 2 hooks",
 ]
 
+[about]
+h = "At a glance"
+[[about.rows]]
+name = "Role"
+text = "AI Engineer: LLM agents, tool use, MCP servers, RAG and evals. Also DevOps and platform engineering."
+[[about.rows]]
+name = "Now"
+text = "AI & Infrastructure Engineer at Safety Circle, the company behind SAFEDIPRO, since September 2026."
+[[about.rows]]
+name = "In production"
+text = "The product's [AI assistant](#product), its CI/CD, and cloud deploys that are checked before and after, with a verified backup and automatic rollback."
+[[about.rows]]
+name = "Experience"
+text = "LLM and agents since 2023. Docker, CI/CD and Linux for more than 4 years. Python, SQL, AWS and Google Cloud since 2018."
+[[about.rows]]
+name = "Languages"
+text = "Spanish, native. English, native/bilingual (C2)."
+[[about.rows]]
+name = "Location"
+text = "Coquimbo, Chile."
+[[about.rows]]
+name = "Education"
+text = "Information Technology Engineering, Universidad Católica del Norte. 4th year, in progress."
+
 [numbers]
 h = "Measured on {measured}"
 p = [
-  "I'm an AI engineer in Chile. Since September 2026 I have run a fleet of Claude Code agents that builds and operates SAFEDIPRO, a platform for physical-security companies: an Android app for guards, a command center for supervisors, a portal for residents and the API behind them.",
-  "The agents write the code. My work is the system they work inside: how a task is briefed, who owns it, who checks it, what the fleet remembers and what it costs.",
-  "The product repository is private because it runs a real operation. Every number here was measured on it, and I can walk through the code, the tooling and the agent transcripts in an interview.",
+  "Since September 2026 I have run a fleet of Claude Code agents that builds and operates SAFEDIPRO, a platform for physical-security companies: an Android app for guards, a command center for supervisors, a portal for residents and the API behind them.",
+  "The agents write most of the code. My work is the system they work inside: how a task is briefed, who owns it, who checks it, what the fleet remembers and what it costs.",
+  "The product's code is private because it runs a real operation. I can walk through the code, the tooling and the agent transcripts in an interview.",
 ]
 chart_title = "Pull requests merged per day"
 chart_sub = "{prs} between {from_long} and {to_long}, about {per_day} a day. The {prs_train} pull requests that the merge train opened to land them are not counted."
@@ -170,7 +194,7 @@ how = "Unit and integration, plus {e2e} end-to-end specs in Playwright and Maest
 
 [round]
 h = "How a change reaches production"
-p = "Every change walks the same round, the way a guard walks a patrol and scans each tag. A change that skips a checkpoint does not merge, and the agent that wrote it is never the one that approves it."
+p = "Every change walks the same round, the way a guard walks a patrol and scans each tag. A change that skips a checkpoint goes no further, and the agent that wrote it is never the one that approves it."
 back = "A failure found in production comes back as a brief with a failing test."
 
 [[round.stops]]
@@ -353,7 +377,7 @@ agents_list = [
   "Answers are short on purpose: 20 rows and a notice such as \"20 of 143\", default columns, no nulls. Every line an agent reads costs tokens.",
   "A tool that changes data shows what it would do and runs only with `confirmar: true`.",
   "No tool can reach SOS.",
-  "Today it has 11 tools for shifts, rounds, incidents, sites and reports. A new one appears when an endpoint is tagged `x-agent` in the contract.",
+  "The tools cover shifts, rounds, incidents, sites and reports. A new one appears when an endpoint is tagged `x-agent` in the contract.",
 ]
 assistant_h = "An assistant inside the product"
 assistant_p = "SAFEDIPRO has an assistant for supervisors, residents and guards, built on the Claude API. Its design came out of an arena: four candidate designs from three model families, merged into one contract before any code."
@@ -396,11 +420,16 @@ name = "Evals run in CI."
 text = "Prompt injection, cross-tenant leaks, canary strings and permission snapshots, plus a live suite against the real model."
 
 [public]
-h = "Public work you can run"
-first = "[pirca]({pirca_url}), the transactional shell above, and [agent-fleet-kit]({kit_url}), four tools of the fleet with their tests, are the two I would read first."
-p = "Then five systems from my AI engineering ladder, each tagged `v1.0.0`. They run without an API key, and their CI runs with empty provider secrets."
-also = "Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust, and [GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App), field geology capture on Android, web and desktop."
+h = "Projects you can read and run"
+p = "All of them are public. The five Python systems run offline by default, with deterministic components and no LLM call. They show retrieval, control flow and evals, not model quality."
+also = "Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust, with a proprietary license."
 
+[[public.rows]]
+repo = "pirca"
+text = "A transactional shell for AI agents, in Rust. Every command runs in a jail the Linux kernel enforces, and nothing reaches your files until you commit. [How it works](#pirca)."
+[[public.rows]]
+repo = "agent-fleet-kit"
+text = "The tools that launch, assign, watch and resume a fleet of Claude Code agents, with their tests. Bash, Python and SQLite. [What each one does](#tools)."
 [[public.rows]]
 repo = "production-rag"
 text = "Hybrid retrieval (dense, BM25, RRF). Answers cite their evidence or refuse."
@@ -443,7 +472,7 @@ list = [
 h = "Stack"
 [[stack.rows]]
 name = "AI"
-text = "Claude Code, Claude API, Model Context Protocol, skills and hooks, multi-model design arenas"
+text = "Claude API with tool use, Model Context Protocol, RAG, evals in CI, Claude Code, multi-agent orchestration"
 [[stack.rows]]
 name = "Languages"
 text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
@@ -455,12 +484,14 @@ name = "Product"
 text = "Express, Postgres with row-level security, Next.js, Jetpack Compose, Playwright, Maestro"
 [[stack.rows]]
 name = "Infrastructure"
-text = "GitHub Actions on self-hosted runners, Docker, Hetzner, Linux"
+text = "Docker, GitHub Actions on self-hosted runners, Linux, Hetzner, Google Cloud, AWS, Vercel"
 
 [contact]
 h = "Contact"
-p = "I'm open to AI engineering roles. In an interview I can walk through the code, the tooling and the agent transcripts."
-github = "GitHub profile"
+p = "I'm open to AI engineering roles, and to DevOps and platform roles. In an interview I can walk through the code, the tooling and the agent transcripts."
+github = "GitHub"
+linkedin = "LinkedIn"
+cv = "CV (PDF)"
 
 [footer]
 made = "Measured on {measured}. This page and my GitHub profile are generated from the same metrics file."

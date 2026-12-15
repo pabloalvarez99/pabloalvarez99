@@ -1,9 +1,9 @@
 # Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que en.toml.
 
-title = "Pablo Figueroa Álvarez, ingeniero de IA"
-description = "Opero una flota de agentes de Claude Code que construye y mantiene una plataforma de seguridad en producción: {prs} pull requests fusionados en {days} días. Ningún agente aprueba su propio trabajo."
-job = "Ingeniero de IA"
+title = "Pablo Figueroa Álvarez, AI Engineer, DevOps y plataforma"
+description = "AI Engineer en Chile. Agentes LLM y un asistente de IA en producción, más el CI/CD, Docker y la infraestructura en la nube donde corren. Proyectos, CV y contacto."
+job = "AI Engineer"
 skip = "Saltar al contenido"
 other = "English"
 nav_label = "Secciones"
@@ -14,10 +14,10 @@ date_long = "{day} de {month}"
 date_year = "{day} de {month} de {year}"
 
 [nav]
+public = "Proyectos"
 numbers = "Cifras"
 round = "La ronda"
 tools = "Herramientas"
-failures = "Fallas"
 pirca = "pirca"
 product = "Producto"
 contact = "Contacto"
@@ -25,20 +25,20 @@ contact = "Contacto"
 [hero]
 aria = "Una sesión de terminal con seis paneles"
 window = "flota"
-count = "6 paneles"
+count = "sesión ilustrativa"
 replay = "Repetir"
-tagline = "Ingeniero de IA. Sistemas de agentes en producción."
-story = "Opero una flota de agentes de Claude Code que construye y mantiene una plataforma de seguridad en producción: {prs} pull requests fusionados en {days} días. Ningún agente aprueba su propio trabajo."
-status = "busco trabajo en ingeniería de IA"
+tagline = "AI Engineer. También DevOps y plataforma."
+story = "Construí y opero el asistente de IA de un producto SaaS en producción, la flota de agentes que lo programa ({prs} pull requests fusionados en {days} días) y el CI/CD y los servidores donde corre."
+status = "busco trabajo en IA y plataforma"
 stamp = "VERIFY APPROVED"
 strip = "Los paneles de los agentes"
 bar = ["{prs} PR fusionados en {days} días", "{runners} runners en {machines} máquinas", "{sessions} sesiones de agentes"]
 measured = "medido el {measured}"
 caption = "En los paneles, el orquestador lanza un agente para el pull request 4288. El agente lo arregla, abre el pull request y cierra su turno hasta que la CI avise. Otro agente verifica el trabajo y firma el veredicto. La sesión es una ilustración, abreviada, con las herramientas que uso todos los días."
 write = "Escríbeme a {email}"
-profile = "Perfil de GitHub"
-kit = "Kit abierto de la flota"
-pirca = "pirca, un shell para agentes"
+profile = "GitHub"
+linkedin = "LinkedIn"
+cv = "CV en inglés (PDF)"
 
 [panes]
 orq-general = [
@@ -81,12 +81,36 @@ cerebro = [
   "  3 lecciones -> 1 lint, 2 hooks",
 ]
 
+[about]
+h = "En resumen"
+[[about.rows]]
+name = "Cargo"
+text = "AI Engineer: agentes LLM, tool use, servidores MCP, RAG y evaluaciones. También DevOps y plataforma."
+[[about.rows]]
+name = "Hoy"
+text = "AI & Infrastructure Engineer en Safety Circle, la empresa de SAFEDIPRO, desde septiembre de 2026."
+[[about.rows]]
+name = "En producción"
+text = "El [asistente de IA](#product) del producto, su CI/CD y despliegues en la nube con comprobaciones antes y después, respaldo verificado y rollback automático."
+[[about.rows]]
+name = "Experiencia"
+text = "LLM y agentes desde 2023. Docker, CI/CD y Linux por más de 4 años. Python, SQL, AWS y Google Cloud desde 2018."
+[[about.rows]]
+name = "Idiomas"
+text = "Español nativo. Inglés nativo/bilingüe (C2)."
+[[about.rows]]
+name = "Ubicación"
+text = "Coquimbo, Chile."
+[[about.rows]]
+name = "Estudios"
+text = "Ingeniería en Tecnologías de la Información, Universidad Católica del Norte. 4° año, en curso."
+
 [numbers]
 h = "Medido el {measured}"
 p = [
-  "Soy ingeniero de IA en Chile. Desde septiembre de 2026 opero una flota de agentes de Claude Code que construye y mantiene SAFEDIPRO, una plataforma para empresas de seguridad física: una app Android para guardias, un centro de mando para supervisores, un portal para residentes y la API que los une.",
-  "Los agentes escriben el código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
-  "El repositorio del producto es privado porque opera un servicio real. Todas estas cifras se midieron en él, y en una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
+  "Desde septiembre de 2026 opero una flota de agentes de Claude Code que construye y mantiene SAFEDIPRO, una plataforma para empresas de seguridad física: una app Android para guardias, un centro de mando para supervisores, un portal para residentes y la API que los une.",
+  "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
+  "El código del producto es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
 ]
 chart_title = "Pull requests fusionados por día"
 chart_sub = "{prs} entre el {from_long} y el {to_long}, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
@@ -170,7 +194,7 @@ how = "Unitarias y de integración, más {e2e} pruebas de punta a punta en Playw
 
 [round]
 h = "Cómo llega un cambio a producción"
-p = "Cada cambio hace la misma ronda, como un guardia que recorre su turno y marca cada punto de control. Un cambio que se salta un punto no se fusiona, y el agente que lo escribió nunca es el que lo aprueba."
+p = "Cada cambio hace la misma ronda, como un guardia que recorre su turno y marca cada punto de control. Un cambio que se salta un punto no avanza, y el agente que lo escribió nunca es el que lo aprueba."
 back = "Una falla encontrada en producción vuelve como un brief con una prueba que falla."
 
 [[round.stops]]
@@ -353,7 +377,7 @@ agents_list = [
   "Las respuestas son cortas a propósito: 20 filas y un aviso como «20 de 143», columnas por defecto, sin nulos. Cada línea que lee un agente cuesta tokens.",
   "Una herramienta que cambia datos muestra lo que haría y solo se ejecuta con `confirmar: true`.",
   "Ninguna herramienta llega al SOS.",
-  "Hoy tiene 11 herramientas para turnos, rondas, incidentes, sitios y reportes. Aparece una nueva cuando un endpoint se marca `x-agent` en el contrato.",
+  "Las herramientas cubren turnos, rondas, incidentes, sitios y reportes. Aparece una nueva cuando un endpoint se marca `x-agent` en el contrato.",
 ]
 assistant_h = "Un asistente dentro del producto"
 assistant_p = "SAFEDIPRO tiene un asistente para supervisores, residentes y guardias, construido sobre la API de Claude. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
@@ -396,11 +420,16 @@ name = "Las evaluaciones corren en la CI."
 text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos, más una suite en vivo contra el modelo real."
 
 [public]
-h = "Trabajo público que puedes ejecutar"
-first = "[pirca]({pirca_url}), el shell transaccional de más arriba, y [agent-fleet-kit]({kit_url}), cuatro herramientas de la flota con sus pruebas, son los dos que yo leería primero."
-p = "Después, cinco sistemas de mi escalera de ingeniería de IA, cada uno con la etiqueta `v1.0.0`. Corren sin clave de API, y su CI corre con los secretos de proveedores vacíos."
-also = "También son públicos [pharma-server](https://github.com/pabloalvarez99/pharma-server), un ERP y punto de venta en Rust que funciona sin conexión, y [GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App), captura de geología de terreno en Android, web y escritorio."
+h = "Proyectos que puedes leer y ejecutar"
+p = "Todos son públicos. Los cinco sistemas en Python corren sin conexión por defecto, con componentes deterministas y sin llamar a un LLM. Muestran la recuperación, el flujo de control y las evaluaciones, no la calidad de un modelo."
+also = "También es público [pharma-server](https://github.com/pabloalvarez99/pharma-server), un ERP y punto de venta en Rust que funciona sin conexión, con licencia propietaria."
 
+[[public.rows]]
+repo = "pirca"
+text = "Un shell transaccional para agentes de IA, en Rust. Cada comando corre en una jaula que el kernel de Linux hace cumplir, y nada toca tus archivos hasta confirmar. [Cómo funciona](#pirca)."
+[[public.rows]]
+repo = "agent-fleet-kit"
+text = "Las herramientas que lanzan, asignan, vigilan y reanudan una flota de agentes de Claude Code, con sus pruebas. Bash, Python y SQLite. [Qué hace cada una](#tools)."
 [[public.rows]]
 repo = "production-rag"
 text = "Recuperación híbrida (densa, BM25, RRF). Las respuestas citan su evidencia o se niegan a responder."
@@ -443,7 +472,7 @@ list = [
 h = "Tecnologías"
 [[stack.rows]]
 name = "IA"
-text = "Claude Code, API de Claude, Model Context Protocol, skills y hooks, arenas de diseño con varios modelos"
+text = "API de Claude con tool use, Model Context Protocol, RAG, evaluaciones en la CI, Claude Code, orquestación multiagente"
 [[stack.rows]]
 name = "Lenguajes"
 text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
@@ -455,12 +484,14 @@ name = "Producto"
 text = "Express, Postgres con seguridad a nivel de fila, Next.js, Jetpack Compose, Playwright, Maestro"
 [[stack.rows]]
 name = "Infraestructura"
-text = "GitHub Actions en runners propios, Docker, Hetzner, Linux"
+text = "Docker, GitHub Actions en runners propios, Linux, Hetzner, Google Cloud, AWS, Vercel"
 
 [contact]
 h = "Contacto"
-p = "Busco trabajo en ingeniería de IA. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
-github = "Perfil de GitHub"
+p = "Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
+github = "GitHub"
+linkedin = "LinkedIn"
+cv = "CV en inglés (PDF)"
 
 [footer]
 made = "Medido el {measured}. Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."
