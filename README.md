@@ -4,9 +4,9 @@
 
 I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub.
 
-AI Engineer · Coquimbo, Chile · Spanish native, English native/bilingual (C2) · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
+Coquimbo, Chile · Spanish and English, native · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
 
-<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents. AI Engineer. Agents in production. Native Android and iOS. DevOps and platform. Open to AI and platform roles.">
+<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents. Agents in production. A fleet that codes. Native Android and iOS. DevOps and platform. Open to AI and platform roles.">
 
 Here is the proof.
 
@@ -33,9 +33,9 @@ Here is the proof.
 - A native iOS app (Swift). Its App Store release is in the final stages.
 - DevOps and platform: CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself.
 
-I'm an AI engineer in Coquimbo, Chile, currently AI & Infrastructure Engineer at Safety Circle (since September 2026) and a 4th-year Information Technology Engineering student at Universidad Católica del Norte. Before that I was a Freelance Software & AI Engineer, from January 2021 to August 2026. I'm native in Spanish and English, and open to AI engineering, DevOps and platform roles.
+The production code is private. The projects below are public. I can walk through the rest in an interview.
 
-The production code is private. The projects below are public, and I can walk through the rest in an interview.
+Open to AI engineering, DevOps and platform roles.
 
 ## Start here
 
@@ -62,35 +62,17 @@ These four have a `v1.0.0` release and run offline, with deterministic component
 - [repomind](https://github.com/pabloalvarez99/repomind): code Q&A with `path:line` citations.
 - [ai-platform](https://github.com/pabloalvarez99/ai-platform): an API gateway with auth, rate limits and aggregate status.
 
-Product work before the AI role: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust with Windows and Android clients (public code, proprietary license).
+Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust with Windows and Android clients (public code, proprietary license).
 
 ## Skills
 
 | | |
 | --- | --- |
-| **AI** (LLM and agents since 2023) | Anthropic SDK (Claude API) with tool use, MCP servers, RAG, evals in CI, multi-agent orchestration, prompt and token cost control |
+| **AI** | Anthropic SDK (Claude API) with tool use, MCP servers, RAG, evals in CI, multi-agent orchestration, prompt and token cost control |
 | **Open models** | Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows |
 | **Mobile** | Native Android in Kotlin, released on Google Play. Native iOS in Swift, App Store release in its final stages |
-| **DevOps and platform** (4+ years) | Docker, CI/CD, GitHub Actions, self-hosted runners, Linux, Hetzner, Google Cloud and AWS (since 2018) |
-| **Languages and data** | Python and SQL (since 2018), TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL with row-level security |
-
-## The fleet in numbers
-
-Measured on 2026-12-07. [The website](https://pablofigueroa.vercel.app/#numbers) has the full table, the charts and how each figure was counted.
-
-| | Count | How it was counted |
-| --- | ---: | --- |
-| Pull requests merged | 2,794&nbsp;in&nbsp;82&nbsp;days | GitHub API, from the first PR on Sep 16. The 836 that the merge train opened to land verified ones are not counted. |
-| Median time from opening a PR to merging it | 7&nbsp;h | Same pull requests. 77% merged within a day. |
-| CI runs | 16,156 | GitHub Actions API, on 23 self-hosted runners in 5 machines |
-| Agents at work in one audit snapshot | 28 | Fleet audit log, Oct 18 |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/route-dark.svg">
-  <img src="assets/route-light.svg" width="100%" alt="Eight checkpoints on a closed round: brief, agent, pull request, CI, verify, merge train, release gate, production. A failure found in production comes back as a brief with a failing test.">
-</picture>
-
-A change that skips a checkpoint goes no further.
+| **DevOps and platform** | Docker, CI/CD, GitHub Actions, self-hosted runners, Linux, Hetzner, Google Cloud and AWS |
+| **Languages and data** | Python, SQL, TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL with row-level security |
 
 <details>
 <summary>En español</summary>
@@ -126,11 +108,9 @@ Aquí está la prueba.
 - Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final.
 - DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo.
 
-Soy AI Engineer en Coquimbo, Chile. Desde septiembre de 2026 soy AI & Infrastructure Engineer. Antes fui Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte. Español nativo e inglés nativo/bilingüe (C2).
-
 Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), un shell seguro para agentes de IA donde nada toca tus archivos hasta confirmar. [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), los scripts que lanzan, asignan y vigilan una flota. [production-rag](https://github.com/pabloalvarez99/production-rag), preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.
 
-Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
+Coquimbo, Chile. Español e inglés, nativos. Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
 
 </details>
 

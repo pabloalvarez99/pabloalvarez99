@@ -175,7 +175,7 @@ def hero():
     story = [
         "I built mine: the harness, the data,",
         "the connections, the runtime, the agents.",
-        "AI Engineer. Agents in production.",
+        "Agents in production. A fleet that codes.",
         "Native Android and iOS. DevOps and platform.",
     ]
     story_size = min(fit(svg, "q", sentence, 16, inner) for sentence in story)
@@ -241,7 +241,7 @@ def hero():
     pane(svg, 600, 364, 284, 164, "cerebro")
     terminal(svg, 600, 364, [
         (1.0, '$ cb q "why did the gate fail"'),
-        (1.8, "  2026-11-24-release  12-16"),
+        (1.8, "  runbooks/release-gate  12-16"),
         (2.6, "$ cb l orquestador/estado -s hoy"),
         (3.3, f"  38 lines, out of {n(M['notes'])} notes"),
         (4.2, "$ meditate  # nightly"),
@@ -263,15 +263,14 @@ def hero():
             svg.add(f'<rect x="{cursor - 13:.1f}" y="544" width="1" height="14" fill="{RULE}"/>')
         svg.add(svg.text(cursor, 555.5, segment, "m", 12, SOFT))
         cursor += len(segment) * 7.2 + 26
-    svg.add(svg.text(872, 555.5, f"measured {M['measured']}", "m", 12, DIM, "end"))
 
     return svg.render(
-        f"{M['name']}, AI Engineer. Own your intelligence. I built mine.",
+        f"{M['name']}. Own your intelligence. I built mine.",
         f"A terminal multiplexer with six panes. {M['name']} built his own intelligence stack end to end: the harness, "
-        "the data, the connections, the runtime and the agents. AI Engineer with agents in production, native Android and iOS apps, "
+        "the data, the connections, the runtime and the agents. Agents in production, native Android and iOS apps, "
         f"DevOps and platform work, and a fleet of coding agents: {n(M['prs_merged'])} pull requests merged in "
         f"{M['window']['days']} days, {M['runners']} self-hosted runners on {M['machines']} machines and "
-        f"{n(M['agent_sessions'])} agent sessions, measured {M['measured']}. "
+        f"{n(M['agent_sessions'])} agent sessions. "
         "The panes show an orchestrator launching a fixer agent, the fixer opening a pull request, "
         "a watchdog assigning owners, the shared memory answering a question and a separate verifier approving. "
         "Open to AI and platform engineering roles.",

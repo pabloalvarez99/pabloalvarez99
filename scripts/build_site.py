@@ -144,7 +144,7 @@ class Pagina:
 {"".join(paneles)}
 </div>
 </div>
-<div class="status"><span class="name">{esc(H["window"])}</span>{barra}<span class="when">{self.t(H["measured"])}</span></div>
+<div class="status"><span class="name">{esc(H["window"])}</span>{barra}{f'<span class="when">{self.t(H["measured"])}</span>' if H["measured"] else ""}</div>
 </div>
 <p class="cap">{self.t(H["caption"])}</p>"""
 
@@ -369,11 +369,9 @@ class Pagina:
                     '<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
                 )
         persona = {
-            "@context": "https://schema.org", "@type": "Person", "name": M["name"], "jobTitle": T["job"],
+            "@context": "https://schema.org", "@type": "Person", "name": M["name"],
             "description": T["description"].format_map(self.V), "sameAs": [SITIO["github"], SITIO["linkedin"]],
             "address": {"@type": "PostalAddress", "addressLocality": "Coquimbo", "addressCountry": "CL"},
-            "worksFor": {"@type": "Organization", "name": "Safety Circle"},
-            "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidad Católica del Norte"},
             "knowsLanguage": ["es", "en"],
             "knowsAbout": ["LLM agents", "Retrieval-augmented generation", "Model Context Protocol", "DevOps", "CI/CD", "Docker", "Platform engineering"],
         }

@@ -1,9 +1,8 @@
 # Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que en.toml.
 
-title = "Pablo Figueroa Álvarez, AI Engineer. Sé dueño de tu inteligencia."
-description = "AI Engineer en Chile. Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. Agentes LLM en producción, apps nativas para Android e iOS, DevOps y plataforma. Proyectos, CV y contacto."
-job = "AI Engineer"
+title = "Pablo Figueroa Álvarez. Sé dueño de tu inteligencia. Yo construí la mía."
+description = "Sé dueño de tu inteligencia. Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. Agentes LLM en producción, apps nativas para Android e iOS, DevOps y plataforma. Proyectos, CV y contacto."
 skip = "Saltar al contenido"
 other = "English"
 nav_label = "Secciones"
@@ -28,12 +27,12 @@ window = "flota"
 count = "sesión ilustrativa"
 replay = "Repetir"
 tagline = "Sé dueño de tu inteligencia."
-story = "Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. AI Engineer. Agentes en producción. Una flota de agentes: {prs} PR en {days} días. Android e iOS nativos. DevOps y plataforma."
+story = "Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. Agentes en producción. Una flota de agentes: {prs} PR en {days} días. Android e iOS nativos. DevOps y plataforma."
 status = "busco trabajo en IA y plataforma"
 stamp = "VERIFY APPROVED"
 strip = "Los paneles de los agentes"
 bar = ["{prs} PR fusionados en {days} días", "{runners} runners en {machines} máquinas", "{sessions} sesiones de agentes"]
-measured = "medido el {measured}"
+measured = ""
 caption = "En los paneles, el orquestador lanza un agente para el pull request 4288. El agente lo arregla, abre el pull request y cierra su turno hasta que la CI avise. Otro agente verifica el trabajo y firma el veredicto. La sesión es una ilustración, abreviada, con las herramientas que uso todos los días."
 write = "Escríbeme a {email}"
 profile = "GitHub"
@@ -74,7 +73,7 @@ vigia-pr = [
 ]
 cerebro = [
   "$ cb q \"por qué falló la compuerta\"",
-  "  2026-11-24-release  12-16",
+  "  runbooks/release-gate  12-16",
   "$ cb l orquestador/estado -s hoy",
   "  38 líneas, de {notes} notas",
   "$ meditate  # cada noche",
@@ -84,37 +83,40 @@ cerebro = [
 [about]
 h = "En resumen"
 [[about.rows]]
-name = "Cargo"
-text = "AI Engineer: agentes LLM con tool use sobre el SDK de Anthropic, servidores MCP, RAG y evaluaciones. También DevOps y plataforma."
-[[about.rows]]
-name = "Hoy"
-text = "AI & Infrastructure Engineer en Safety Circle desde septiembre de 2026."
-[[about.rows]]
 name = "Stack propio"
-text = "Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa. Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores."
+text = "Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub."
 [[about.rows]]
-name = "En producción"
-text = "Agentes LLM con tool use sobre el SDK de Anthropic. Los resguardos son parte del diseño. Un [asistente de IA](#product), su CI/CD y despliegues en la nube con comprobaciones antes y después, respaldo verificado y rollback automático."
+name = "Memoria"
+text = "Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa."
+[[about.rows]]
+name = "Modelos"
+text = "Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores. Modelos de pesos abiertos del ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning. Una fracción del costo de las API propietarias."
+[[about.rows]]
+name = "Agentes"
+text = "Construyo agentes LLM con tool use sobre el SDK de Anthropic. Los resguardos son parte del diseño. Un agente recibe solo las herramientas que permite el rol de su usuario. Lee los datos con un rol restringido de PostgreSQL, con seguridad a nivel de fila por empresa. Una capa de redacción queda entre los datos y el proveedor del modelo. Las evaluaciones corren en la CI. Ninguna herramienta sale sin su caso de evaluación. Los cambios se despliegan por etapas: apagado, sombra, encendido. [El diseño, pieza por pieza](#product)."
+[[about.rows]]
+name = "Flota"
+text = "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Una regla: el agente que escribe nunca aprueba su propio trabajo. Un verificador con nombre firma cada veredicto."
+[[about.rows]]
+name = "Herramientas"
+text = "Construyo las herramientas que los agentes necesitan en Go, Rust y Python. Una CLI y un servidor MCP en Go generan más de 100 herramientas desde un contrato OpenAPI 3.1."
+[[about.rows]]
+name = "Código abierto"
+text = "[pirca](#pirca): un shell transaccional para agentes de IA, en Rust. [agent-fleet-kit]({kit_url}): los scripts que lanzan, asignan y vigilan una flota. [production-rag]({github}/production-rag): preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia. [El resto](#public)."
 [[about.rows]]
 name = "Móvil"
 text = "También publico fuera de la IA. Una app Android nativa (Kotlin), publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad. Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final."
 [[about.rows]]
-name = "Experiencia"
-text = "Antes, Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. LLM y agentes desde 2023. Docker, CI/CD y Linux por más de 4 años. Python, SQL, AWS y Google Cloud desde 2018."
+name = "Plataforma"
+text = "DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo."
 [[about.rows]]
-name = "Idiomas"
-text = "Español nativo. Inglés nativo/bilingüe (C2)."
-[[about.rows]]
-name = "Ubicación"
-text = "Coquimbo, Chile."
-[[about.rows]]
-name = "Estudios"
-text = "Ingeniería en Tecnologías de la Información, Universidad Católica del Norte. 4° año, en curso."
+name = "Base"
+text = "Coquimbo, Chile. Español e inglés, nativos."
 
 [numbers]
 h = "Medido el {measured}"
 p = [
-  "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Desde septiembre de 2026 diseño y opero una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene en mi cargo actual.",
+  "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Diseño y opero una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene.",
   "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
   "Ese código es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
 ]
@@ -506,7 +508,7 @@ linkedin = "LinkedIn"
 cv = "CV en inglés (PDF)"
 
 [footer]
-made = "Medido el {measured}. Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."
+made = "Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."
 fonts = "Compuesta en iA Writer Quattro e iA Writer Mono, bajo la [SIL Open Font License]({root}fonts/OFL.txt)."
 
 [notfound]
