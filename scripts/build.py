@@ -170,13 +170,13 @@ def hero():
     svg.add(svg.text(tx, py + 36, "$", "mb", MONO_SIZE, AMBER))
     svg.add(svg.text(tx + 2 * CHAR, py + 36, "whoami", "m", MONO_SIZE, PAPER))
     svg.add(svg.text(tx, py + 88, M["name"], "qb", fit(svg, "qb", M["name"], 42, inner), PAPER))
-    tagline = "Own your intelligence. I built mine."
+    tagline = "Own your intelligence."
     svg.add(svg.text(tx, py + 119, tagline, "q", fit(svg, "q", tagline, 19, inner), AMBER))
     story = [
-        "The harness, the data, the connections,",
-        "the runtime, the agents. Built end to end.",
-        "AI Engineer. Agents in production,",
-        "native Android and iOS, DevOps and platform.",
+        "I built mine: the harness, the data,",
+        "the connections, the runtime, the agents.",
+        "AI Engineer. Agents in production.",
+        "Native Android and iOS. DevOps and platform.",
     ]
     story_size = min(fit(svg, "q", sentence, 16, inner) for sentence in story)
     for index, sentence in enumerate(story):

@@ -1,8 +1,8 @@
 # Texto de la página en inglés. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que es.toml.
 
-title = "Pablo Figueroa Álvarez, AI Engineer who owns his intelligence stack"
-description = "AI Engineer in Chile who owns his intelligence stack: harness, data, runtime and agents, built end to end. LLM agents in production, native Android and iOS apps, DevOps and platform. Projects, CV and contact."
+title = "Pablo Figueroa Álvarez, AI Engineer. Own your intelligence."
+description = "AI Engineer in Chile. I built my own intelligence stack: the harness, the data, the connections, the runtime, the agents. LLM agents in production, native Android and iOS apps, DevOps and platform. Projects, CV and contact."
 job = "AI Engineer"
 skip = "Skip to content"
 other = "Español"
@@ -27,8 +27,8 @@ aria = "A terminal session with six panes"
 window = "fleet"
 count = "illustrated session"
 replay = "Replay"
-tagline = "Own your intelligence. I built mine."
-story = "The harness, the data, the connections, the runtime, the agents. Built end to end, by me. AI Engineer: agents in production, a coding fleet ({prs} PRs merged in {days} days), native Android and iOS, DevOps and platform."
+tagline = "Own your intelligence."
+story = "I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub. AI Engineer. Agents in production. A coding fleet: {prs} PRs merged in {days} days. Native Android and iOS. DevOps and platform."
 status = "open to AI and platform roles"
 stamp = "VERIFY APPROVED"
 strip = "The agents' panes"
@@ -91,16 +91,16 @@ name = "Now"
 text = "AI & Infrastructure Engineer at Safety Circle since September 2026."
 [[about.rows]]
 name = "Own stack"
-text = "My own intelligence stack, built end to end: harness, data, connections, runtime and agents. A personal knowledge base and agent memory of around 1 TB, at work and on my own PC at home. Open-source and local models where they fit. Most of it isn't on GitHub."
+text = "I built my own intelligence stack: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub. A personal knowledge base and agent memory of around 1 TB. At work, and on my own PC at home. Open-source and local models where they fit. Options open across providers."
 [[about.rows]]
 name = "In production"
-text = "An [AI assistant](#product) with guardrails, its CI/CD, and cloud deploys that are checked before and after, with a verified backup and automatic rollback."
+text = "LLM agents with tool use on the Anthropic SDK. Guardrails are part of the design. An [AI assistant](#product), its CI/CD, and cloud deploys that are checked before and after, with a verified backup and automatic rollback."
 [[about.rows]]
 name = "Mobile"
-text = "A native Android app in Kotlin, released on Google Play: signed builds, R8, store review and privacy declarations. A native iOS app in Swift, with its App Store release in the final stages."
+text = "I ship beyond AI. A native Android app (Kotlin), released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations. A native iOS app (Swift). Its App Store release is in the final stages."
 [[about.rows]]
 name = "Experience"
-text = "Freelance Software & AI Engineer, January 2021 to August 2026. LLM and agents since 2023. Docker, CI/CD and Linux for more than 4 years. Python, SQL, AWS and Google Cloud since 2018."
+text = "Before that, Freelance Software & AI Engineer, January 2021 to August 2026. LLM and agents since 2023. Docker, CI/CD and Linux for more than 4 years. Python, SQL, AWS and Google Cloud since 2018."
 [[about.rows]]
 name = "Languages"
 text = "Spanish, native. English, native/bilingual (C2)."
@@ -114,7 +114,7 @@ text = "Information Technology Engineering, Universidad Católica del Norte. 4th
 [numbers]
 h = "Measured on {measured}"
 p = [
-  "Since September 2026 I have run a fleet of AI coding agents (Claude Code, Codex, Grok Bot and others), each in its own git worktree. The figures below come from the production codebase that fleet builds and operates in my current role.",
+  "I do most of my engineering through multi-agent coding. Since September 2026 I have designed and run a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. Each in its own git worktree. The figures below come from the production codebase that fleet builds and operates in my current role.",
   "The agents write most of the code. My work is the system they work inside: how a task is briefed, who owns it, who checks it, what the fleet remembers and what it costs.",
   "That code is private because it runs a real operation. I can walk through the code, the tooling and the agent transcripts in an interview.",
 ]
@@ -200,7 +200,7 @@ how = "Unit and integration, plus {e2e} end-to-end specs in Playwright and Maest
 
 [round]
 h = "How a change reaches production"
-p = "Every change walks the same round, the way a guard walks a patrol and scans each tag. A change that skips a checkpoint goes no further, and the agent that wrote it is never the one that approves it."
+p = "Every change walks the same round and stops at every checkpoint. A change that skips a checkpoint goes no further, and the agent that wrote it is never the one that approves it."
 back = "A failure found in production comes back as a brief with a failing test."
 
 [[round.stops]]
@@ -500,7 +500,7 @@ text = "Docker, GitHub Actions on self-hosted runners, Linux, Hetzner, Google Cl
 
 [contact]
 h = "Contact"
-p = "I'm open to AI engineering roles, and to DevOps and platform roles. Most of what I built isn't on GitHub. In an interview I can walk through the code, the tooling and the agent transcripts."
+p = "I'm open to AI engineering, DevOps and platform roles. Most of what I built isn't on GitHub. In an interview I can walk through the code, the tooling and the agent transcripts."
 github = "GitHub"
 linkedin = "LinkedIn"
 cv = "CV (PDF)"
