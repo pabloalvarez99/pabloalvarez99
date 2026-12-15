@@ -1,6 +1,6 @@
 # Pablo Figueroa Álvarez
 
-**AI Engineer, LLM agents in production.** Second profile: DevOps and platform engineering.
+**AI Engineer, LLM agents in production.** Also DevOps and platform engineering.
 
 Coquimbo, Chile · Spanish native, English native/bilingual (C2) · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
 
@@ -20,7 +20,7 @@ The product's code is private. The projects below are public, and I can walk thr
 | --- | --- | --- |
 | **[pirca](https://github.com/pabloalvarez99/pirca)** | A transactional shell for AI agents. Every command runs in a jail the Linux kernel enforces and can be undone. Nothing reaches your files until you commit. 272 tests, v0.1.0 released. | Rust, Linux namespaces, seccomp, Landlock, MCP |
 | **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | The tools that launch, assign, watch and resume the agents of the fleet above, with their tests. | Bash, Python, SQLite |
-| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Hybrid retrieval (dense, BM25, RRF). Answers cite their evidence or refuse. Offline evals. | Python, FastAPI, Qdrant |
+| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Hybrid retrieval (dense, BM25, RRF). Answers cite their evidence or refuse. Runs offline by default, with deterministic components and no LLM call. | Python, FastAPI, Qdrant |
 
 ```console
 $ pirca exec 'rm -rf *; ls | wc -l'
@@ -32,14 +32,14 @@ main moved from step 1 to step 0. A commit would write nothing.
 
 ## More public work
 
-These four run without an API key and have a `v1.0.0` release.
+These four have a `v1.0.0` release and run offline, with deterministic components and no LLM call. They show the control flow, limits and evals, not model quality.
 
 - [agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research): a research agent that plans, retrieves and critiques under a step budget, with traces.
 - [multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration): explicit roles, a handoff budget and a typed degraded mode.
 - [repomind](https://github.com/pabloalvarez99/repomind): code Q&A with `path:line` citations.
 - [ai-platform](https://github.com/pabloalvarez99/ai-platform): an API gateway with auth, rate limits and aggregate status.
 
-Product work before the AI role: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust with Windows and Android clients.
+Product work before the AI role: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust with Windows and Android clients (public code, proprietary license).
 
 ## Skills
 
@@ -65,14 +65,14 @@ Measured on 2026-12-07. [The website](https://pablofigueroa.vercel.app/#numbers)
   <img src="assets/route-light.svg" width="100%" alt="Eight checkpoints on a closed round: brief, agent, pull request, CI, verify, merge train, release gate, production. A failure found in production comes back as a brief with a failing test.">
 </picture>
 
-A change that skips a checkpoint does not merge.
+A change that skips a checkpoint goes no further.
 
 <details>
 <summary>En español</summary>
 
 <br>
 
-**AI Engineer, agentes LLM en producción.** Segundo perfil: DevOps y plataforma. Coquimbo, Chile.
+**AI Engineer, agentes LLM en producción.** También DevOps y plataforma. Coquimbo, Chile.
 
 Desde septiembre de 2026 soy AI & Infrastructure Engineer en Safety Circle, la empresa de SAFEDIPRO, una plataforma SaaS para empresas de seguridad privada. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte.
 
