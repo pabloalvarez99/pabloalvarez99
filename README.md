@@ -4,7 +4,7 @@
 
 I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub.
 
-Coquimbo, Chile · Spanish and English, native · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
+Coquimbo, Chile · Spanish and English, native · [Website](https://pablofigueroa.vercel.app/) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [CV en español (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV-ES.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
 
 <img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents. Agents in production. A fleet that codes. Native Android and iOS. DevOps and platform. Open to AI and platform roles.">
 
@@ -29,9 +29,9 @@ Here is the proof.
 
 **I ship beyond AI.**
 
-- A native Android app (Kotlin), released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations.
-- A native iOS app (Swift). Its App Store release is in the final stages.
-- DevOps and platform: CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself.
+- **Native Android app (Kotlin):** built and deployed, released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations.
+- **Native iOS app (Swift):** built; its App Store release is in the final stages.
+- **DevOps and platform:** CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself.
 
 The production code is private. The projects below are public. I can walk through the rest in an interview.
 
@@ -104,13 +104,13 @@ Aquí está la prueba.
 
 **También publico fuera de la IA.**
 
-- Una app Android nativa (Kotlin), publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad.
-- Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final.
-- DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo.
+- **App nativa de Android (Kotlin):** construida y desplegada, publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad.
+- **App nativa de iOS (Swift):** construida; su publicación en el App Store está en la etapa final.
+- **DevOps y plataforma:** CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo.
 
 Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), un shell seguro para agentes de IA donde nada toca tus archivos hasta confirmar. [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), los scripts que lanzan, asignan y vigilan una flota. [production-rag](https://github.com/pabloalvarez99/production-rag), preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.
 
-Coquimbo, Chile. Español e inglés, nativos. Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
+Coquimbo, Chile. Español e inglés, nativos. Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV-ES.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
 
 </details>
 

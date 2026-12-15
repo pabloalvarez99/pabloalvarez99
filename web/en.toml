@@ -105,7 +105,7 @@ name = "Open source"
 text = "[pirca](#pirca): a transactional shell for AI agents, in Rust. [agent-fleet-kit]({kit_url}): the scripts that launch, assign and watch a fleet. [production-rag]({github}/production-rag): document Q&A that cites its sources and refuses to answer without evidence. [The rest](#public)."
 [[about.rows]]
 name = "Mobile"
-text = "I ship beyond AI. A native Android app (Kotlin), released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations. A native iOS app (Swift). Its App Store release is in the final stages."
+text = "I ship beyond AI. **Native Android app (Kotlin):** built and deployed, released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations. **Native iOS app (Swift):** built; its App Store release is in the final stages."
 [[about.rows]]
 name = "Platform"
 text = "DevOps and platform: CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself."
@@ -397,7 +397,7 @@ how = "Native Android in Kotlin and Jetpack Compose, with offline-first sync. Th
 [[product.rows]]
 name = "iOS app"
 who = "App Store release in its final stages"
-how = "Native iOS in Swift."
+how = "Native iOS in Swift. Built; its App Store release is in its final stages."
 [[product.rows]]
 name = "Web apps"
 who = "In production"
@@ -489,7 +489,7 @@ name = "Languages"
 text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
 [[stack.rows]]
 name = "Mobile"
-text = "Native Android in Kotlin and Jetpack Compose, native iOS in Swift, Google Play release pipeline"
+text = "**Android (Kotlin):** native, with Jetpack Compose, released on Google Play: signed builds, R8, store review. **iOS (Swift):** native, App Store release in its final stages."
 [[stack.rows]]
 name = "Systems"
 text = "Linux namespaces, overlayfs, seccomp, Landlock, pseudo terminals"
