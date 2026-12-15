@@ -28,7 +28,7 @@ window = "fleet"
 count = "illustrated session"
 replay = "Replay"
 tagline = "Own your intelligence."
-story = "I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub. AI Engineer. Agents in production. A coding fleet: {prs} PRs merged in {days} days. Native Android and iOS. DevOps and platform."
+story = "I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub. AI Engineer. LLM agents, MCP, RAG. Native Android and iOS. DevOps and platform."
 status = "open to AI and platform roles"
 stamp = "VERIFY APPROVED"
 strip = "The agents' panes"
@@ -85,22 +85,34 @@ cerebro = [
 h = "At a glance"
 [[about.rows]]
 name = "Role"
-text = "AI Engineer: LLM agents with tool use on the Anthropic SDK, MCP servers, RAG and evals. Also DevOps and platform engineering."
+text = "AI Engineer. Also DevOps and platform."
 [[about.rows]]
 name = "Now"
-text = "AI & Infrastructure Engineer at Safety Circle since September 2026."
+text = "AI & Infrastructure Engineer at Safety Circle."
+[[about.rows]]
+name = "Agents"
+text = "LLM agents and tool use (Anthropic SDK). Guardrails and evals. RAG."
+[[about.rows]]
+name = "Agent tooling"
+text = "MCP servers and agent tooling in Go, Rust and Python."
+[[about.rows]]
+name = "Multi-agent coding"
+text = "AI coding agents: Claude Code, Codex, Grok Bot."
+[[about.rows]]
+name = "Open models"
+text = "Open-source and local models: Hugging Face, Transformers, self-hosted inference, fine-tuning."
 [[about.rows]]
 name = "Own stack"
-text = "I built my own intelligence stack: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub. A personal knowledge base and agent memory of around 1 TB. At work, and on my own PC at home. Open-source and local models where they fit. Options open across providers."
-[[about.rows]]
-name = "In production"
-text = "LLM agents with tool use on the Anthropic SDK. Guardrails are part of the design. An [AI assistant](#product), its CI/CD, and cloud deploys that are checked before and after, with a verified backup and automatic rollback."
+text = "My own agent stack and knowledge base (~1 TB)."
 [[about.rows]]
 name = "Mobile"
-text = "I ship beyond AI. A native Android app (Kotlin), released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations. A native iOS app (Swift). Its App Store release is in the final stages."
+text = "Native Android (Kotlin), published on Google Play. Native iOS (Swift), App Store release in its final stages."
 [[about.rows]]
-name = "Experience"
-text = "Before that, Freelance Software & AI Engineer, January 2021 to August 2026. LLM and agents since 2023. Docker, CI/CD and Linux for more than 4 years. Python, SQL, AWS and Google Cloud since 2018."
+name = "DevOps and platform"
+text = "CI/CD, Docker, Linux, GitHub Actions, cloud."
+[[about.rows]]
+name = "Before"
+text = "Freelance Software & AI Engineer, January 2021 – August 2026."
 [[about.rows]]
 name = "Languages"
 text = "Spanish, native. English, native/bilingual (C2)."
@@ -114,9 +126,8 @@ text = "Information Technology Engineering, Universidad Católica del Norte. 4th
 [numbers]
 h = "Measured on {measured}"
 p = [
-  "I do most of my engineering through multi-agent coding. Since September 2026 I have designed and run a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. Each in its own git worktree. The figures below come from the production codebase that fleet builds and operates in my current role.",
-  "The agents write most of the code. My work is the system they work inside: how a task is briefed, who owns it, who checks it, what the fleet remembers and what it costs.",
-  "That code is private because it runs a real operation. I can walk through the code, the tooling and the agent transcripts in an interview.",
+  "Multi-agent coding with a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. The figures below come from the production codebase that fleet builds and operates in my current role.",
+  "That code is private. I can walk through it in an interview.",
 ]
 chart_title = "Pull requests merged per day"
 chart_sub = "{prs} between {from_long} and {to_long}, about {per_day} a day. The {prs_train} pull requests that the merge train opened to land them are not counted."
@@ -369,10 +380,10 @@ text = "A whole step costs about what bubblewrap costs to start a program: 9.4 m
 
 [product]
 h = "What I built in production"
-p = "An AI assistant with guardrails. Native mobile apps. A CLI and an MCP server that give agents the same tools people use. The code is private, so here is the design, piece by piece."
+p = "An AI assistant with guardrails. Native mobile apps. A CLI and an MCP server for agents. The code is private."
 cols = ["Piece", "Where it stands", "Built with"]
 agents_h = "Built for agents too"
-agents_p = "A CLI and an MCP server in Go generate more than 100 agent tools from the OpenAPI 3.1 contract, so the terminal, an MCP client and the API cannot drift apart."
+agents_p = "A CLI and an MCP server in Go give agents the same tools people use."
 shell = [
   "$ cli rondas en curso -o tabla   # a list, as a table",
   "$ cli incidentes ver <id>        # one record with its evidence",
@@ -386,12 +397,12 @@ agents_list = [
   "A new tool appears when an endpoint is tagged `x-agent` in the contract.",
 ]
 assistant_h = "An LLM assistant with guardrails"
-assistant_p = "I built the assistant on the Anthropic SDK, with tool use. Each user gets only the tools their role allows. Its design came out of an arena: four candidate designs from three model families, merged into one contract before any code."
+assistant_p = "Built on the Anthropic SDK, with tool use, guardrails and evals."
 
 [[product.rows]]
 name = "Android app"
 who = "Released on Google Play"
-how = "Native Android in Kotlin and Jetpack Compose, with offline-first sync. The release pipeline end to end: signed builds, R8, store review and privacy declarations."
+how = "Native Android in Kotlin and Jetpack Compose."
 [[product.rows]]
 name = "iOS app"
 who = "App Store release in its final stages"
@@ -403,11 +414,11 @@ how = "Next.js, mobile first."
 [[product.rows]]
 name = "API"
 who = "In production"
-how = "Node and TypeScript on PostgreSQL with PostGIS, behind a frozen OpenAPI contract."
+how = "Node and TypeScript on PostgreSQL with PostGIS."
 [[product.rows]]
 name = "CLI and MCP server"
 who = "Used by people and agents"
-how = "Go with no dependencies. Every command is a tool generated from the contract."
+how = "Go with no dependencies."
 
 [[product.assistant]]
 name = "Names stay home."
@@ -478,29 +489,29 @@ list = [
 h = "Stack"
 [[stack.rows]]
 name = "AI"
-text = "Anthropic SDK (Claude API) with tool use, Model Context Protocol (MCP), RAG, evals in CI, multi-agent orchestration, Claude Code, Codex"
+text = "Anthropic SDK (Claude API), tool use, MCP, RAG, guardrails, evals, multi-agent orchestration, Claude Code, Codex, Grok Bot"
 [[stack.rows]]
 name = "Open models"
-text = "Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows"
+text = "Hugging Face, Transformers, local and self-hosted inference, fine-tuning"
 [[stack.rows]]
 name = "Languages"
 text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
 [[stack.rows]]
 name = "Mobile"
-text = "Native Android in Kotlin and Jetpack Compose, native iOS in Swift, Google Play release pipeline"
+text = "Native Android (Kotlin, Jetpack Compose), native iOS (Swift)"
 [[stack.rows]]
 name = "Systems"
 text = "Linux namespaces, overlayfs, seccomp, Landlock, pseudo terminals"
 [[stack.rows]]
 name = "Product"
-text = "Express, Postgres with row-level security, Next.js, Playwright, Maestro"
+text = "Express, PostgreSQL, Next.js, Playwright, Maestro"
 [[stack.rows]]
 name = "Infrastructure"
 text = "Docker, GitHub Actions on self-hosted runners, Linux, Hetzner, Google Cloud, AWS, Vercel"
 
 [contact]
 h = "Contact"
-p = "I'm open to AI engineering, DevOps and platform roles. Most of what I built isn't on GitHub. In an interview I can walk through the code, the tooling and the agent transcripts."
+p = "I'm open to AI engineering, DevOps and platform roles. Most of what I built isn't on GitHub. I can walk through it in an interview."
 github = "GitHub"
 linkedin = "LinkedIn"
 cv = "CV (PDF)"

@@ -28,7 +28,7 @@ window = "flota"
 count = "sesión ilustrativa"
 replay = "Repetir"
 tagline = "Sé dueño de tu inteligencia."
-story = "Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. AI Engineer. Agentes en producción. Una flota de agentes: {prs} PR en {days} días. Android e iOS nativos. DevOps y plataforma."
+story = "Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. AI Engineer. Agentes LLM, MCP, RAG. Android e iOS nativos. DevOps y plataforma."
 status = "busco trabajo en IA y plataforma"
 stamp = "VERIFY APPROVED"
 strip = "Los paneles de los agentes"
@@ -85,22 +85,34 @@ cerebro = [
 h = "En resumen"
 [[about.rows]]
 name = "Cargo"
-text = "AI Engineer: agentes LLM con tool use sobre el SDK de Anthropic, servidores MCP, RAG y evaluaciones. También DevOps y plataforma."
+text = "AI Engineer. También DevOps y plataforma."
 [[about.rows]]
 name = "Hoy"
-text = "AI & Infrastructure Engineer en Safety Circle desde septiembre de 2026."
+text = "AI & Infrastructure Engineer en Safety Circle."
+[[about.rows]]
+name = "Agentes"
+text = "Agentes LLM y tool use (SDK de Anthropic). Resguardos y evaluaciones. RAG."
+[[about.rows]]
+name = "Herramientas para agentes"
+text = "Servidores MCP y herramientas para agentes en Go, Rust y Python."
+[[about.rows]]
+name = "Programación multiagente"
+text = "Agentes de IA que programan: Claude Code, Codex, Grok Bot."
+[[about.rows]]
+name = "Modelos abiertos"
+text = "Modelos abiertos y locales: Hugging Face, Transformers, inferencia autoalojada, fine-tuning."
 [[about.rows]]
 name = "Stack propio"
-text = "Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa. Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores."
-[[about.rows]]
-name = "En producción"
-text = "Agentes LLM con tool use sobre el SDK de Anthropic. Los resguardos son parte del diseño. Un [asistente de IA](#product), su CI/CD y despliegues en la nube con comprobaciones antes y después, respaldo verificado y rollback automático."
+text = "Mi propio stack de agentes y base de conocimiento (~1 TB)."
 [[about.rows]]
 name = "Móvil"
-text = "También publico fuera de la IA. Una app Android nativa (Kotlin), publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad. Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final."
+text = "Android nativo (Kotlin), publicado en Google Play. iOS nativo (Swift), publicación en el App Store en la etapa final."
 [[about.rows]]
-name = "Experiencia"
-text = "Antes, Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. LLM y agentes desde 2023. Docker, CI/CD y Linux por más de 4 años. Python, SQL, AWS y Google Cloud desde 2018."
+name = "DevOps y plataforma"
+text = "CI/CD, Docker, Linux, GitHub Actions, nube."
+[[about.rows]]
+name = "Antes"
+text = "Freelance Software & AI Engineer, enero de 2021 – agosto de 2026."
 [[about.rows]]
 name = "Idiomas"
 text = "Español nativo. Inglés nativo/bilingüe (C2)."
@@ -114,9 +126,8 @@ text = "Ingeniería en Tecnologías de la Información, Universidad Católica de
 [numbers]
 h = "Medido el {measured}"
 p = [
-  "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Desde septiembre de 2026 diseño y opero una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene en mi cargo actual.",
-  "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
-  "Ese código es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
+  "Programación multiagente con una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Las cifras de abajo salen del código de producción que esa flota construye y mantiene en mi cargo actual.",
+  "Ese código es privado. Puedo mostrarlo en una entrevista.",
 ]
 chart_title = "Pull requests fusionados por día"
 chart_sub = "{prs} entre el {from_long} y el {to_long}, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
@@ -369,10 +380,10 @@ text = "Un paso completo cuesta más o menos lo que le cuesta a bubblewrap arran
 
 [product]
 h = "Lo que construí en producción"
-p = "Un asistente de IA con resguardos. Apps móviles nativas. Una CLI y un servidor MCP que dan a los agentes las mismas herramientas que usan las personas. El código es privado, así que aquí va el diseño, pieza por pieza."
+p = "Un asistente de IA con resguardos. Apps móviles nativas. Una CLI y un servidor MCP para agentes. El código es privado."
 cols = ["Pieza", "En qué está", "Hecho con"]
 agents_h = "Hecho también para agentes"
-agents_p = "Una CLI y un servidor MCP en Go generan más de 100 herramientas para agentes desde el contrato OpenAPI 3.1, así que la terminal, un cliente MCP y la API no pueden desalinearse."
+agents_p = "Una CLI y un servidor MCP en Go dan a los agentes las mismas herramientas que usan las personas."
 shell = [
   "$ cli rondas en curso -o tabla   # una lista, como tabla",
   "$ cli incidentes ver <id>        # un registro con su evidencia",
@@ -386,12 +397,12 @@ agents_list = [
   "Aparece una herramienta nueva cuando un endpoint se marca `x-agent` en el contrato.",
 ]
 assistant_h = "Un asistente LLM con resguardos"
-assistant_p = "Construí el asistente sobre el SDK de Anthropic, con tool use. Cada usuario recibe solo las herramientas que su rol permite. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
+assistant_p = "Construido sobre el SDK de Anthropic, con tool use, resguardos y evaluaciones."
 
 [[product.rows]]
 name = "App Android"
 who = "Publicada en Google Play"
-how = "Android nativo en Kotlin y Jetpack Compose, con sincronización que funciona sin señal. El proceso de publicación de punta a punta: builds firmados, R8, revisión de la tienda y declaraciones de privacidad."
+how = "Android nativo en Kotlin y Jetpack Compose."
 [[product.rows]]
 name = "App iOS"
 who = "Publicación en el App Store en la etapa final"
@@ -403,7 +414,7 @@ how = "Next.js, pensado primero para el teléfono."
 [[product.rows]]
 name = "API"
 who = "En producción"
-how = "Node y TypeScript sobre PostgreSQL con PostGIS, detrás de un contrato OpenAPI congelado."
+how = "Node y TypeScript sobre PostgreSQL con PostGIS."
 [[product.rows]]
 name = "CLI y servidor MCP"
 who = "La usan personas y agentes"
@@ -478,29 +489,29 @@ list = [
 h = "Tecnologías"
 [[stack.rows]]
 name = "IA"
-text = "SDK de Anthropic (API de Claude) con tool use, Model Context Protocol (MCP), RAG, evaluaciones en la CI, orquestación multiagente, Claude Code, Codex"
+text = "SDK de Anthropic (API de Claude), tool use, MCP, RAG, resguardos, evaluaciones, orquestación multiagente, Claude Code, Codex, Grok Bot"
 [[stack.rows]]
 name = "Modelos abiertos"
-text = "Ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning"
+text = "Hugging Face, Transformers, inferencia local y autoalojada, fine-tuning"
 [[stack.rows]]
 name = "Lenguajes"
 text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
 [[stack.rows]]
 name = "Móvil"
-text = "Android nativo en Kotlin y Jetpack Compose, iOS nativo en Swift, proceso de publicación en Google Play"
+text = "Android nativo (Kotlin, Jetpack Compose), iOS nativo (Swift)"
 [[stack.rows]]
 name = "Sistemas"
 text = "Namespaces de Linux, overlayfs, seccomp, Landlock, pseudoterminales"
 [[stack.rows]]
 name = "Producto"
-text = "Express, Postgres con seguridad a nivel de fila, Next.js, Playwright, Maestro"
+text = "Express, PostgreSQL, Next.js, Playwright, Maestro"
 [[stack.rows]]
 name = "Infraestructura"
 text = "Docker, GitHub Actions en runners propios, Linux, Hetzner, Google Cloud, AWS, Vercel"
 
 [contact]
 h = "Contacto"
-p = "Busco trabajo en ingeniería de IA, DevOps y plataforma. La mayor parte de lo que construí no está en GitHub. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
+p = "Busco trabajo en ingeniería de IA, DevOps y plataforma. La mayor parte de lo que construí no está en GitHub. Puedo mostrarlo en una entrevista."
 github = "GitHub"
 linkedin = "LinkedIn"
 cv = "CV en inglés (PDF)"
