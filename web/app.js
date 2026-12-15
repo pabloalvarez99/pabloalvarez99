@@ -18,10 +18,9 @@
   const { from, peak, label, unit, unitOne } = bars.dataset;
   const format = new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
   const describe = (i) => {
-    const day = new Date(`${from}T12:00:00Z`);
-    day.setUTCDate(day.getUTCDate() + i);
     const count = days[i].dataset.v;
-    return `${format.format(day)}: ${count} ${count === '1' ? unitOne : unit}`;
+    const nth = document.documentElement.lang.startsWith('es') ? `Día ${i + 1}` : `Day ${i + 1}`;
+    return `${nth}: ${count} ${count === '1' ? unitOne : unit}`;
   };
   const clamp = (i) => Math.max(0, Math.min(days.length - 1, i));
   let current = -1;
@@ -84,10 +83,9 @@
     hourTip.hidden = !cell;
     if (!cell) return;
     cell.classList.add('on');
-    const when = new Date(`${grid.dataset.from}T00:00:00Z`);
-    when.setUTCHours(cells.indexOf(cell));
+    const idx = cells.indexOf(cell);
     const count = cell.dataset.v;
-    hourTip.textContent = `${hourFormat.format(when)}: ${count} ${count === '1' ? grid.dataset.unitOne : grid.dataset.unit}`;
+    hourTip.textContent = `${Math.floor(idx / 24) + 1} · ${String(idx % 24).padStart(2, '0')}:00: ${count} ${count === '1' ? grid.dataset.unitOne : grid.dataset.unit}`;
     const half = hourTip.offsetWidth / 2;
     hourTip.style.left = `${Math.max(half, Math.min(grid.offsetWidth - half, cell.offsetLeft + cell.offsetWidth / 2))}px`;
     hourTip.style.top = `${cell.offsetTop - hourTip.offsetHeight - 7}px`;

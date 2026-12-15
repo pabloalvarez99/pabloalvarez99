@@ -98,7 +98,7 @@ Aquí está la prueba.
 
 **Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez.**
 
-- Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. 2.794 pull requests fusionados en 82 días.
+- Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git.
 - Una regla: el agente que escribe nunca aprueba su propio trabajo. Un verificador con nombre firma cada veredicto.
 - Construyo las herramientas que los agentes necesitan en Go, Rust y Python. Una CLI y un servidor MCP en Go generan más de 100 herramientas desde un contrato OpenAPI 3.1.
 

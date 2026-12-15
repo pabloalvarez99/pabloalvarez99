@@ -169,15 +169,11 @@ class Pagina:
         tope = -(-max(SERIE) // 50) * 50
         rejilla = "".join(f'<span class="g" style="bottom:{y / tope * 100:g}%"><b>{y}</b></span>' for y in range(0, tope + 1, 50))
         barras = "".join(f'<i style="height:{v / tope * 100:.2f}%" data-v="{v}"></i>' for v in SERIE)
-        eje = f'<span class="x" style="left:0">{self.fecha(DESDE, "short")}</span>'
-        for i in range(dias):
-            dia = DESDE + timedelta(i)
-            if dia.day == 1:
-                eje += f'<span class="x" style="left:{i / dias * 100:.2f}%">{self.T["months"][dia.month - 1]}</span>'
+        eje = ''.join(f'<span class="x" style="left:{i / dias * 100:.2f}%">{i + 1}</span>' for i in range(0, dias, 14))
         return f"""<figure class="chart">
 <figcaption><b>{self.t(N["chart_title"])}</b><span>{self.t(N["chart_sub"])}</span></figcaption>
 <div class="plot">{rejilla}
-<div class="bars" role="img" aria-label="{self.a(N["chart_aria"])}" data-from="{S["desde"]}" data-peak="{PICO}" data-label="{self.a(N["slider"])}" data-unit="{self.a(N["unit"])}" data-unit-one="{self.a(N["unit_one"])}">{barras}</div>
+<div class="bars" role="img" aria-label="{self.a(N["chart_aria"])}" data-peak="{PICO}" data-label="{self.a(N["slider"])}" data-unit="{self.a(N["unit"])}" data-unit-one="{self.a(N["unit_one"])}">{barras}</div>
 <span class="peak" style="left:calc({(PICO + 1) / dias * 100:.2f}% + 5px);top:calc({100 - max(SERIE) / tope * 100:.2f}% - 1px)">{self.t(N["peak"])}</span>
 {eje}<span class="tip" hidden></span></div>
 <details><summary>{self.t(N["table_summary"])}</summary><div class="scroll" tabindex="0" role="region" aria-label="{self.a(N["table_caption"])}">{self.semanas()}</div></details>
@@ -187,14 +183,14 @@ class Pagina:
         N, G, d0 = self.T["numbers"], C["por_hora"], date.fromisoformat(C["desde"])
         clase = lambda v: (v > 0) + (v >= 10) + (v >= 25) + (v >= 40)  # los cortes de heat_classes
         semanas = "".join(
-            f'<div class="week"><span class="wk">{self.fecha(d0 + timedelta(s), "short")}</span><div class="cells">'
+            f'<div class="week"><span class="wk">{s // 7 + 1}</span><div class="cells">'
             + "".join(f'<i class="q{clase(v)}" data-v="{v}"></i>' for fila in G[s:s + 7] for v in fila) + "</div></div>"
             for s in range(0, len(G), 7)
         )
         horas = "".join(f'<span style="grid-column:{h + 1}">{h:02d}:00</span>' for h in (0, 6, 12, 18))
         leyenda = "".join(f'<span><i class="q{i}"></i>{esc(rotulo)}</span>' for i, rotulo in enumerate(N["heat_classes"]))
         filas = "".join(
-            f'<tr><th scope="row">{N["days"][(d0 + timedelta(i)).weekday()]} {self.fecha(d0 + timedelta(i), "short")}</th>'
+            f'<tr><th scope="row">{N["days"][(d0 + timedelta(i)).weekday()]} {i + 1}</th>'
             + "".join(f"<td>{v}</td>" for v in fila) + f"<td>{sum(fila)}</td></tr>"
             for i, fila in enumerate(G)
         )
@@ -202,7 +198,7 @@ class Pagina:
         return f"""<figure class="chart heat">
 <figcaption><b>{self.t(N["heat_title"])}</b><span>{self.t(N["heat_sub"])}</span></figcaption>
 <div class="hours" aria-hidden="true">{horas}</div>
-<div class="grid" role="img" aria-label="{self.a(N["heat_aria"])}" data-from="{C["desde"]}" data-unit="{self.a(N["heat_unit"])}" data-unit-one="{self.a(N["heat_unit_one"])}">{semanas}<span class="tip" hidden></span></div>
+<div class="grid" role="img" aria-label="{self.a(N["heat_aria"])}" data-unit="{self.a(N["heat_unit"])}" data-unit-one="{self.a(N["heat_unit_one"])}">{semanas}<span class="tip" hidden></span></div>
 <p class="legend"><span>{self.t(N["heat_legend"])}</span>{leyenda}</p>
 <p class="note">{self.t(N["heat_note"])}</p>
 <details><summary>{self.t(N["heat_table_summary"])}</summary><div class="scroll" tabindex="0" role="region" aria-label="{self.a(N["heat_table_caption"])}"><table class="weeks"><caption>{self.t(N["heat_table_caption"])}</caption><thead><tr>{cabeza}</tr></thead><tbody>{filas}</tbody></table></div></details>
@@ -214,7 +210,7 @@ class Pagina:
             semana = [SERIE[i] if 0 <= i < len(SERIE) else None for i in range(inicio, inicio + 7)]
             celdas = "".join(f"<td>{'' if v is None else v}</td>" for v in semana)
             filas.append(
-                f'<tr><th scope="row">{self.fecha(DESDE + timedelta(inicio), "short")}</th>{celdas}'
+                f'<tr><th scope="row">{len(filas) + 1}</th>{celdas}'
                 f"<td>{self.miles(sum(v or 0 for v in semana))}</td></tr>"
             )
         cabeza = "".join(f'<th scope="col">{esc(d)}</th>' for d in [N["week_of"], *N["days"], N["total"]])
@@ -272,7 +268,6 @@ class Pagina:
         F = self.T["failures"]
         cabeza = "".join(f'<th scope="col">{esc(c)}</th>' for c in F["cols"])
         filas = "".join(
-            f'<tr><td class="d"><time datetime="{f["date"]}">{f["date"]}</time></td>'
             f'<th scope="row">{self.t(f["fail"])}</th><td>{self.t(f["rule"])}</td></tr>'
             for f in F["rows"]
         )

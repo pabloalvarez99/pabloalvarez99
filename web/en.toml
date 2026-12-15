@@ -114,29 +114,29 @@ name = "Based"
 text = "Coquimbo, Chile. Spanish and English, native."
 
 [numbers]
-h = "Measured on {measured}"
+h = "Measured"
 p = [
   "I do most of my engineering through multi-agent coding. I design and run a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. Each in its own git worktree. The figures below come from the production codebase that fleet builds and operates.",
   "The agents write most of the code. My work is the system they work inside: how a task is briefed, who owns it, who checks it, what the fleet remembers and what it costs.",
   "That code is private because it runs a real operation. I can walk through the code, the tooling and the agent transcripts in an interview.",
 ]
 chart_title = "Pull requests merged per day"
-chart_sub = "{prs} between {from_long} and {to_long}, about {per_day} a day. The {prs_train} pull requests that the merge train opened to land them are not counted."
-chart_aria = "Bar chart of pull requests merged per day, from {from_long} to {to_long}. {prs} in total. The busiest day was {peak_day}, with {peak}."
-peak = "{peak} on {peak_day}, {peak_batch} of them from a single plan"
+chart_sub = "{prs} over {days} days, about {per_day} a day. The {prs_train} pull requests that the merge train opened to land them are not counted."
+chart_aria = "Bar chart of pull requests merged per day, over {days} days. {prs} in total. The busiest day had {peak}."
+peak = "{peak}, {peak_batch} of them from a single plan"
 slider = "Day. Use the arrow keys to read each day."
 unit = "merged"
 unit_one = "merged"
 table_summary = "Read every day as a table"
 table_caption = "Pull requests merged per day, one row for each week"
-week_of = "Week of"
+week_of = "Week"
 total = "Total"
 days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 cols = ["Count", "What", "How it was counted"]
 
 heat_title = "Claude Code sessions at work, hour by hour"
-heat_sub = "Four weeks, {heat_from} to {heat_to}, in Chile time. Each cell counts the sessions that worked during that hour."
-heat_aria = "Heat map of Claude Code sessions at work in each hour, from {heat_from} to {heat_to}. One row for each day, one column for each hour. {heat_active} of the {heat_hours} hours had sessions at work. The busiest hour had {heat_peak}."
+heat_sub = "Four weeks, in Chile time. Each cell counts the sessions that worked during that hour."
+heat_aria = "Heat map of Claude Code sessions at work in each hour, over four weeks. One row for each day, one column for each hour. {heat_active} of the {heat_hours} hours had sessions at work. The busiest hour had {heat_peak}."
 heat_note = "{heat_sessions} sessions worked in those four weeks. {heat_night}% of that activity fell between midnight and 7 a.m. On {heat_full} of the 28 days, sessions were at work in all 24 hours. The busiest hour had {heat_peak} sessions."
 heat_legend = "Sessions in the hour"
 heat_classes = ["none", "1 to 9", "10 to 24", "25 to 39", "40 or more"]
@@ -149,7 +149,7 @@ day = "Day"
 [[numbers.rows]]
 n = "{prs}"
 what = "Pull requests merged in {days} days"
-how = "GitHub API on the product repo, from its first pull request on Sep 16. The {prs_train} pull requests that the merge train opened to land verified ones on `main` are not counted."
+how = "GitHub API on the product repo, from its first pull request. The {prs_train} pull requests that the merge train opened to land verified ones on `main` are not counted."
 [[numbers.rows]]
 n = "{cycle} h"
 what = "Median time from opening a pull request to merging it"
@@ -173,7 +173,7 @@ how = "Claude Code transcripts on the workstation, which keeps the last 30 days.
 [[numbers.rows]]
 n = "{peak_agents}"
 what = "Agents in one audit snapshot"
-how = "Fleet audit log, Oct 18."
+how = "Fleet audit log."
 [[numbers.rows]]
 n = "{briefs}"
 what = "Briefs written for agents"
@@ -279,11 +279,11 @@ text = "A script if a script can do the job, a small model if not, a large model
 
 [failures]
 h = "Failures that became code"
-p = "A correction I give twice stops being a sentence in a prompt. It becomes a lint, a hook or a script, with a test. Each of these five is in the fleet's code next to the date of the failure that produced it."
+p = "A correction I give twice stops being a sentence in a prompt. It becomes a lint, a hook or a script, with a test. Each of these five is in the fleet's code."
 kit = "Both lists are in the code of [agent-fleet-kit]({kit_url}), next to its tests."
 limits_h = "Limits, as numbers"
 limits_p = "Each limit in the fleet is a number in the code, and each number is there because something costs: tokens, machine load or my attention."
-cols = ["Date", "What failed", "What the code does now"]
+cols = ["What failed", "What the code does now"]
 
 [[failures.rows]]
 date = "2026-11-16"
