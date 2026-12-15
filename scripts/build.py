@@ -170,20 +170,20 @@ def hero():
     svg.add(svg.text(tx, py + 36, "$", "mb", MONO_SIZE, AMBER))
     svg.add(svg.text(tx + 2 * CHAR, py + 36, "whoami", "m", MONO_SIZE, PAPER))
     svg.add(svg.text(tx, py + 88, M["name"], "qb", fit(svg, "qb", M["name"], 42, inner), PAPER))
-    tagline = "AI engineer. Agent systems in production."
+    tagline = "AI Engineer. Also DevOps and platform."
     svg.add(svg.text(tx, py + 119, tagline, "q", fit(svg, "q", tagline, 19, inner), AMBER))
     story = [
-        "I run a fleet of Claude Code agents that",
-        "builds and operates a security platform",
-        f"in production: {n(M['prs_merged'])} pull requests merged",
-        f"in {M['window']['days']} days. No agent approves its own work.",
+        "I built and run the AI assistant of a live",
+        "SaaS product, the fleet of coding agents",
+        f"that ships it ({n(M['prs_merged'])} PRs in {M['window']['days']} days),",
+        "and the CI/CD and servers it runs on.",
     ]
     story_size = min(fit(svg, "q", sentence, 16, inner) for sentence in story)
     for index, sentence in enumerate(story):
         svg.add(svg.text(tx, py + 160 + index * 25, sentence, "q", story_size, SOFT))
     svg.add(svg.text(tx, py + 264, "$", "mb", MONO_SIZE, AMBER))
     svg.add(svg.text(tx + 2 * CHAR, py + 264, "status", "m", MONO_SIZE, PAPER))
-    status = "  open to AI engineering roles"
+    status = "  open to AI and platform roles"
     svg.add(svg.text(tx, py + 264 + LINE, status, "m", MONO_SIZE, MUTED))
     svg.add(
         f'<rect class="cur" x="{tx + len(status) * CHAR + 6:.1f}" y="{py + 264 + LINE - 12}" '
@@ -266,14 +266,14 @@ def hero():
     svg.add(svg.text(872, 555.5, f"measured {M['measured']}", "m", 12, DIM, "end"))
 
     return svg.render(
-        f"{M['name']}, AI engineer. Agent systems in production.",
-        f"A terminal multiplexer with six panes. {M['name']} runs a fleet of Claude Code agents that builds and "
-        f"operates a security platform in production: {n(M['prs_merged'])} pull requests merged in "
+        f"{M['name']}, AI Engineer. Also DevOps and platform.",
+        f"A terminal multiplexer with six panes. {M['name']} built and runs the AI assistant of a live SaaS product, "
+        f"the CI/CD and servers it runs on, and the fleet of coding agents that ships it: {n(M['prs_merged'])} pull requests merged in "
         f"{M['window']['days']} days, {M['runners']} self-hosted runners on {M['machines']} machines and "
         f"{n(M['agent_sessions'])} agent sessions, measured {M['measured']}. "
         "The panes show an orchestrator launching a fixer agent, the fixer opening a pull request, "
         "a watchdog assigning owners, the shared memory answering a question and a separate verifier approving. "
-        "Open to AI engineering roles.",
+        "Open to AI and platform engineering roles.",
         HERO_CSS,
     )
 
