@@ -1,26 +1,33 @@
 # Pablo Figueroa Álvarez
 
-**AI Engineer, LLM agents in production.** Also DevOps and platform engineering.
+**Own your intelligence. I built mine.**
 
-Coquimbo, Chile · Spanish native, English native/bilingual (C2) · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
+The harness. The data. The connections. The runtime. The agents. Built end to end, by me. Most of it isn't on GitHub.
 
-<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez, AI Engineer. Also DevOps and platform. I built and run the AI assistant of a live SaaS product, the fleet of coding agents that ships it (2,794 PRs in 82 days), and the CI/CD and servers it runs on. Open to AI and platform roles.">
+AI Engineer · Coquimbo, Chile · Spanish native, English native/bilingual (C2) · [Website](https://pablofigueroa.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
 
-Since September 2026 I have been the AI & Infrastructure Engineer at Safety Circle, the company behind SAFEDIPRO, a SaaS platform for private security companies. I am also in my 4th year of Information Technology Engineering at Universidad Católica del Norte.
+<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents, end to end. AI Engineer. Agents in production, native Android and iOS, DevOps and platform. Open to AI and platform roles.">
 
-- **The product's AI assistant, in production.** Built on the Claude API with tool use. Each user gets only the tools their role allows, customer names are replaced before the model sees them, and evals run in CI.
-- **A fleet of Claude Code agents.** They write most of the code. I design the system they work in: briefs, ownership, verification, shared memory and cost. A different agent verifies every change.
-- **CI/CD and production infrastructure.** Docker, GitHub Actions on self-hosted runners, and cloud deploys that are checked before and after, with a verified backup and automatic rollback.
+I'm an AI Engineer. I also do DevOps and platform engineering. The proof:
 
-The product's code is private. The projects below are public, and I can walk through the rest in an interview.
+- **My own intelligence stack.** A personal knowledge base and agent memory of around 1 TB, at work and on my own PC at home. Open-source and local models where they fit, from the Hugging Face ecosystem: Transformers, local and self-hosted inference, and fine-tuning workflows.
+- **LLM agents in production, with guardrails.** Tool use on the Anthropic SDK. Each agent gets only the tools its user's role allows. It reads data through a restricted PostgreSQL role with per-tenant Row-Level Security. A redaction layer sits between the data and the model provider. Evals run in CI. Changes roll out in stages: off, shadow, on.
+- **A fleet of AI coding agents.** Claude Code, Codex, Grok Bot and others, each in its own git worktree. The agent that writes never approves its own work: a named verifier signs every verdict.
+- **Agent tooling in Go, Rust and Python.** That includes a CLI and an MCP server in Go that generate 100+ agent tools from an OpenAPI 3.1 contract.
+- **Native mobile apps.** An Android app in Kotlin, released on Google Play, with the release pipeline handled end to end: signed builds, R8, store review and privacy declarations. An iOS app in Swift, with its App Store release in the final stages.
+- **DevOps and platform.** CI/CD with verified backups and automatic rollback, self-hosted CI on GitHub Actions, Linux, Docker and cloud.
+
+Since September 2026 I have been AI & Infrastructure Engineer at Safety Circle. Before that I was a Freelance Software & AI Engineer, from January 2021 to August 2026. I am also in my 4th year of Information Technology Engineering at Universidad Católica del Norte. I'm open to AI engineering roles, and to DevOps and platform roles.
+
+The production code is private. The projects below are public, and I can walk through the rest in an interview.
 
 ## Start here
 
-| Project | What it shows | Stack |
+| Project | What it is | Stack |
 | --- | --- | --- |
-| **[pirca](https://github.com/pabloalvarez99/pirca)** | A transactional shell for AI agents. Every command runs in a jail the Linux kernel enforces and can be undone. Nothing reaches your files until you commit. 272 tests, v0.1.0 released. | Rust, Linux namespaces, seccomp, Landlock, MCP |
-| **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | The tools that launch, assign, watch and resume the agents of the fleet above, with their tests. | Bash, Python, SQLite |
-| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Hybrid retrieval (dense, BM25, RRF). Answers cite their evidence or refuse. Runs offline by default, with deterministic components and no LLM call. | Python, FastAPI, Qdrant |
+| **[pirca](https://github.com/pabloalvarez99/pirca)** | A safety shell for AI coding agents on Linux. Every command the agent runs is jailed by the Linux kernel and recorded as a step you can review, undo or retry. Nothing touches your real files until you commit. 272 tests, v0.1.0 released. | Rust, Linux namespaces, seccomp, Landlock, MCP |
+| **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | The scripts that run a fleet of coding agents. They launch each agent, track who owns each pull request, and send a separate verifier so the author never approves its own change. Ships with its tests. | Bash, Python, SQLite |
+| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Question answering over documents. It cites the exact passages it used and refuses to answer when the evidence is missing. Hybrid retrieval (dense, BM25, RRF). Runs offline by default, with deterministic components and no LLM call. | Python, FastAPI, Qdrant |
 
 ```console
 $ pirca exec 'rm -rf *; ls | wc -l'
@@ -45,9 +52,11 @@ Product work before the AI role: [pharma-server](https://github.com/pabloalvarez
 
 | | |
 | --- | --- |
-| **AI** (LLM and agents since 2023) | Claude API, tool use, MCP servers, RAG, evals in CI, multi-agent orchestration, prompt and token cost control |
+| **AI** (LLM and agents since 2023) | Anthropic SDK (Claude API) with tool use, MCP servers, RAG, evals in CI, multi-agent orchestration, prompt and token cost control |
+| **Open models** | Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows |
+| **Mobile** | Native Android in Kotlin, released on Google Play. Native iOS in Swift, App Store release in its final stages |
 | **DevOps and platform** (4+ years) | Docker, CI/CD, GitHub Actions, self-hosted runners, Linux, Hetzner, Google Cloud and AWS (since 2018) |
-| **Languages and data** | Python and SQL (since 2018), TypeScript, Go, Rust, Kotlin, Bash, PostgreSQL with row-level security |
+| **Languages and data** | Python and SQL (since 2018), TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL with row-level security |
 
 ## The fleet in numbers
 
@@ -72,17 +81,24 @@ A change that skips a checkpoint goes no further.
 
 <br>
 
-**AI Engineer, agentes LLM en producción.** También DevOps y plataforma. Coquimbo, Chile.
+**Sé dueño de tu inteligencia. Yo construí la mía.**
 
-Desde septiembre de 2026 soy AI & Infrastructure Engineer en Safety Circle, la empresa de SAFEDIPRO, una plataforma SaaS para empresas de seguridad privada. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte.
+El harness. Los datos. Las conexiones. El runtime. Los agentes. De punta a punta, hechos por mí. La mayor parte no está en GitHub.
 
-- **El asistente de IA del producto, en producción.** Usa la API de Claude con tool use, permisos por rol y evaluaciones en la CI. Los nombres de los clientes se reemplazan antes de llegar al modelo.
-- **Una flota de agentes de Claude Code.** Escriben la mayor parte del código. Yo diseño el sistema donde trabajan, y otro agente verifica cada cambio: 2.794 pull requests fusionados en 82 días.
-- **CI/CD e infraestructura de producción.** Docker, GitHub Actions con runners propios y despliegues en la nube con comprobaciones, respaldo verificado y rollback automático.
+Soy AI Engineer, en Coquimbo, Chile. También hago DevOps y plataforma.
 
-Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit) y [production-rag](https://github.com/pabloalvarez99/production-rag).
+- **Mi propio stack de inteligencia.** Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB, en el trabajo y en mi PC de casa. Modelos abiertos y locales donde calzan, del ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, y flujos de fine-tuning.
+- **Agentes LLM en producción, con resguardos.** Tool use sobre el SDK de Anthropic, herramientas según el rol del usuario, un rol restringido de PostgreSQL con seguridad a nivel de fila por empresa, una capa de redacción antes del proveedor del modelo, evaluaciones en la CI y despliegue por etapas: apagado, sombra, encendido.
+- **Una flota de agentes de IA que programan.** Claude Code, Codex, Grok Bot y otros, cada uno en su propio worktree de git. El agente que escribe nunca aprueba su propio trabajo: un verificador con nombre firma cada veredicto. 2.794 pull requests fusionados en 82 días.
+- **Herramientas para agentes en Go, Rust y Python.** Entre ellas, una CLI y un servidor MCP en Go que generan más de 100 herramientas desde un contrato OpenAPI 3.1.
+- **Apps móviles nativas.** Una app Android en Kotlin, publicada en Google Play. Una app iOS en Swift, con su publicación en el App Store en la etapa final.
+- **DevOps y plataforma.** CI/CD con respaldos verificados y rollback automático, CI con runners propios en GitHub Actions, Linux, Docker y nube.
 
-Busco trabajo en ingeniería de IA y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
+Desde septiembre de 2026 soy AI & Infrastructure Engineer. Antes fui Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte.
+
+Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), un shell seguro para agentes de IA donde nada toca tus archivos hasta confirmar. [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), los scripts que lanzan, asignan y vigilan una flota. [production-rag](https://github.com/pabloalvarez99/production-rag), preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.
+
+Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
 
 </details>
 

@@ -1,8 +1,8 @@
 # Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que en.toml.
 
-title = "Pablo Figueroa Álvarez, AI Engineer, DevOps y plataforma"
-description = "AI Engineer en Chile. Agentes LLM y un asistente de IA en producción, más el CI/CD, Docker y la infraestructura en la nube donde corren. Proyectos, CV y contacto."
+title = "Pablo Figueroa Álvarez, AI Engineer con su propio stack de inteligencia"
+description = "AI Engineer en Chile, dueño de su stack de inteligencia: harness, datos, runtime y agentes, construidos de punta a punta. Agentes LLM en producción, apps nativas para Android e iOS, DevOps y plataforma. Proyectos, CV y contacto."
 job = "AI Engineer"
 skip = "Saltar al contenido"
 other = "English"
@@ -19,7 +19,7 @@ numbers = "Cifras"
 round = "La ronda"
 tools = "Herramientas"
 pirca = "pirca"
-product = "Producto"
+product = "Construido"
 contact = "Contacto"
 
 [hero]
@@ -27,8 +27,8 @@ aria = "Una sesión de terminal con seis paneles"
 window = "flota"
 count = "sesión ilustrativa"
 replay = "Repetir"
-tagline = "AI Engineer. También DevOps y plataforma."
-story = "Construí y opero el asistente de IA de un producto SaaS en producción, la flota de agentes que lo programa ({prs} pull requests fusionados en {days} días) y el CI/CD y los servidores donde corre."
+tagline = "Sé dueño de tu inteligencia. Yo construí la mía."
+story = "El harness, los datos, las conexiones, el runtime, los agentes. De punta a punta, hechos por mí. AI Engineer: agentes en producción, una flota que programa ({prs} PR fusionados en {days} días), Android e iOS nativos, DevOps y plataforma."
 status = "busco trabajo en IA y plataforma"
 stamp = "VERIFY APPROVED"
 strip = "Los paneles de los agentes"
@@ -85,16 +85,22 @@ cerebro = [
 h = "En resumen"
 [[about.rows]]
 name = "Cargo"
-text = "AI Engineer: agentes LLM, tool use, servidores MCP, RAG y evaluaciones. También DevOps y plataforma."
+text = "AI Engineer: agentes LLM con tool use sobre el SDK de Anthropic, servidores MCP, RAG y evaluaciones. También DevOps y plataforma."
 [[about.rows]]
 name = "Hoy"
-text = "AI & Infrastructure Engineer en Safety Circle, la empresa de SAFEDIPRO, desde septiembre de 2026."
+text = "AI & Infrastructure Engineer en Safety Circle desde septiembre de 2026."
+[[about.rows]]
+name = "Stack propio"
+text = "Mi propio stack de inteligencia, construido de punta a punta: harness, datos, conexiones, runtime y agentes. Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB, en el trabajo y en mi PC de casa. Modelos abiertos y locales donde calzan. La mayor parte no está en GitHub."
 [[about.rows]]
 name = "En producción"
-text = "El [asistente de IA](#product) del producto, su CI/CD y despliegues en la nube con comprobaciones antes y después, respaldo verificado y rollback automático."
+text = "Un [asistente de IA](#product) con resguardos, su CI/CD y despliegues en la nube con comprobaciones antes y después, respaldo verificado y rollback automático."
+[[about.rows]]
+name = "Móvil"
+text = "Una app Android nativa en Kotlin, publicada en Google Play: builds firmados, R8, revisión de la tienda y declaraciones de privacidad. Una app iOS nativa en Swift, con su publicación en el App Store en la etapa final."
 [[about.rows]]
 name = "Experiencia"
-text = "LLM y agentes desde 2023. Docker, CI/CD y Linux por más de 4 años. Python, SQL, AWS y Google Cloud desde 2018."
+text = "Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. LLM y agentes desde 2023. Docker, CI/CD y Linux por más de 4 años. Python, SQL, AWS y Google Cloud desde 2018."
 [[about.rows]]
 name = "Idiomas"
 text = "Español nativo. Inglés nativo/bilingüe (C2)."
@@ -108,9 +114,9 @@ text = "Ingeniería en Tecnologías de la Información, Universidad Católica de
 [numbers]
 h = "Medido el {measured}"
 p = [
-  "Desde septiembre de 2026 opero una flota de agentes de Claude Code que construye y mantiene SAFEDIPRO, una plataforma para empresas de seguridad física: una app Android para guardias, un centro de mando para supervisores, un portal para residentes y la API que los une.",
+  "Desde septiembre de 2026 opero una flota de agentes de IA que programan (Claude Code, Codex, Grok Bot y otros), cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene en mi cargo actual.",
   "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
-  "El código del producto es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
+  "Ese código es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
 ]
 chart_title = "Pull requests fusionados por día"
 chart_sub = "{prs} entre el {from_long} y el {to_long}, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
@@ -249,7 +255,7 @@ name = "`verify-pr`"
 text = "Una skill que planifica las comprobaciones a partir del diff (suites unitarias, Playwright a 390 px, el carril de Android, ratchets) y publica un veredicto firmado que lee la política de fusión."
 [[tools.rows]]
 name = "`verify-scg`"
-text = "Una skill que maneja el producto desplegado como lo hacen sus usuarios: las apps web por el Chrome DevTools Protocol y la app del guardia en un emulador de Android por adb. Deja capturas como evidencia."
+text = "Una skill que maneja el producto desplegado como lo hacen sus usuarios: las apps web por el Chrome DevTools Protocol y la app Android en un emulador por adb. Deja capturas como evidencia."
 [[tools.rows]]
 name = "Tren de fusiones y compuerta de release"
 text = "Las fusiones entran en orden para que `main` siga verde. Un release pasa solo con un archivo de evidencia por etapa."
@@ -362,62 +368,62 @@ name = "Medido"
 text = "Un paso completo cuesta más o menos lo que le cuesta a bubblewrap arrancar un programa: 9,4 ms de CPU contra 8,3 ms, en una máquina ocupada. Buscar el porqué llevó a `pivot_root`, que recorre todas las tareas de la máquina, y a llamarlo una vez en lugar de dos."
 
 [product]
-h = "SAFEDIPRO, el producto"
-p = "Operación en tiempo real para empresas de guardias. El teléfono del guardia tiene tres acciones grandes: ronda, reporte y SOS. Todo lo demás vive en el centro de mando."
-cols = ["Parte", "Para", "Hecho con"]
+h = "Lo que construí en producción"
+p = "Un asistente de IA con resguardos. Apps móviles nativas. Una CLI y un servidor MCP que dan a los agentes las mismas herramientas que usan las personas. El código es privado, así que aquí va el diseño, pieza por pieza."
+cols = ["Pieza", "En qué está", "Hecho con"]
 agents_h = "Hecho también para agentes"
-agents_p = "Cada comando de `safedipro` es una herramienta generada desde el contrato OpenAPI, así que la terminal, un cliente MCP y la API no pueden desalinearse."
+agents_p = "Una CLI y un servidor MCP en Go generan más de 100 herramientas para agentes desde el contrato OpenAPI 3.1, así que la terminal, un cliente MCP y la API no pueden desalinearse."
 shell = [
-  "$ safedipro rondas en curso -o tabla   # rondas en curso, como tabla",
-  "$ safedipro incidentes ver <id>        # un incidente con su evidencia fotográfica",
-  "$ safedipro mcp                        # las mismas herramientas por MCP, para Claude Code u otro cliente",
+  "$ cli rondas en curso -o tabla   # una lista, como tabla",
+  "$ cli incidentes ver <id>        # un registro con su evidencia",
+  "$ cli mcp                        # las mismas herramientas por MCP, para Claude Code u otro cliente",
 ]
 agents_list = [
   "Un token de integración abre solo estas herramientas, con su propio alcance y dentro de su propia empresa. Lo hace cumplir el servidor.",
   "Las respuestas son cortas a propósito: 20 filas y un aviso como «20 de 143», columnas por defecto, sin nulos. Cada línea que lee un agente cuesta tokens.",
   "Una herramienta que cambia datos muestra lo que haría y solo se ejecuta con `confirmar: true`.",
-  "Ninguna herramienta llega al SOS.",
-  "Las herramientas cubren turnos, rondas, incidentes, sitios y reportes. Aparece una nueva cuando un endpoint se marca `x-agent` en el contrato.",
+  "La acción de emergencia no tiene ninguna herramienta.",
+  "Aparece una herramienta nueva cuando un endpoint se marca `x-agent` en el contrato.",
 ]
-assistant_h = "Un asistente dentro del producto"
-assistant_p = "SAFEDIPRO tiene un asistente para supervisores, residentes y guardias, construido sobre la API de Claude. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
+assistant_h = "Un asistente LLM con resguardos"
+assistant_p = "Construí el asistente sobre el SDK de Anthropic, con tool use. Cada usuario recibe solo las herramientas que su rol permite. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
 
 [[product.rows]]
-name = "App del guardia"
-who = "Guardias en su puesto o en ronda"
-how = "Android nativo en Kotlin y Jetpack Compose. Puntos de control con QR y NFC, GPS solo durante el turno, sincronización que funciona sin señal."
+name = "App Android"
+who = "Publicada en Google Play"
+how = "Android nativo en Kotlin y Jetpack Compose, con sincronización que funciona sin señal. El proceso de publicación de punta a punta: builds firmados, R8, revisión de la tienda y declaraciones de privacidad."
 [[product.rows]]
-name = "Mando"
-who = "Supervisores y administradores"
-how = "Next.js. Rondas en vivo, la cola de incidentes y SOS, turnos y reportes diarios de actividad."
+name = "App iOS"
+who = "Publicación en el App Store en la etapa final"
+how = "iOS nativo en Swift."
 [[product.rows]]
-name = "Residente"
-who = "Residentes"
-how = "Next.js, pensado primero para el teléfono. Visitas y encomiendas."
+name = "Apps web"
+who = "En producción"
+how = "Next.js, pensado primero para el teléfono."
 [[product.rows]]
 name = "API"
-who = "Todas las partes"
+who = "En producción"
 how = "Node y TypeScript sobre PostgreSQL con PostGIS, detrás de un contrato OpenAPI congelado."
 [[product.rows]]
-name = "`safedipro`"
-who = "Personas y agentes"
-how = "La CLI y el servidor MCP propios del producto, en Go y sin dependencias."
+name = "CLI y servidor MCP"
+who = "La usan personas y agentes"
+how = "Go, sin dependencias. Cada comando es una herramienta generada desde el contrato."
 
 [[product.assistant]]
 name = "Los nombres no salen."
-text = "El modelo lee un identificador como h4 donde iría el nombre de un sitio. El servidor repone el nombre en la respuesta, así que los nombres de los clientes nunca llegan al proveedor."
+text = "Hay una capa de redacción entre los datos y el proveedor del modelo. El modelo lee un identificador como h4 donde iría el nombre de un cliente. El servidor repone el nombre en la respuesta."
 [[product.assistant]]
 name = "El modelo propone y una persona decide."
-text = "Una escritura llega como una tarjeta con Confirmar y Descartar. Cuando un residente invita a alguien, escribe el nombre del invitado en la tarjeta. El modelo nunca lo ve."
+text = "Una escritura llega como una tarjeta con Confirmar y Descartar. Los datos personales que alguien escribe en la tarjeta nunca llegan al modelo."
 [[product.assistant]]
 name = "El aislamiento vive en la base de datos."
-text = "Cada transacción del asistente toma un rol restringido de Postgres bajo seguridad a nivel de fila. Si no puede tomar el rol, el asistente queda apagado."
+text = "Cada transacción del asistente toma un rol restringido de PostgreSQL bajo seguridad a nivel de fila por empresa. Si no puede tomar el rol, el asistente queda apagado."
 [[product.assistant]]
 name = "El despliegue tiene tres modos."
 text = "Apagado, sombra y encendido, con un presupuesto por empresa."
 [[product.assistant]]
 name = "Las evaluaciones corren en la CI."
-text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos, más una suite en vivo contra el modelo real."
+text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos, más una suite en vivo contra el modelo real. Ninguna herramienta sale sin su caso de evaluación."
 
 [public]
 h = "Proyectos que puedes leer y ejecutar"
@@ -426,13 +432,13 @@ also = "También es público [pharma-server](https://github.com/pabloalvarez99/p
 
 [[public.rows]]
 repo = "pirca"
-text = "Un shell transaccional para agentes de IA, en Rust. Cada comando corre en una jaula que el kernel de Linux hace cumplir, y nada toca tus archivos hasta confirmar. [Cómo funciona](#pirca)."
+text = "Un shell seguro para agentes de IA que programan, en Linux y escrito en Rust. Cada comando del agente corre en una jaula que el kernel de Linux hace cumplir y queda como un paso que puedes revisar, deshacer o reintentar. Nada toca tus archivos reales hasta confirmar. [Cómo funciona](#pirca)."
 [[public.rows]]
 repo = "agent-fleet-kit"
-text = "Las herramientas que lanzan, asignan, vigilan y reanudan una flota de agentes de Claude Code, con sus pruebas. Bash, Python y SQLite. [Qué hace cada una](#tools)."
+text = "Los scripts que operan una flota de agentes que programan. Lanzan cada agente, registran quién es dueño de cada pull request y mandan un verificador aparte, para que el autor nunca apruebe su propio cambio. Bash, Python y SQLite, con sus pruebas. [Qué hace cada una](#tools)."
 [[public.rows]]
 repo = "production-rag"
-text = "Recuperación híbrida (densa, BM25, RRF). Las respuestas citan su evidencia o se niegan a responder."
+text = "Preguntas y respuestas sobre documentos. Cita los pasajes exactos que usó y se niega a responder cuando falta la evidencia. Recuperación híbrida (densa, BM25, RRF), con un arnés de evaluación."
 [[public.rows]]
 repo = "agentic-rag-research"
 text = "Un agente de investigación que planifica, recupera y critica con un presupuesto de pasos, con trazas."
@@ -472,23 +478,29 @@ list = [
 h = "Tecnologías"
 [[stack.rows]]
 name = "IA"
-text = "API de Claude con tool use, Model Context Protocol, RAG, evaluaciones en la CI, Claude Code, orquestación multiagente"
+text = "SDK de Anthropic (API de Claude) con tool use, Model Context Protocol (MCP), RAG, evaluaciones en la CI, orquestación multiagente, Claude Code, Codex"
+[[stack.rows]]
+name = "Modelos abiertos"
+text = "Ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning"
 [[stack.rows]]
 name = "Lenguajes"
-text = "TypeScript, Kotlin, Go, Python, Rust, SQL, shell"
+text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
+[[stack.rows]]
+name = "Móvil"
+text = "Android nativo en Kotlin y Jetpack Compose, iOS nativo en Swift, proceso de publicación en Google Play"
 [[stack.rows]]
 name = "Sistemas"
 text = "Namespaces de Linux, overlayfs, seccomp, Landlock, pseudoterminales"
 [[stack.rows]]
 name = "Producto"
-text = "Express, Postgres con seguridad a nivel de fila, Next.js, Jetpack Compose, Playwright, Maestro"
+text = "Express, Postgres con seguridad a nivel de fila, Next.js, Playwright, Maestro"
 [[stack.rows]]
 name = "Infraestructura"
 text = "Docker, GitHub Actions en runners propios, Linux, Hetzner, Google Cloud, AWS, Vercel"
 
 [contact]
 h = "Contacto"
-p = "Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
+p = "Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. La mayor parte de lo que construí no está en GitHub. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
 github = "GitHub"
 linkedin = "LinkedIn"
 cv = "CV en inglés (PDF)"
