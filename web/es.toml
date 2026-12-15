@@ -37,7 +37,7 @@ caption = "En los paneles, el orquestador lanza un agente para el pull request 4
 write = "Escríbeme a {email}"
 profile = "GitHub"
 linkedin = "LinkedIn"
-cv = "CV en inglés (PDF)"
+cv = "CV (PDF)"
 
 [panes]
 orq-general = [
@@ -105,7 +105,7 @@ name = "Código abierto"
 text = "[pirca](#pirca): un shell transaccional para agentes de IA, en Rust. [agent-fleet-kit]({kit_url}): los scripts que lanzan, asignan y vigilan una flota. [production-rag]({github}/production-rag): preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia. [El resto](#public)."
 [[about.rows]]
 name = "Móvil"
-text = "También publico fuera de la IA. Una app Android nativa (Kotlin), publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad. Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final."
+text = "También publico fuera de la IA. **App nativa de Android (Kotlin):** construida y desplegada, publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad. **App nativa de iOS (Swift):** construida; su publicación en el App Store está en la etapa final."
 [[about.rows]]
 name = "Plataforma"
 text = "DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo."
@@ -397,7 +397,7 @@ how = "Android nativo en Kotlin y Jetpack Compose, con sincronización que funci
 [[product.rows]]
 name = "App iOS"
 who = "Publicación en el App Store en la etapa final"
-how = "iOS nativo en Swift."
+how = "iOS nativo en Swift. Construida; su publicación en el App Store está en la etapa final."
 [[product.rows]]
 name = "Apps web"
 who = "En producción"
@@ -489,7 +489,7 @@ name = "Lenguajes"
 text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
 [[stack.rows]]
 name = "Móvil"
-text = "Android nativo en Kotlin y Jetpack Compose, iOS nativo en Swift, proceso de publicación en Google Play"
+text = "**Android (Kotlin):** nativo, con Jetpack Compose, publicado en Google Play: builds firmados, R8, revisión de la tienda. **iOS (Swift):** nativo, publicación en el App Store en la etapa final."
 [[stack.rows]]
 name = "Sistemas"
 text = "Namespaces de Linux, overlayfs, seccomp, Landlock, pseudoterminales"
@@ -505,7 +505,7 @@ h = "Contacto"
 p = "Busco trabajo en ingeniería de IA, DevOps y plataforma. La mayor parte de lo que construí no está en GitHub. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
 github = "GitHub"
 linkedin = "LinkedIn"
-cv = "CV en inglés (PDF)"
+cv = "CV (PDF)"
 
 [footer]
 made = "Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."

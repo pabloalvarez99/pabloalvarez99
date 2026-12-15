@@ -33,6 +33,7 @@ FUENTES = [  # archivo de origen, archivo de salida
     ("iAWriterMonoS-Bold", "pfa-mono-700"),
 ]
 CARPETA = {"en": "", "es": "es/"}  # idioma -> carpeta dentro del sitio
+CV = {"en": "cv", "es": "cv_es"}  # idioma -> clave del CV en sitio.toml
 PANELES = [  # panel, área de la grilla, segundo en que aparece cada línea
     ("orq-general", "orq", [0.3, 0.8, 1.2, 2.3, 2.7, 3.6]),
     ("arregla-4288", "fix", [2.5, 3.2, 3.8, 4.1, 4.7, 5.0, 5.4]),
@@ -96,9 +97,10 @@ class Pagina:
         }
 
     def t(self, texto):
-        """Texto con sus marcas llenas, como HTML: `código` y [texto](enlace)."""
+        """Texto con sus marcas llenas, como HTML: `código`, **negrita** y [texto](enlace)."""
         texto = esc(texto.format_map(self.V), quote=False)
         texto = re.sub(r"`([^`]+)`", r"<code>\1</code>", texto)
+        texto = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", texto)
         return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', texto)
 
     def a(self, texto):
@@ -151,7 +153,7 @@ class Pagina:
     def enlaces(self, textos, github):
         """CV, LinkedIn y GitHub, en el orden en que los busca un reclutador."""
         return (
-            f'<a href="{self.raiz}{SITIO["cv"]}">{self.t(textos["cv"])}</a>'
+            f'<a href="{self.raiz}{SITIO[CV[self.lang]]}">{self.t(textos["cv"])}</a>'
             f'<a href="{SITIO["linkedin"]}">{self.t(textos["linkedin"])}</a><a href="{SITIO["github"]}">{self.t(github)}</a>'
         )
 
@@ -565,9 +567,10 @@ def main():
     for destino, pagina in salida.items():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(sella(pagina, nombres))
-    cv = OUT / SITIO["cv"]
-    cv.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(WEB / SITIO["cv"], cv)
+    for clave in CV.values():
+        cv = OUT / SITIO[clave]
+        cv.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(WEB / SITIO[clave], cv)
     (OUT / "vercel.json").write_text(json.dumps(servidor(salida.values()), indent=2) + "\n")
     (OUT / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0F1B2D"/>'
