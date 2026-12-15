@@ -170,13 +170,13 @@ def hero():
     svg.add(svg.text(tx, py + 36, "$", "mb", MONO_SIZE, AMBER))
     svg.add(svg.text(tx + 2 * CHAR, py + 36, "whoami", "m", MONO_SIZE, PAPER))
     svg.add(svg.text(tx, py + 88, M["name"], "qb", fit(svg, "qb", M["name"], 42, inner), PAPER))
-    tagline = "AI Engineer. Also DevOps and platform."
+    tagline = "Own your intelligence."
     svg.add(svg.text(tx, py + 119, tagline, "q", fit(svg, "q", tagline, 19, inner), AMBER))
     story = [
-        "I built and run the AI assistant of a live",
-        "SaaS product, the fleet of coding agents",
-        f"that ships it ({n(M['prs_merged'])} PRs in {M['window']['days']} days),",
-        "and the CI/CD and servers it runs on.",
+        "I built mine: the harness, the data,",
+        "the connections, the runtime, the agents.",
+        "Agents in production. A fleet that codes.",
+        "Native Android and iOS. DevOps and platform.",
     ]
     story_size = min(fit(svg, "q", sentence, 16, inner) for sentence in story)
     for index, sentence in enumerate(story):
@@ -241,7 +241,7 @@ def hero():
     pane(svg, 600, 364, 284, 164, "cerebro")
     terminal(svg, 600, 364, [
         (1.0, '$ cb q "why did the gate fail"'),
-        (1.8, "  2026-11-24-release  12-16"),
+        (1.8, "  runbooks/release-gate  12-16"),
         (2.6, "$ cb l orquestador/estado -s hoy"),
         (3.3, f"  38 lines, out of {n(M['notes'])} notes"),
         (4.2, "$ meditate  # nightly"),
@@ -263,14 +263,14 @@ def hero():
             svg.add(f'<rect x="{cursor - 13:.1f}" y="544" width="1" height="14" fill="{RULE}"/>')
         svg.add(svg.text(cursor, 555.5, segment, "m", 12, SOFT))
         cursor += len(segment) * 7.2 + 26
-    svg.add(svg.text(872, 555.5, f"measured {M['measured']}", "m", 12, DIM, "end"))
 
     return svg.render(
-        f"{M['name']}, AI Engineer. Also DevOps and platform.",
-        f"A terminal multiplexer with six panes. {M['name']} built and runs the AI assistant of a live SaaS product, "
-        f"the CI/CD and servers it runs on, and the fleet of coding agents that ships it: {n(M['prs_merged'])} pull requests merged in "
+        f"{M['name']}. Own your intelligence. I built mine.",
+        f"A terminal multiplexer with six panes. {M['name']} built his own intelligence stack end to end: the harness, "
+        "the data, the connections, the runtime and the agents. Agents in production, native Android and iOS apps, "
+        f"DevOps and platform work, and a fleet of coding agents: {n(M['prs_merged'])} pull requests merged in "
         f"{M['window']['days']} days, {M['runners']} self-hosted runners on {M['machines']} machines and "
-        f"{n(M['agent_sessions'])} agent sessions, measured {M['measured']}. "
+        f"{n(M['agent_sessions'])} agent sessions. "
         "The panes show an orchestrator launching a fixer agent, the fixer opening a pull request, "
         "a watchdog assigning owners, the shared memory answering a question and a separate verifier approving. "
         "Open to AI and platform engineering roles.",
