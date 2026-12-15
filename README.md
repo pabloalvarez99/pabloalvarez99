@@ -8,20 +8,34 @@ AI Engineer · Coquimbo, Chile · Spanish native, English native/bilingual (C2) 
 
 <img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents. AI Engineer. Agents in production. Native Android and iOS. DevOps and platform. Open to AI and platform roles.">
 
-**What I know**
+Here is the proof.
 
-- LLM agents and tool use (Anthropic SDK)
-- Guardrails and evals
-- MCP servers and agent tooling (Go, Rust, Python)
-- Multi-agent coding with AI coding agents (Claude Code, Codex, Grok Bot)
-- RAG
-- Open-source and local models (Hugging Face, Transformers, self-hosted inference, fine-tuning)
-- My own agent stack and knowledge base (~1 TB)
-- Native Android (Kotlin), published on Google Play
-- Native iOS (Swift), App Store release in its final stages
-- DevOps and platform (CI/CD, Docker, Linux, GitHub Actions, cloud)
+- A personal knowledge base and agent memory of around 1 TB. At work, and on my own PC at home.
+- Open-source and local models where they fit. Options open across providers.
+- Open-weight models from the Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows. A fraction of the cost of proprietary APIs.
 
-AI & Infrastructure Engineer at Safety Circle. Before that, Freelance Software & AI Engineer, January 2021 – August 2026. 4th-year Information Technology Engineering student at Universidad Católica del Norte. Open to AI engineering, DevOps and platform roles.
+**I build LLM agents with tool use on the Anthropic SDK.** Guardrails are part of the design.
+
+- An agent gets only the tools its user's role allows.
+- It reads data through a restricted PostgreSQL role with per-tenant Row-Level Security.
+- A redaction layer sits between the data and the model provider.
+- Evals run in CI. No tool ships without its eval case. Changes roll out in stages: off, shadow, on.
+
+**I do most of my engineering through multi-agent coding.**
+
+- I design and run a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. Each in its own git worktree.
+- One rule: the agent that writes never approves its own work. A named verifier signs every verdict.
+- I build the tools agents need in Go, Rust and Python. A CLI and an MCP server in Go generate 100+ agent tools from an OpenAPI 3.1 contract.
+
+**I ship beyond AI.**
+
+- A native Android app (Kotlin), released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations.
+- A native iOS app (Swift). Its App Store release is in the final stages.
+- DevOps and platform: CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself.
+
+I'm an AI engineer in Coquimbo, Chile, currently AI & Infrastructure Engineer at Safety Circle (since September 2026) and a 4th-year Information Technology Engineering student at Universidad Católica del Norte. Before that I was a Freelance Software & AI Engineer, from January 2021 to August 2026. I'm native in Spanish and English, and open to AI engineering, DevOps and platform roles.
+
+The production code is private. The projects below are public, and I can walk through the rest in an interview.
 
 ## Start here
 
@@ -58,7 +72,7 @@ Product work before the AI role: [pharma-server](https://github.com/pabloalvarez
 | **Open models** | Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows |
 | **Mobile** | Native Android in Kotlin, released on Google Play. Native iOS in Swift, App Store release in its final stages |
 | **DevOps and platform** (4+ years) | Docker, CI/CD, GitHub Actions, self-hosted runners, Linux, Hetzner, Google Cloud and AWS (since 2018) |
-| **Languages and data** | Python and SQL (since 2018), TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL |
+| **Languages and data** | Python and SQL (since 2018), TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL with row-level security |
 
 ## The fleet in numbers
 
@@ -87,20 +101,32 @@ A change that skips a checkpoint goes no further.
 
 Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub.
 
-**Lo que sé**
+Aquí está la prueba.
 
-- Agentes LLM y tool use (SDK de Anthropic)
-- Resguardos y evaluaciones
-- Servidores MCP y herramientas para agentes (Go, Rust, Python)
-- Programación multiagente con agentes de IA (Claude Code, Codex, Grok Bot)
-- RAG
-- Modelos abiertos y locales (Hugging Face, Transformers, inferencia autoalojada, fine-tuning)
-- Mi propio stack de agentes y base de conocimiento (~1 TB)
-- Android nativo (Kotlin), publicado en Google Play
-- iOS nativo (Swift), publicación en el App Store en la etapa final
-- DevOps y plataforma (CI/CD, Docker, Linux, GitHub Actions, nube)
+- Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa.
+- Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores.
+- Modelos de pesos abiertos del ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning. Una fracción del costo de las API propietarias.
 
-AI & Infrastructure Engineer. Antes, Freelance Software & AI Engineer, enero de 2021 – agosto de 2026. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte. Español nativo e inglés nativo/bilingüe (C2). Coquimbo, Chile.
+**Construyo agentes LLM con tool use sobre el SDK de Anthropic.** Los resguardos son parte del diseño.
+
+- Un agente recibe solo las herramientas que permite el rol de su usuario.
+- Lee los datos con un rol restringido de PostgreSQL, con seguridad a nivel de fila por empresa.
+- Una capa de redacción queda entre los datos y el proveedor del modelo.
+- Las evaluaciones corren en la CI. Ninguna herramienta sale sin su caso de evaluación. Los cambios se despliegan por etapas: apagado, sombra, encendido.
+
+**Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez.**
+
+- Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. 2.794 pull requests fusionados en 82 días.
+- Una regla: el agente que escribe nunca aprueba su propio trabajo. Un verificador con nombre firma cada veredicto.
+- Construyo las herramientas que los agentes necesitan en Go, Rust y Python. Una CLI y un servidor MCP en Go generan más de 100 herramientas desde un contrato OpenAPI 3.1.
+
+**También publico fuera de la IA.**
+
+- Una app Android nativa (Kotlin), publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad.
+- Una app iOS nativa (Swift). Su publicación en el App Store está en la etapa final.
+- DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo.
+
+Soy AI Engineer en Coquimbo, Chile. Desde septiembre de 2026 soy AI & Infrastructure Engineer. Antes fui Freelance Software & AI Engineer, de enero de 2021 a agosto de 2026. Curso 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte. Español nativo e inglés nativo/bilingüe (C2).
 
 Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), un shell seguro para agentes de IA donde nada toca tus archivos hasta confirmar. [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), los scripts que lanzan, asignan y vigilan una flota. [production-rag](https://github.com/pabloalvarez99/production-rag), preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.
 
