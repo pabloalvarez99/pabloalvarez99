@@ -79,6 +79,8 @@ main>section.hero{padding-top:4px}
 .links{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0 0}
 .links a{padding-block:2px}
 .links a:first-child{font-weight:700}
+.me .links{gap:8px 24px;max-width:none;margin:0 0 22px;font:400 16px/1.5 var(--text);color:var(--t-ink)}
+.me .links a{text-decoration-color:var(--mark)}
 
 @media (min-width:1000px){
   .panes{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"me me me orq orq orq" "me me me ver ver ver" "fix fix vig vig mem mem"}
