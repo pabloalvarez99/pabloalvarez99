@@ -114,29 +114,29 @@ name = "Base"
 text = "Coquimbo, Chile. Español e inglés, nativos."
 
 [numbers]
-h = "Medido el {measured}"
+h = "Medido"
 p = [
   "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Diseño y opero una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene.",
   "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
   "Ese código es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
 ]
 chart_title = "Pull requests fusionados por día"
-chart_sub = "{prs} entre el {from_long} y el {to_long}, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
-chart_aria = "Gráfico de barras de pull requests fusionados por día, del {from_long} al {to_long}. {prs} en total. El día con más fusiones fue el {peak_day}, con {peak}."
-peak = "{peak} el {peak_day}, {peak_batch} de un solo plan"
+chart_sub = "{prs} en {days} días, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
+chart_aria = "Gráfico de barras de pull requests fusionados por día, en {days} días. {prs} en total. El día con más fusiones tuvo {peak}."
+peak = "{peak}, {peak_batch} de un solo plan"
 slider = "Día. Usa las flechas para leer cada día."
 unit = "fusionados"
 unit_one = "fusionado"
 table_summary = "Leer cada día en una tabla"
 table_caption = "Pull requests fusionados por día, una fila por semana"
-week_of = "Semana del"
+week_of = "Semana"
 total = "Total"
 days = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 cols = ["Cifra", "Qué", "Cómo se contó"]
 
 heat_title = "Sesiones de Claude Code trabajando, hora por hora"
-heat_sub = "Cuatro semanas, del {heat_from} al {heat_to}, en hora de Chile. Cada celda cuenta las sesiones que trabajaron durante esa hora."
-heat_aria = "Mapa de calor de sesiones de Claude Code trabajando en cada hora, del {heat_from} al {heat_to}. Una fila por día y una columna por hora. {heat_active} de las {heat_hours} horas tuvieron sesiones trabajando. La hora con más actividad tuvo {heat_peak}."
+heat_sub = "Cuatro semanas, en hora de Chile. Cada celda cuenta las sesiones que trabajaron durante esa hora."
+heat_aria = "Mapa de calor de sesiones de Claude Code trabajando en cada hora, durante cuatro semanas. Una fila por día y una columna por hora. {heat_active} de las {heat_hours} horas tuvieron sesiones trabajando. La hora con más actividad tuvo {heat_peak}."
 heat_note = "En esas cuatro semanas trabajaron {heat_sessions} sesiones. El {heat_night} % de esa actividad ocurrió entre la medianoche y las 7 de la mañana. En {heat_full} de los 28 días hubo sesiones trabajando las 24 horas. La hora con más actividad tuvo {heat_peak} sesiones."
 heat_legend = "Sesiones en la hora"
 heat_classes = ["ninguna", "1 a 9", "10 a 24", "25 a 39", "40 o más"]
@@ -149,7 +149,7 @@ day = "Día"
 [[numbers.rows]]
 n = "{prs}"
 what = "Pull requests fusionados en {days} días"
-how = "API de GitHub en el repo del producto, desde su primer pull request el 16 de septiembre. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevar a `main` los ya verificados."
+how = "API de GitHub en el repo del producto, desde su primer pull request. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevar a `main` los ya verificados."
 [[numbers.rows]]
 n = "{cycle} h"
 what = "Mediana del tiempo entre abrir un pull request y fusionarlo"
@@ -173,7 +173,7 @@ how = "Transcripciones de Claude Code en la estación de trabajo, que guarda los
 [[numbers.rows]]
 n = "{peak_agents}"
 what = "Agentes en una misma foto de auditoría"
-how = "Registro de auditoría de la flota, 18 de octubre."
+how = "Registro de auditoría de la flota."
 [[numbers.rows]]
 n = "{briefs}"
 what = "Briefs escritos para agentes"
@@ -279,11 +279,11 @@ text = "Un script si un script puede hacer el trabajo, un modelo chico si no, y 
 
 [failures]
 h = "Fallas que se volvieron código"
-p = "Una corrección que doy dos veces deja de ser una frase en un prompt. Pasa a ser un lint, un hook o un script, con su prueba. Cada una de estas cinco está en el código de la flota junto a la fecha de la falla que la produjo."
+p = "Una corrección que doy dos veces deja de ser una frase en un prompt. Pasa a ser un lint, un hook o un script, con su prueba. Cada una de estas cinco está en el código de la flota."
 kit = "Las dos listas están en el código de [agent-fleet-kit]({kit_url}), junto a sus pruebas."
 limits_h = "Límites, en números"
 limits_p = "Cada límite de la flota es un número en el código, y cada número está ahí porque algo cuesta: tokens, carga de la máquina o mi atención."
-cols = ["Fecha", "Qué falló", "Qué hace el código ahora"]
+cols = ["Qué falló", "Qué hace el código ahora"]
 
 [[failures.rows]]
 date = "2026-11-16"
