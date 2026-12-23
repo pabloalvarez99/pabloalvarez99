@@ -1,45 +1,298 @@
 # Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
-# y data/prs-por-dia.json. `código`, [texto](enlace). Debe tener las mismas claves que en.toml.
+# y data/. `código`, **negrita**, [texto](enlace). Debe tener las mismas claves que en.toml.
 
-title = "Pablo Figueroa Álvarez. Sé dueño de tu inteligencia. Yo construí la mía."
-description = "Sé dueño de tu inteligencia. Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. Agentes LLM en producción, apps nativas para Android e iOS, DevOps y plataforma. Proyectos, CV y contacto."
+title = "Pablo Figueroa Álvarez, AI & Infrastructure Engineer en SAFEDIPRO"
+description = "Construyo agentes LLM y opero la infraestructura que los sostiene en SAFEDIPRO (Safety Circle). Desarrollo con IA desde 2021. También control de acceso, CCTV y redes."
 skip = "Saltar al contenido"
 other = "English"
+menu = "Menú"
 nav_label = "Secciones"
-months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
-months_long = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-date_short = "{day} {month}"
-date_long = "{day} de {month}"
-date_year = "{day} de {month} de {year}"
+months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+date = "{day} de {month} de {year}"
 
 [nav]
-public = "Proyectos"
+work = "Trabajo"
+projects = "Proyectos"
+fleet = "Orquestación"
 numbers = "Cifras"
-round = "La ronda"
-tools = "Herramientas"
-pirca = "pirca"
-product = "Construido"
+experience = "Experiencia"
+skills = "Habilidades"
 contact = "Contacto"
 
 [hero]
-aria = "Una sesión de terminal con seis paneles"
+job = "AI & Infrastructure Engineer"
+org = "SAFEDIPRO (Safety Circle)"
+at = "en"
+lead = "Desarrollo con IA desde 2021, ya son más de 5 años. Construyo agentes y los sistemas que los sostienen: herramientas, apps, datos y servidores, hasta el control de acceso, el CCTV y las redes de edificios y comunidades."
+card = "Desarrollo con IA desde 2021. Agentes, infraestructura, control de acceso, CCTV y redes."  # en la imagen para compartir
+email = "Escríbeme"
+cv = "Descargar CV"
+linkedin = "LinkedIn"
+github = "GitHub"
+tower = "Un edificio de vidrio en corte. Sus seis pisos, de arriba a abajo, son agentes de IA, herramientas para agentes, apps y API, datos, servidores y entrega, y control de acceso, CCTV y redes."
+floors_label = "Pisos del edificio"
+
+[[hero.floors]]
+name = "Agentes de IA"
+text = "Tool use, resguardos, evals"
+[[hero.floors]]
+name = "Herramientas"
+text = "Más de 100 desde un contrato"
+[[hero.floors]]
+name = "Apps y API"
+text = "Android, iOS y web"
+[[hero.floors]]
+name = "Datos"
+text = "PostgreSQL, aislado por empresa"
+[[hero.floors]]
+name = "Servidores y entrega"
+text = "Linux, Docker, CI/CD"
+[[hero.floors]]
+name = "Control de acceso y CCTV"
+text = "Y las redes que los conectan"
+
+[[hero.facts]]
+name = "Vivo en"
+text = "Coquimbo, Chile"
+[[hero.facts]]
+name = "Disponible para"
+text = "Remoto en todo el mundo, híbrido o presencial en Santiago"
+[[hero.facts]]
+name = "Idiomas"
+text = "Español (nativo), inglés (nativo / bilingüe)"
+
+[work]
+h = "Lo que hago en SAFEDIPRO (Safety Circle)"
+p = "SAFEDIPRO (Safety Circle) opera apps web y móviles para edificios y comunidades. Soy su AI & Infrastructure Engineer desde septiembre de 2026 y trabajo en todos los pisos del sistema. El código es privado, así que aquí va el diseño, piso por piso."
+
+[[work.floors]]
+id = "agents"
+name = "Agentes de IA"
+p = [
+  "Construyo agentes LLM con tool use sobre el SDK de Anthropic. Los resguardos son parte del diseño, no una línea en un prompt.",
+]
+steps_h = "Qué pasa con una pregunta"
+after = "Las evaluaciones corren en la CI: inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos. Ninguna herramienta sale sin su caso de evaluación. Los cambios se despliegan por etapas: apagado, sombra, encendido."
+[[work.floors.steps]]
+name = "El rol elige las herramientas."
+text = "El asistente parte solo con las herramientas que permite el rol de ese usuario."
+[[work.floors.steps]]
+name = "La base de datos limita las filas."
+text = "Lee con un rol restringido de PostgreSQL, bajo seguridad a nivel de fila para esa empresa. Si no puede tomar el rol, queda apagado."
+[[work.floors.steps]]
+name = "La redacción oculta los nombres."
+text = "El proveedor del modelo ve un identificador como h4 donde iría el nombre de un cliente."
+[[work.floors.steps]]
+name = "El modelo propone."
+text = "Un cambio en los datos llega como una tarjeta con Confirmar y Descartar."
+[[work.floors.steps]]
+name = "Una persona decide."
+text = "El servidor repone los nombres reales en la respuesta, y el usuario confirma o descarta el cambio."
+
+[[work.floors]]
+id = "tools"
+name = "Herramientas para agentes"
+p = [
+  "Una CLI y un servidor MCP, los dos en Go, generan más de 100 herramientas para agentes desde un contrato OpenAPI 3.1. La CI falla si el código se aparta del contrato, así que la terminal, un cliente MCP y la API siguen iguales.",
+]
+shell = [
+  "$ cli rondas en curso -o tabla  # una lista, como tabla",
+  "$ cli incidentes ver <id>  # un registro con su evidencia",
+  "$ cli mcp  # las mismas herramientas por MCP, para Claude Code u otro cliente",
+]
+list = [
+  "Una herramienta que cambia datos muestra lo que haría, y se ejecuta solo con una confirmación explícita.",
+  "La acción de emergencia no tiene ninguna herramienta.",
+  "Las respuestas son cortas a propósito. Cada línea que lee un agente cuesta tokens.",
+]
+
+[[work.floors]]
+id = "apps"
+name = "Apps y API"
+p = [
+  "Construyo las apps y la API que las sostiene, y llevo su publicación.",
+]
+[[work.floors.parts]]
+name = "Android"
+state = "En Google Play"
+tone = "live"
+text = "Nativa, en Kotlin y Jetpack Compose, con sincronización que funciona sin señal. Llevé la publicación: builds firmados, R8, revisión de la tienda y declaraciones de privacidad."
+[[work.floors.parts]]
+name = "iOS"
+state = "Etapa final, antes del lanzamiento"
+tone = "soon"
+text = "Mando, una app nativa en Swift y SwiftUI. Su publicación en el App Store está en preparación."
+[[work.floors.parts]]
+name = "Web"
+state = "En producción"
+tone = "live"
+text = "Next.js, pensado primero para el teléfono."
+[[work.floors.parts]]
+name = "API"
+state = "En producción"
+tone = "live"
+text = "Node.js y TypeScript, detrás de un contrato OpenAPI congelado."
+
+[[work.floors]]
+id = "data"
+name = "Datos"
+p = [
+  "PostgreSQL con PostGIS. Los datos de un cliente quedan separados de los de otro en la misma base de datos, con seguridad a nivel de fila, así que un error en la app o en un prompt no abre la puerta.",
+]
+
+[[work.floors]]
+id = "infra"
+name = "Servidores y entrega"
+p = [
+  "Opero la producción en Hetzner Cloud: servidores Linux, Docker Compose, Caddy y nginx. Tailscale conecta servidores, servicios y dispositivos por redes privadas.",
+  "Cada versión pasa por GitHub Actions en runners propios, con respaldos verificados y rollback automático.",
+]
+
+[[work.floors]]
+id = "doors"
+name = "Control de acceso, CCTV y redes"
+p = [
+  "La planta baja es física. Tengo experiencia práctica con control de acceso, videovigilancia (CCTV) y sistemas de red para edificios y comunidades.",
+  "Es la parte que la gente toca: quién entra, qué ven las cámaras y la red que lleva las dos cosas.",
+]
+
+[projects]
+h = "Proyectos"
+p = "Código abierto que puedes leer y ejecutar, y productos que construí de punta a punta."
+open = "Código abierto"
+products_h = "Productos"
+more_h = "Más repositorios públicos"
+more_p = "Sistemas pequeños que muestran la recuperación, el flujo de control y las evaluaciones. Los de Python corren sin conexión por defecto, sin clave de API."
+
+[projects.pirca]
+lead = "Un shell transaccional para agentes de IA."
+text = "Un agente con todos los permisos puede borrar lo que no debe. pirca corre cada comando en una jaula que el kernel de Linux hace cumplir (namespaces, seccomp y Landlock), sobre una vista copy-on-write. Nada toca tus archivos reales hasta que confirmas."
+made = "Rust"
+shell = [
+  "$ pirca exec 'rm -rf *; ls | wc -l'",
+  "0",
+  "pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.",
+  "$ pirca undo",
+  "main moved from step 1 to step 0. A commit would write nothing.",
+]
+how = "Cómo funciona pirca"
+more = "Su [documento de diseño]({pirca_url}/blob/main/docs/DESIGN.md), en inglés, registra cada decisión con la medición o la prueba que la respalda, y lista lo que sigue abierto."
+
+[[projects.pirca.rows]]
+name = "La jaula"
+text = "Namespaces de usuario, montajes, PID, red, IPC, UTS y cgroup, una raíz armada sobre un tmpfs vacío, overlayfs, un filtro seccomp y Landlock. Los llama directamente un solo binario de Rust de 1,4 MB, sin dependencias, sin demonio y sin root."
+[[projects.pirca.rows]]
+name = "La transacción"
+text = "Un diario que solo crece, con una cadena SHA-256. `undo`, `redo`, `goto` y `fork` mueven cabezas sobre capas selladas. `race` corre varios intentos a la vez y se queda con el primero que pasa una prueba. `replay` vuelve a correr un paso y dice si cambia los mismos archivos."
+[[projects.pirca.rows]]
+name = "Para agentes"
+text = "Nueve herramientas por MCP. Claude Code con Haiku arregló una prueba que fallaba sin ninguna otra herramienta, y el directorio real quedó como estaba hasta que una persona corrió `commit`."
+[[projects.pirca.rows]]
+name = "Prueba en tu máquina"
+text = "`pirca selftest` intenta 30 salidas desde adentro de una jaula e imprime lo que el kernel respondió a cada una."
+[[projects.pirca.rows]]
+name = "Pruebas"
+text = "272. Una prueba de modelo compara sesiones al azar con lo que muestra el kernel. Otras interrumpen un commit a la mitad, o siembran una falla a propósito para ver que la segunda protección aguanta. La CI las corre en x86-64 y en aarch64."
+
+[[projects.featured]]
+repo = "agent-fleet-kit"
+made = "Bash y Python"
+lead = "Lanza, asigna y vigila una flota de agentes que programan."
+text = "Inicia cada agente, registra quién es dueño de cada pull request y manda un verificador aparte, para que el autor nunca apruebe su propio cambio. SQLite, `gh` y `jq` toman las decisiones. Ninguna herramienta llama a un modelo."
+[[projects.featured]]
+repo = "production-rag"
+made = "Python"
+lead = "Preguntas sobre documentos que prefiere callar antes que adivinar."
+text = "Cita los pasajes exactos que usó y se niega a responder cuando falta la evidencia. Recuperación híbrida: vectores densos, BM25 y fusión de rankings (RRF), con un arnés de evaluación."
+
+[[projects.products]]
+name = "Tu Farmacia"
+state = "En línea"
+tone = "live"
+made = "Next.js en Vercel"
+text = "La tienda en línea de una farmacia, en [tu-farmacia.cl]({farmacia_url}). Pagos con Transbank Webpay Plus, PostgreSQL en Cloud SQL, Firebase y Supabase."
+[[projects.products]]
+name = "pharma-server"
+state = "Repositorio privado"
+tone = "private"
+made = "Rust"
+text = "Un ERP y punto de venta para pymes chilenas que funciona sin conexión. Una API en axum con SurrealDB embebida, un servicio de Windows con instalador MSI generado en GitHub Actions, y un protocolo de federación con mensajes JSON firmados con Ed25519."
+[[projects.products]]
+name = "FarmaciaCompare"
+state = "Hoy fuera de línea"
+tone = "off"
+made = "Google Cloud"
+text = "Comparador de precios de farmacias chilenas. Scrapers en Python sobre Cloud Run Jobs con Cloud Scheduler, y una API en NestJS sobre Cloud Run con Cloud SQL."
+
+[[projects.more]]
+repo = "agentic-rag-research"
+text = "Un agente de investigación que planifica, recupera y critica con un presupuesto de pasos, con trazas."
+[[projects.more]]
+repo = "multi-agent-orchestration"
+text = "Roles explícitos, un presupuesto de traspasos y un modo degradado con tipos."
+[[projects.more]]
+repo = "repomind"
+text = "Preguntas sobre código con fragmentos cortados según el AST y citas `ruta:línea`."
+[[projects.more]]
+repo = "ai-platform"
+text = "Una pasarela con autenticación, límites de tasa, proxy por prefijo y estado agregado."
+[[projects.more]]
+repo = "portero"
+text = "Control de acceso para condominios: una API en Go, una app para guardias en Kotlin e invitaciones con QR. En etapa de laboratorio."
+
+[fleet]
+h = "El sistema donde trabajan mis agentes"
+p = [
+  "Hago la mayor parte de mi ingeniería con muchos agentes a la vez: Claude Code, Codex, Grok Bot y otros, cada uno en su propio worktree de git. SCG/orch es el sistema de orquestación que construí y opero para dirigirlos.",
+  "Una regla lo sostiene: **el agente que escribe nunca aprueba su propio trabajo.**",
+]
+flow_h = "De una tarea a una entrega"
+rails_h = "Presentes en todos los pasos"
+session_h = "Un pull request, tres agentes"
+session_p = "El orquestador le entrega un arreglo a un agente. Otro agente lo verifica y firma el veredicto. La sesión es una ilustración, abreviada, con herramientas que uso todos los días."
+aria = "Una sesión de terminal con tres paneles: el orquestador, el autor y el verificador"
 window = "flota"
 count = "sesión ilustrativa"
 replay = "Repetir"
-tagline = "Sé dueño de tu inteligencia."
-story = "Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub. Agentes en producción. Una flota de agentes: {prs} PR en {days} días. Android e iOS nativos. DevOps y plataforma."
-status = "busco trabajo en IA y plataforma"
 stamp = "VERIFY APPROVED"
 strip = "Los paneles de los agentes"
-bar = ["{prs} PR fusionados en {days} días", "{runners} runners en {machines} máquinas", "{sessions} sesiones de agentes"]
-measured = ""
-caption = "En los paneles, el orquestador lanza un agente para el pull request 4288. El agente lo arregla, abre el pull request y cierra su turno hasta que la CI avise. Otro agente verifica el trabajo y firma el veredicto. La sesión es una ilustración, abreviada, con las herramientas que uso todos los días."
-write = "Escríbeme a {email}"
-profile = "GitHub"
-linkedin = "LinkedIn"
-cv = "CV (PDF)"
+deep_h = "Mira por dentro"
 
-[panes]
+[[fleet.flow]]
+name = "Fila"
+tool = "fila"
+text = "Colas de tareas: qué está pendiente y quién lo toma."
+[[fleet.flow]]
+name = "Worktrees"
+tool = "ws-sync"
+text = "Mantiene sincronizados los worktrees de git de los agentes."
+[[fleet.flow]]
+name = "CI"
+tool = "GitHub Actions"
+text = "Corre en runners propios que yo opero."
+[[fleet.flow]]
+name = "Verificación"
+tool = "e2e-loop"
+text = "Playwright de punta a punta, en ciclo, en una red aislada."
+[[fleet.flow]]
+name = "Entrega"
+tool = "app_entrega"
+text = "Procesos automáticos que entregan las apps."
+
+[[fleet.rails]]
+name = "Gasto"
+tool = "claude-spend"
+text = "Registra lo que cuestan los agentes, tokens incluidos."
+[[fleet.rails]]
+name = "Tablero"
+tool = "dash"
+text = "Muestra el estado del sistema en un solo lugar."
+[[fleet.rails]]
+name = "Memoria compartida"
+tool = "cb"
+text = "Una CLI en Python sobre un vault de Markdown versionado en git, indexado con SQLite FTS5 y ordenado con BM25."
+
+[fleet.panes]
 orq-general = [
   "$ orq-estado",
   "  24 paneles   9 PR abiertos   CI 19 de {runners} ocupados",
@@ -63,148 +316,10 @@ verify-4288 = [
   "  autor arregla-4288, verificador verify-4288",
   "  registro  unit-test-verified",
 ]
-vigia-pr = [
-  "$ vigia-pr  # cada 10 min",
-  "  CI roja, sin dueño  -> arregla-*",
-  "  sin veredicto       -> verify-*",
-  "  PR sin dueño           0",
-  "$ ci-idle-watch",
-  "  runners ociosos        0 de {runners}",
-]
-cerebro = [
-  "$ cb q \"por qué falló la compuerta\"",
-  "  runbooks/release-gate  12-16",
-  "$ cb l orquestador/estado -s hoy",
-  "  38 líneas, de {notes} notas",
-  "$ meditate  # cada noche",
-  "  3 lecciones -> 1 lint, 2 hooks",
-]
-
-[about]
-h = "En resumen"
-[[about.rows]]
-name = "Stack propio"
-text = "Construí mi propio stack de inteligencia: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub."
-[[about.rows]]
-name = "Memoria"
-text = "Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa."
-[[about.rows]]
-name = "Modelos"
-text = "Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores. Modelos de pesos abiertos del ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning. Una fracción del costo de las API propietarias."
-[[about.rows]]
-name = "Agentes"
-text = "Construyo agentes LLM con tool use sobre el SDK de Anthropic. Los resguardos son parte del diseño. Un agente recibe solo las herramientas que permite el rol de su usuario. Lee los datos con un rol restringido de PostgreSQL, con seguridad a nivel de fila por empresa. Una capa de redacción queda entre los datos y el proveedor del modelo. Las evaluaciones corren en la CI. Ninguna herramienta sale sin su caso de evaluación. Los cambios se despliegan por etapas: apagado, sombra, encendido. [El diseño, pieza por pieza](#product)."
-[[about.rows]]
-name = "Flota"
-text = "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Una regla: el agente que escribe nunca aprueba su propio trabajo. Un verificador con nombre firma cada veredicto."
-[[about.rows]]
-name = "Herramientas"
-text = "Construyo las herramientas que los agentes necesitan en Go, Rust y Python. Una CLI y un servidor MCP en Go generan más de 100 herramientas desde un contrato OpenAPI 3.1."
-[[about.rows]]
-name = "Código abierto"
-text = "[pirca](#pirca): un shell transaccional para agentes de IA, en Rust. [agent-fleet-kit]({kit_url}): los scripts que lanzan, asignan y vigilan una flota. [production-rag]({github}/production-rag): preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia. [El resto](#public)."
-[[about.rows]]
-name = "Móvil"
-text = "También publico fuera de la IA. **App nativa de Android (Kotlin):** construida y desplegada, publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad. **App nativa de iOS (Swift):** construida; su publicación en el App Store está en la etapa final."
-[[about.rows]]
-name = "Plataforma"
-text = "DevOps y plataforma: CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo."
-[[about.rows]]
-name = "Base"
-text = "Coquimbo, Chile. Español e inglés, nativos."
-
-[numbers]
-h = "Medido"
-p = [
-  "Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez. Diseño y opero una flota de agentes de IA: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git. Las cifras de abajo salen del código de producción que esa flota construye y mantiene.",
-  "Los agentes escriben la mayor parte del código. Mi trabajo es el sistema donde trabajan: cómo se encarga una tarea, quién es su dueño, quién la revisa, qué recuerda la flota y cuánto cuesta.",
-  "Ese código es privado porque opera un servicio real. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes.",
-]
-chart_title = "Pull requests fusionados por día"
-chart_sub = "{prs} en {days} días, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
-chart_aria = "Gráfico de barras de pull requests fusionados por día, en {days} días. {prs} en total. El día con más fusiones tuvo {peak}."
-peak = "{peak}, {peak_batch} de un solo plan"
-slider = "Día. Usa las flechas para leer cada día."
-unit = "fusionados"
-unit_one = "fusionado"
-table_summary = "Leer cada día en una tabla"
-table_caption = "Pull requests fusionados por día, una fila por semana"
-week_of = "Semana"
-total = "Total"
-days = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
-cols = ["Cifra", "Qué", "Cómo se contó"]
-
-heat_title = "Sesiones de Claude Code trabajando, hora por hora"
-heat_sub = "Cuatro semanas, en hora de Chile. Cada celda cuenta las sesiones que trabajaron durante esa hora."
-heat_aria = "Mapa de calor de sesiones de Claude Code trabajando en cada hora, durante cuatro semanas. Una fila por día y una columna por hora. {heat_active} de las {heat_hours} horas tuvieron sesiones trabajando. La hora con más actividad tuvo {heat_peak}."
-heat_note = "En esas cuatro semanas trabajaron {heat_sessions} sesiones. El {heat_night} % de esa actividad ocurrió entre la medianoche y las 7 de la mañana. En {heat_full} de los 28 días hubo sesiones trabajando las 24 horas. La hora con más actividad tuvo {heat_peak} sesiones."
-heat_legend = "Sesiones en la hora"
-heat_classes = ["ninguna", "1 a 9", "10 a 24", "25 a 39", "40 o más"]
-heat_unit = "sesiones"
-heat_unit_one = "sesión"
-heat_table_summary = "Leer cada hora en una tabla"
-heat_table_caption = "Sesiones de Claude Code trabajando en cada hora, una fila por día"
-day = "Día"
-
-[[numbers.rows]]
-n = "{prs}"
-what = "Pull requests fusionados en {days} días"
-how = "API de GitHub en el repo del producto, desde su primer pull request. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevar a `main` los ya verificados."
-[[numbers.rows]]
-n = "{cycle} h"
-what = "Mediana del tiempo entre abrir un pull request y fusionarlo"
-how = "API de GitHub, sobre los mismos {prs} pull requests. El {day_pct} % se fusionó en menos de un día."
-[[numbers.rows]]
-n = "{commits}"
-what = "Commits en `main`"
-how = "`git rev-list --count origin/main`"
-[[numbers.rows]]
-n = "{ci_runs}"
-what = "Corridas de CI"
-how = "API de GitHub Actions."
-[[numbers.rows]]
-n = "{runners}"
-what = "Runners propios en {machines} máquinas"
-how = "API de runners de Actions. Cuatro PC y un notebook, uno con Windows y WSL, con emuladores de Android."
-[[numbers.rows]]
-n = "{sessions}"
-what = "Sesiones de agentes"
-how = "Transcripciones de Claude Code en la estación de trabajo, que guarda los últimos 30 días."
-[[numbers.rows]]
-n = "{peak_agents}"
-what = "Agentes en una misma foto de auditoría"
-how = "Registro de auditoría de la flota."
-[[numbers.rows]]
-n = "{briefs}"
-what = "Briefs escritos para agentes"
-how = "Archivos de brief. El día con más tuvo {briefs_peak}."
-[[numbers.rows]]
-n = "{notes}"
-what = "Notas en la memoria de la flota"
-how = "Notas Markdown del vault."
-
-[[numbers.rows]]
-n = "{lessons}"
-what = "Lecciones que registró la flota"
-how = "Notas de lección en el vault. Una regla que se repite suma a su cuenta en vez de crear otra nota. La más repetida se registró {lesson_top} veces."
-[[numbers.rows]]
-n = "{scripts}"
-what = "Scripts y CLI escritos para la flota"
-how = "Herramientas de orquestación, CI, verificación y memoria. Sin contar respaldos."
-[[numbers.rows]]
-n = "{loc}"
-what = "Líneas de código en `main`"
-how = "TypeScript, Kotlin, SQL, shell, Python y Go. Sin dependencias ni archivos generados."
-[[numbers.rows]]
-n = "{tests}"
-what = "Archivos de prueba"
-how = "Unitarias y de integración, más {e2e} pruebas de punta a punta en Playwright y Maestro."
 
 [round]
-h = "Cómo llega un cambio a producción"
-p = "Cada cambio hace la misma ronda y se detiene en cada punto de control. Un cambio que se salta un punto no avanza, y el agente que lo escribió nunca es el que lo aprueba."
-back = "Una falla encontrada en producción vuelve como un brief con una prueba que falla."
-
+h = "Los ocho puntos de control entre un brief y producción"
+p = "Un cambio que se salta un punto no avanza. Una falla encontrada en producción vuelve como un brief con una prueba que falla."
 [[round.stops]]
 name = "Brief"
 tool = "brief-lint"
@@ -220,7 +335,7 @@ text = "El arreglo llega con la prueba que lo demuestra."
 [[round.stops]]
 name = "CI"
 tool = "heavy, ci-local"
-text = "{runners} runners propios en {machines} máquinas, Android incluido."
+text = "Runners propios, Android incluido."
 [[round.stops]]
 name = "Verificación"
 tool = "verify-pr"
@@ -239,10 +354,9 @@ tool = "verify-scg"
 text = "Android, web y API, manejados como lo hacen los usuarios."
 
 [tools]
-h = "Lo que construí alrededor de los agentes"
+h = "Herramientas que construí alrededor de los agentes"
 kit = "`herdr-agente`, `vigia-pr`, `espera-ci` y `cb` son de código abierto, con sus pruebas, en [agent-fleet-kit]({kit_url})."
 credits = "La flota también se apoya en trabajo de otros: [Claude Code](https://claude.com/claude-code), [herdr](https://github.com/herdrdev/herdr) para los paneles, [pstack](https://github.com/ericlitman/open-pstack) para las skills de ingeniería y [hyprland-mcp](https://github.com/alderban107/hyprland-mcp) para el control del escritorio."
-
 [[tools.rows]]
 name = "`herdr-agente`"
 text = "Lanza un agente en su propio panel de terminal y su propio worktree de git, con el modelo y el esfuerzo que pide su rol, un brief corto y las reglas del equipo."
@@ -259,257 +373,216 @@ text = "Una skill que planifica las comprobaciones a partir del diff (suites uni
 name = "`verify-scg`"
 text = "Una skill que maneja el producto desplegado como lo hacen sus usuarios: las apps web por el Chrome DevTools Protocol y la app Android en un emulador por adb. Deja capturas como evidencia."
 [[tools.rows]]
-name = "Tren de fusiones y compuerta de release"
-text = "Las fusiones entran en orden para que `main` siga verde. Un release pasa solo con un archivo de evidencia por etapa."
-[[tools.rows]]
 name = "`ci-local`"
 text = "Lee el workflow de GitHub Actions de un commit y corre sus jobs en mis propias máquinas, para probar un release antes de que llegue a la CI."
-[[tools.rows]]
-name = "`cerebro` y `cb`"
-text = "Un vault de Obsidian como memoria compartida de la flota. Los agentes lo leen con una CLI que devuelve una sección y no el archivo entero, porque cada línea cuesta tokens. Cada noche una pasada destila las bitácoras del día en estado vigente y lecciones."
-[[tools.rows]]
-name = "`pablo-mode`"
-text = "Una skill con mis prioridades, mis límites y las preguntas que los agentes no deben hacerme, para que decidan como yo lo haría y sigan trabajando."
 [[tools.rows]]
 name = "`heavy`"
 text = "Un solo carril para las pruebas pesadas. Vigila la carga, la memoria y la temperatura para que veinte agentes no boten la estación de trabajo."
 [[tools.rows]]
 name = "Asignación de modelos"
-text = "Un script si un script puede hacer el trabajo, un modelo chico si no, y un modelo grande para revisar, diseñar, pagos y producción. Una tabla asigna a cada rol un modelo y un nivel de esfuerzo."
+text = "Un script si un script puede hacer el trabajo, un modelo chico si no, y un modelo grande para revisar, diseñar, pagos y producción."
 
 [failures]
-h = "Fallas que se volvieron código"
-p = "Una corrección que doy dos veces deja de ser una frase en un prompt. Pasa a ser un lint, un hook o un script, con su prueba. Cada una de estas cinco está en el código de la flota."
-kit = "Las dos listas están en el código de [agent-fleet-kit]({kit_url}), junto a sus pruebas."
-limits_h = "Límites, en números"
-limits_p = "Cada límite de la flota es un número en el código, y cada número está ahí porque algo cuesta: tokens, carga de la máquina o mi atención."
+h = "Cinco fallas que se volvieron código"
+p = "Una corrección que doy dos veces deja de ser una frase en un prompt. Pasa a ser un lint, un hook o un script, con su prueba."
 cols = ["Qué falló", "Qué hace el código ahora"]
-
 [[failures.rows]]
-date = "2026-11-16"
 fail = "En cuatro días se juntaron 84 reportes de sesión en la carpeta de runbooks, uno por pull request."
 rule = "`cb` guarda una nota con fecha como sección de la bitácora de ese día. En la carpeta de runbooks quedan solo runbooks."
-
 [[failures.rows]]
-date = "2026-11-25"
 fail = "Dos paneles verificaron el mismo commit con el mismo nombre, y los dos firmaron."
 rule = "`nombre-unico` entrega un nombre que nunca se usó, bajo un candado. A cada verificador se le dice con qué nombre firma su veredicto."
-
 [[failures.rows]]
-date = "2026-11-25"
 fail = "El vigía lanzó unas 20 sesiones de una vez, y la carga de la máquina llegó a 138."
 rule = "`vigia-pr` tiene un cupo por vuelta. Por defecto son dos sesiones."
-
 [[failures.rows]]
-date = "2026-12-03"
 fail = "Un comentario citó «VERIFY CHANGES» en medio de una frase. Devolvió un pull request a un agente de arreglo cada tres horas, y nunca llegó a un verificador."
 rule = "Un veredicto solo cuenta como primera línea de un comentario, sola: `VERIFY APPROVED <sha>`."
-
 [[failures.rows]]
-date = "2026-12-06"
 fail = "Dos lanzamientos escribieron el registro a través del mismo archivo temporal, y se perdió una fila."
 rule = "`herdr-agente` escribe el registro bajo `flock`."
 
-[[failures.limits]]
+[limits]
+h = "Límites, en números"
+p = "Cada límite de la flota es un número en el código, y cada número está ahí porque algo cuesta: tokens, carga de la máquina o mi atención."
+[[limits.rows]]
 name = "25 líneas"
 text = "Lo máximo que puede tener un brief. Lo que todo agente debe saber vive en una sola nota, y un lint marca el brief que la copia."
-
-[[failures.limits]]
+[[limits.rows]]
 name = "4 verificadores"
 text = "Los que pueden trabajar a la vez antes de que uno nuevo tenga que esperar a que baje la carga."
-
-[[failures.limits]]
+[[limits.rows]]
 name = "55 minutos, 150.000 tokens"
-text = "Un agente que espera la CI cierra su turno. Su conversación se retoma solo si el último turno tiene menos de 55 minutos y el contexto no pasa de 150.000 tokens, mientras la caché del prompt sigue tibia. Si no, parte una sesión nueva con el resultado en una línea."
-
-[[failures.limits]]
+text = "Un agente que espera la CI cierra su turno. Su conversación se retoma solo si el último turno tiene menos de 55 minutos y el contexto no pasa de 150.000 tokens, mientras la caché del prompt sigue tibia."
+[[limits.rows]]
 name = "1.000 tokens"
-text = "El paquete de contexto con que parte una sesión: la ficha del proyecto, su estado, tres decisiones recientes, las cinco lecciones más repetidas y los runbooks. Recorta primero su sección más larga."
-
-[[failures.limits]]
-name = "40 líneas"
-text = "Lo máximo que puede tener una nota de estado. El estado se sobrescribe y la historia se agrega."
-
-[[failures.limits]]
+text = "El paquete de contexto con que parte una sesión: la ficha del proyecto, su estado, tres decisiones recientes, las cinco lecciones más repetidas y los runbooks."
+[[limits.rows]]
 name = "0,34"
 text = "La similitud desde la que una lección nueva suma a una guardada, medida con BM25 y sin modelo. Sale de un set de pruebas donde 14 paráfrasis deben sumarse y 20 reglas distintas no."
-
-[[failures.limits]]
+[[limits.rows]]
 name = "2 segundos"
 text = "El tope del hook que pone ese contexto frente al agente. Siempre sale con 0, así que un vault roto nunca detiene una sesión."
 
-[pirca]
-h = "pirca, un shell transaccional para agentes"
-p = "Un agente que corre con todos los permisos puede borrar lo que no debe. Un sandbox limita lo que un comando alcanza, pero lo que el comando hizo dentro del límite queda hecho. [pirca]({pirca_url}) es de código abierto y cubre las dos mitades. Cada comando corre en una jaula que el kernel de Linux hace cumplir y deja una capa que se puede leer, deshacer, bifurcar, poner a competir con otros intentos y volver a correr. Nada toca los archivos reales hasta `pirca commit`."
-shell = [
-  "$ pirca exec 'rm -rf *; ls | wc -l'",
-  "0",
-  "pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.",
-  "$ pirca undo",
-  "main moved from step 1 to step 0. A commit would write nothing.",
-]
-more = "Su [documento de diseño]({pirca_url}/blob/main/docs/DESIGN.md), en inglés, registra cada decisión con la medición o la prueba que la respalda, y lista lo que sigue abierto."
+[numbers]
+h = "Medido en el sistema real"
+p = "Estas cifras salen del código de producción que la flota construye y mantiene. Se midieron el {to_long}. Ese código es privado porque opera un servicio real. En una entrevista puedo mostrarlo, con las herramientas y las transcripciones de los agentes."
+chart_title = "Pull requests fusionados por día"
+chart_sub = "{prs} en {days} días, unos {per_day} al día. No se cuentan los {prs_train} pull requests que abrió el tren de fusiones para llevarlos a main."
+chart_aria = "Gráfico de barras de pull requests fusionados por día, en {days} días. {prs} en total. El día con más fusiones tuvo {peak}."
+peak = "{peak}, {peak_batch} de un solo plan"
+slider = "Día. Usa las flechas para leer cada día."
+nth = "Día"
+unit = "fusionados"
+unit_one = "fusionado"
+table_summary = "Leer cada día en una tabla"
+table_caption = "Pull requests fusionados por día, una fila por semana"
+week_of = "Semana"
+total = "Total"
+days = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+cols = ["Cifra", "Qué", "Cómo se contó"]
+more_summary = "Las otras cifras, con cómo se contó cada una"
 
-[[pirca.rows]]
-name = "La jaula"
-text = "Namespaces de usuario, montajes, PID, red, IPC, UTS y cgroup, una raíz armada sobre un tmpfs vacío, overlayfs, un filtro seccomp y Landlock. Los llama directamente un solo binario de Rust de 1,4 MB, sin dependencias, sin demonio y sin root."
-[[pirca.rows]]
-name = "La transacción"
-text = "Un diario que solo crece, con una cadena SHA-256. `undo`, `redo`, `goto` y `fork` mueven cabezas sobre capas selladas. `race` corre varios intentos a la vez y se queda con el primero que pasa una prueba. `replay` vuelve a correr un paso y dice si cambia los mismos archivos."
-[[pirca.rows]]
-name = "Para agentes"
-text = "Nueve herramientas por MCP. Claude Code con Haiku arregló una prueba que fallaba sin ninguna otra herramienta, y el directorio real quedó como estaba hasta que una persona corrió `commit`."
-[[pirca.rows]]
-name = "Prueba en tu máquina"
-text = "`pirca selftest` intenta 30 salidas desde adentro de una jaula e imprime lo que el kernel respondió a cada una."
-[[pirca.rows]]
-name = "Pruebas"
-text = "272. Una prueba de modelo compara sesiones al azar con lo que muestra el kernel, 36 en cada corrida y 450 en una corrida larga. Otras interrumpen un commit a la mitad o siembran una falla a propósito para ver que la segunda protección aguanta. La CI las corre en x86-64 y en aarch64, y después `selftest` como usuario y como root."
-[[pirca.rows]]
-name = "Medido"
-text = "Un paso completo cuesta más o menos lo que le cuesta a bubblewrap arrancar un programa: 9,4 ms de CPU contra 8,3 ms, en una máquina ocupada. Buscar el porqué llevó a `pivot_root`, que recorre todas las tareas de la máquina, y a llamarlo una vez en lugar de dos."
+heat_title = "Sesiones de Claude Code trabajando, hora por hora"
+heat_sub = "Cuatro semanas, en hora de Chile. Cada celda cuenta las sesiones que trabajaron durante esa hora."
+heat_aria = "Mapa de calor de sesiones de Claude Code trabajando en cada hora, durante cuatro semanas. Una fila por día y una columna por hora. {heat_active} de las {heat_hours} horas tuvieron sesiones trabajando. La hora con más actividad tuvo {heat_peak}."
+heat_note = "En esas cuatro semanas trabajaron {heat_sessions} sesiones, con el {heat_night} % de esa actividad entre la medianoche y las 7 de la mañana. La hora con más actividad tuvo {heat_peak}."
+heat_legend = "Sesiones en la hora"
+heat_classes = ["ninguna", "1 a 9", "10 a 24", "25 a 39", "40 o más"]
+heat_unit = "sesiones"
+heat_unit_one = "sesión"
+heat_table_summary = "Leer cada hora en una tabla"
+heat_table_caption = "Sesiones de Claude Code trabajando en cada hora, una fila por día"
+day = "Día"
 
-[product]
-h = "Lo que construí en producción"
-p = "Un asistente de IA con resguardos. Apps móviles nativas. Una CLI y un servidor MCP que dan a los agentes las mismas herramientas que usan las personas. El código es privado, así que aquí va el diseño, pieza por pieza."
-cols = ["Pieza", "En qué está", "Hecho con"]
-agents_h = "Hecho también para agentes"
-agents_p = "Una CLI y un servidor MCP en Go generan más de 100 herramientas para agentes desde el contrato OpenAPI 3.1, así que la terminal, un cliente MCP y la API no pueden desalinearse."
-shell = [
-  "$ cli rondas en curso -o tabla   # una lista, como tabla",
-  "$ cli incidentes ver <id>        # un registro con su evidencia",
-  "$ cli mcp                        # las mismas herramientas por MCP, para Claude Code u otro cliente",
-]
-agents_list = [
-  "Un token de integración abre solo estas herramientas, con su propio alcance y dentro de su propia empresa. Lo hace cumplir el servidor.",
-  "Las respuestas son cortas a propósito: 20 filas y un aviso como «20 de 143», columnas por defecto, sin nulos. Cada línea que lee un agente cuesta tokens.",
-  "Una herramienta que cambia datos muestra lo que haría y solo se ejecuta con `confirmar: true`.",
-  "La acción de emergencia no tiene ninguna herramienta.",
-  "Aparece una herramienta nueva cuando un endpoint se marca `x-agent` en el contrato.",
-]
-assistant_h = "Un asistente LLM con resguardos"
-assistant_p = "Construí el asistente sobre el SDK de Anthropic, con tool use. Cada usuario recibe solo las herramientas que su rol permite. Su diseño salió de una arena: cuatro diseños candidatos de tres familias de modelos, fusionados en un solo contrato antes de escribir código."
+[[numbers.rows]]
+n = "{prs}"
+what = "Pull requests fusionados en {days} días"
+how = "API de GitHub en el repo del producto, desde su primer pull request. No se cuentan los {prs_train} que abrió el tren de fusiones para llevar a `main` los ya verificados."
+[[numbers.rows]]
+n = "{cycle} h"
+what = "Mediana del tiempo entre abrir un pull request y fusionarlo"
+how = "API de GitHub, sobre los mismos {prs} pull requests. El {day_pct} % se fusionó en menos de un día."
+[[numbers.rows]]
+n = "{ci_runs}"
+what = "Corridas de CI"
+how = "API de GitHub Actions."
+[[numbers.rows]]
+n = "{runners}"
+what = "Runners propios en {machines} máquinas"
+how = "API de runners de Actions. Con emuladores de Android."
+[[numbers.rows]]
+n = "{tests}"
+what = "Archivos de prueba"
+how = "Unitarias y de integración, más {e2e} pruebas de punta a punta en Playwright y Maestro."
 
-[[product.rows]]
-name = "App Android"
-who = "Publicada en Google Play"
-how = "Android nativo en Kotlin y Jetpack Compose, con sincronización que funciona sin señal. El proceso de publicación de punta a punta: builds firmados, R8, revisión de la tienda y declaraciones de privacidad."
-[[product.rows]]
-name = "App iOS"
-who = "Publicación en el App Store en la etapa final"
-how = "iOS nativo en Swift. Construida; su publicación en el App Store está en la etapa final."
-[[product.rows]]
-name = "Apps web"
-who = "En producción"
-how = "Next.js, pensado primero para el teléfono."
-[[product.rows]]
-name = "API"
-who = "En producción"
-how = "Node y TypeScript sobre PostgreSQL con PostGIS, detrás de un contrato OpenAPI congelado."
-[[product.rows]]
-name = "CLI y servidor MCP"
-who = "La usan personas y agentes"
-how = "Go, sin dependencias. Cada comando es una herramienta generada desde el contrato."
+[[numbers.more]]
+n = "{commits}"
+what = "Commits en `main`"
+how = "`git rev-list --count origin/main`"
+[[numbers.more]]
+n = "{sessions}"
+what = "Sesiones de agentes"
+how = "Transcripciones de Claude Code en la estación de trabajo, que guarda los últimos 30 días."
+[[numbers.more]]
+n = "{peak_agents}"
+what = "Agentes en una misma foto de auditoría"
+how = "Registro de auditoría de la flota."
+[[numbers.more]]
+n = "{briefs}"
+what = "Briefs escritos para agentes"
+how = "Archivos de brief. El día con más tuvo {briefs_peak}."
+[[numbers.more]]
+n = "{notes}"
+what = "Notas en la memoria de la flota"
+how = "Notas Markdown del vault."
+[[numbers.more]]
+n = "{lessons}"
+what = "Lecciones que registró la flota"
+how = "Notas de lección en el vault. Una regla que se repite suma a su cuenta en vez de crear otra nota."
+[[numbers.more]]
+n = "{scripts}"
+what = "Scripts y CLI escritos para la flota"
+how = "Herramientas de orquestación, CI, verificación y memoria. Sin contar respaldos."
+[[numbers.more]]
+n = "{loc}"
+what = "Líneas de código en `main`"
+how = "TypeScript, Kotlin, SQL, shell, Python y Go. Sin dependencias ni archivos generados."
 
-[[product.assistant]]
-name = "Los nombres no salen."
-text = "Hay una capa de redacción entre los datos y el proveedor del modelo. El modelo lee un identificador como h4 donde iría el nombre de un cliente. El servidor repone el nombre en la respuesta."
-[[product.assistant]]
-name = "El modelo propone y una persona decide."
-text = "Una escritura llega como una tarjeta con Confirmar y Descartar. Los datos personales que alguien escribe en la tarjeta nunca llegan al modelo."
-[[product.assistant]]
-name = "El aislamiento vive en la base de datos."
-text = "Cada transacción del asistente toma un rol restringido de PostgreSQL bajo seguridad a nivel de fila por empresa. Si no puede tomar el rol, el asistente queda apagado."
-[[product.assistant]]
-name = "El despliegue tiene tres modos."
-text = "Apagado, sombra y encendido, con un presupuesto por empresa."
-[[product.assistant]]
-name = "Las evaluaciones corren en la CI."
-text = "Inyección de prompts, fugas entre empresas, cadenas canario y fotos de permisos, más una suite en vivo contra el modelo real. Ninguna herramienta sale sin su caso de evaluación."
-
-[public]
-h = "Proyectos que puedes leer y ejecutar"
-p = "Todos son públicos. Los cinco sistemas en Python corren sin conexión por defecto, con componentes deterministas y sin llamar a un LLM. Muestran la recuperación, el flujo de control y las evaluaciones, no la calidad de un modelo."
-also = "También es público [pharma-server](https://github.com/pabloalvarez99/pharma-server), un ERP y punto de venta en Rust que funciona sin conexión, con licencia propietaria."
-
-[[public.rows]]
-repo = "pirca"
-text = "Un shell seguro para agentes de IA que programan, en Linux y escrito en Rust. Cada comando del agente corre en una jaula que el kernel de Linux hace cumplir y queda como un paso que puedes revisar, deshacer o reintentar. Nada toca tus archivos reales hasta confirmar. [Cómo funciona](#pirca)."
-[[public.rows]]
-repo = "agent-fleet-kit"
-text = "Los scripts que operan una flota de agentes que programan. Lanzan cada agente, registran quién es dueño de cada pull request y mandan un verificador aparte, para que el autor nunca apruebe su propio cambio. Bash, Python y SQLite, con sus pruebas. [Qué hace cada una](#tools)."
-[[public.rows]]
-repo = "production-rag"
-text = "Preguntas y respuestas sobre documentos. Cita los pasajes exactos que usó y se niega a responder cuando falta la evidencia. Recuperación híbrida (densa, BM25, RRF), con un arnés de evaluación."
-[[public.rows]]
-repo = "agentic-rag-research"
-text = "Un agente de investigación que planifica, recupera y critica con un presupuesto de pasos, con trazas."
-[[public.rows]]
-repo = "multi-agent-orchestration"
-text = "Roles explícitos, un presupuesto de traspasos y un modo degradado con tipos."
-[[public.rows]]
-repo = "repomind"
-text = "Preguntas sobre código con fragmentos cortados según el AST y citas `ruta:línea`."
-[[public.rows]]
-repo = "ai-platform"
-text = "Una pasarela con autenticación, límites de tasa, proxy por prefijo y estado agregado."
-
-[work]
-h = "Cómo trabajo"
+[experience]
+h = "Experiencia"
+education_h = "Educación"
+[[experience.jobs]]
+role = "AI & Infrastructure Engineer"
+org = "SAFEDIPRO (Safety Circle)"
+when = "sep. 2026 – actualidad"
+where = "Coquimbo, Chile"
 list = [
-  "El autor nunca aprueba su propio trabajo. Otro agente lo verifica y firma con su propio nombre.",
-  "Cada pull request tiene un solo dueño. Un vigía le asigna uno cuando falta.",
-  "Los agentes esperan eventos, no temporizadores.",
-  "El trabajo lo hace el ejecutor más barato que pueda hacerlo.",
-  "Una corrección que doy dos veces se vuelve un lint, un hook o un script, no un prompt más largo.",
-  "«Listo» viene con el comando, el log y el commit.",
+  "Agentes LLM con tool use sobre el SDK de Anthropic, con resguardos, evaluaciones en la CI y despliegue por etapas.",
+  "Una CLI y un servidor MCP en Go que generan más de 100 herramientas para agentes desde un contrato OpenAPI 3.1.",
+  "Producción en Hetzner Cloud: Linux, Docker Compose, PostgreSQL/PostGIS, CI/CD con respaldos verificados y rollback automático, redes privadas con Tailscale.",
+  "Una app nativa de Android en Kotlin, publicada en Google Play, y una app nativa de iOS en Swift, en su etapa final antes del lanzamiento.",
+  "Control de acceso, CCTV y sistemas de red para edificios y comunidades.",
+  "SCG/orch, el sistema de orquestación detrás de una flota de agentes de IA que programan.",
 ]
-
-[ask]
-h = "Pregúntame por"
+[[experience.jobs]]
+role = "Freelance Software & AI Engineer"
+org = "Independiente"
+when = "ene. 2021 – ago. 2026"
+where = "Remoto, desde Coquimbo"
 list = [
-  "Cómo trabajan {peak_agents} agentes en paralelo sin tocarse los archivos",
-  "Por qué el nombre de un verificador firma su veredicto y nunca se reutiliza",
-  "Qué debe recordar una flota, y cómo lograr que leer esa memoria salga barato",
-  "Cómo responder preguntas sobre clientes sin que sus nombres lleguen al proveedor del modelo",
-  "Cuándo un modelo es la herramienta equivocada y un script de 20 líneas es la correcta",
-  "Cómo mantener ocupada la CI en cinco máquinas sin recalentar ninguna",
+  "Desarrollo con IA desde 2021.",
+  "Desarrollo backend y web en Python, Node.js y React.",
+  "Infraestructura en la nube, Docker, Linux y CI/CD.",
+  "Automatización e integraciones.",
 ]
+[experience.education]
+role = "Ingeniería en Tecnologías de la Información"
+org = "Universidad Católica del Norte (UCN)"
+when = "Estudiante de 4° año, carrera en curso"
+where = "Coquimbo, Chile"
 
-[stack]
-h = "Tecnologías"
-[[stack.rows]]
-name = "IA"
-text = "SDK de Anthropic (API de Claude) con tool use, Model Context Protocol (MCP), RAG, evaluaciones en la CI, orquestación multiagente, Claude Code, Codex"
-[[stack.rows]]
-name = "Modelos abiertos"
-text = "Ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning"
-[[stack.rows]]
+[skills]
+h = "Habilidades"
+[[skills.rows]]
+floor = "agents"
+name = "IA y agentes LLM"
+text = "SDK de Anthropic, tool use, servidores MCP propios, herramientas generadas desde OpenAPI 3.1, evaluaciones en la CI, modo sombra, resguardos, orquestación multiagente, RAG, ecosistema de Hugging Face, inferencia local y autoalojada"
+[[skills.rows]]
+floor = "tools"
 name = "Lenguajes"
-text = "Go, Rust, Python, TypeScript, Kotlin, Swift, SQL, shell"
-[[stack.rows]]
-name = "Móvil"
-text = "**Android (Kotlin):** nativo, con Jetpack Compose, publicado en Google Play: builds firmados, R8, revisión de la tienda. **iOS (Swift):** nativo, publicación en el App Store en la etapa final."
-[[stack.rows]]
-name = "Sistemas"
-text = "Namespaces de Linux, overlayfs, seccomp, Landlock, pseudoterminales"
-[[stack.rows]]
-name = "Producto"
-text = "Express, Postgres con seguridad a nivel de fila, Next.js, Playwright, Maestro"
-[[stack.rows]]
-name = "Infraestructura"
-text = "Docker, GitHub Actions en runners propios, Linux, Hetzner, Google Cloud, AWS, Vercel"
+text = "Python, TypeScript y Node.js, React y Electron, Go, Rust, Bash, SQL, Kotlin, Swift"
+[[skills.rows]]
+floor = "data"
+name = "Datos y backend"
+text = "PostgreSQL y PostGIS, Redis, MinIO (S3), SQLite FTS5, DuckDB, Express, Next.js, API REST con OpenAPI"
+[[skills.rows]]
+floor = "infra"
+name = "DevOps e infraestructura"
+text = "Linux, Docker Compose, GitHub Actions con runners propios, CI/CD con respaldos verificados y rollback automático, Hetzner Cloud, Google Cloud, Vercel, Caddy, nginx, Tailscale, systemd"
+[[skills.rows]]
+floor = "doors"
+name = "Seguridad física y redes"
+text = "Sistemas de control de acceso, CCTV y videovigilancia, redes para edificios y comunidades"
+[[skills.rows]]
+floor = "apps"
+name = "Seguridad de software"
+text = "Namespaces de Linux, seccomp y Landlock, escaneo de secretos con gitleaks, argon2id, JWT y Ed25519"
 
 [contact]
-h = "Contacto"
-p = "Busco trabajo en ingeniería de IA, DevOps y plataforma. La mayor parte de lo que construí no está en GitHub. En una entrevista puedo mostrar el código, las herramientas y las transcripciones de los agentes."
-github = "GitHub"
-linkedin = "LinkedIn"
-cv = "CV (PDF)"
+h = "Conversemos"
+p = "Estoy disponible para roles de AI Engineer, AI Infrastructure Engineer o Full-Stack AI Engineer. Remoto desde cualquier lugar, o híbrido y presencial en Santiago."
+ask_h = "Buenas preguntas para hacerme"
+ask = [
+  "¿Cómo trabajan muchos agentes en paralelo sin tocarse los archivos?",
+  "¿Cómo se responden preguntas sobre clientes sin mostrarle sus nombres al proveedor del modelo?",
+  "¿Cuándo un modelo es la herramienta equivocada, y un script de 20 líneas la correcta?",
+  "¿Qué debe recordar una flota de agentes, y cómo se logra que leerlo salga barato?",
+]
 
 [footer]
-made = "Esta página y mi perfil de GitHub se generan desde el mismo archivo de cifras."
-fonts = "Compuesta en iA Writer Quattro e iA Writer Mono, bajo la [SIL Open Font License]({root}fonts/OFL.txt)."
+made = "Una página estática, sin rastreadores ni scripts de terceros."
+fonts = "Compuesta en Mona Sans e iA Writer Mono, bajo la [SIL Open Font License]({root}fonts/OFL.txt)."
 
 [notfound]
 title = "Página no encontrada"

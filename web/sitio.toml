@@ -17,3 +17,6 @@ kit_url = "https://github.com/pabloalvarez99/agent-fleet-kit"
 
 # Repositorio público de pirca, el shell transaccional para agentes.
 pirca_url = "https://github.com/pabloalvarez99/pirca"
+
+# Tienda en producción de Tu Farmacia.
+farmacia_url = "https://tu-farmacia.cl"
