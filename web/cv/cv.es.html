@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Pablo Figueroa Álvarez, AI & Infrastructure Engineer, CV</title>
+<link rel="stylesheet" href="cv.css">
+<h1>Pablo Figueroa Álvarez</h1>
+<p class="role">AI & Infrastructure Engineer en SAFEDIPRO (Safety Circle) · Full-Stack, DevOps y Plataforma</p>
+<p class="meta">Coquimbo, Chile · <a href="mailto:pablobfa1999@gmail.com">pablobfa1999@gmail.com</a></p>
+<p class="meta"><a href="https://github.com/pabloalvarez99">github.com/pabloalvarez99</a> · <a href="https://pablofigueroa.vercel.app/es/">pablofigueroa.vercel.app/es</a> · <a href="https://www.linkedin.com/in/pablo-figueroa-alvarez">linkedin.com/in/pablo-figueroa-alvarez</a></p>
+
+<h2>Perfil</h2>
+<p>AI & Infrastructure Engineer en SAFEDIPRO (Safety Circle), donde construyo agentes de IA y opero la infraestructura de producción de apps web y móviles para edificios y comunidades: Hetzner Cloud, Linux, Docker Compose, PostgreSQL/PostGIS, CI/CD con GitHub Actions y runners propios, y redes privadas con Tailscale. Desarrollo con IA desde 2021 (más de 5 años). También tengo experiencia práctica con control de acceso, CCTV y sistemas de red para edificios y comunidades. Antes trabajé cinco años como ingeniero de software e IA independiente, en Python, Node.js, Go y Rust. Estudiante de 4° año de Ingeniería en Tecnologías de la Información en la Universidad Católica del Norte (UCN), Coquimbo.</p>
+
+<h2>Habilidades</h2>
+<p><b>IA y agentes LLM:</b> SDK de Anthropic · tool use · servidores MCP propios · herramientas generadas desde OpenAPI 3.1 · evaluaciones en la CI · modo sombra · resguardos (herramientas por rol, capa de redacción, Row-Level Security) · orquestación multiagente · RAG · ecosistema de Hugging Face · inferencia local y autoalojada</p>
+<p><b>Lenguajes:</b> Python · TypeScript y Node.js · React y Electron · Go · Rust · Bash · SQL · Kotlin · Swift</p>
+<p><b>Datos y backend:</b> PostgreSQL + PostGIS · Redis · MinIO (S3) · SQLite FTS5 · DuckDB · Express · Next.js · API REST con OpenAPI</p>
+<p><b>DevOps e infraestructura:</b> Linux · Docker Compose · GitHub Actions con runners propios · CI/CD con respaldos verificados y rollback automático · Hetzner Cloud · Google Cloud · Vercel · Caddy · nginx · Tailscale (redes privadas) · systemd</p>
+<p><b>Seguridad física y redes:</b> sistemas de control de acceso · CCTV / videovigilancia · redes para edificios y comunidades</p>
+<p><b>Seguridad:</b> namespaces, seccomp y Landlock de Linux · escaneo de secretos (gitleaks) · argon2id, JWT y Ed25519</p>
+
+<h2>Experiencia</h2>
+<h3>AI & Infrastructure Engineer</h3>
+<p class="meta">SAFEDIPRO (Safety Circle) · Coquimbo, Chile · sep. 2026 – actualidad</p>
+<ul>
+<li><b>Infraestructura de producción y DevOps:</b> opero la plataforma en Hetzner Cloud: servidores Linux, Docker Compose, PostgreSQL/PostGIS, CI/CD con GitHub Actions y runners propios, respaldos verificados y rollback automático.</li>
+<li><b>Redes privadas:</b> conecto servidores, servicios y dispositivos por redes privadas con Tailscale.</li>
+<li><b>Backend y sistemas:</b> construyo sistemas en Go, Python y Rust, entre ellos una CLI y un servidor MCP en Go que generan más de 100 herramientas para agentes desde un contrato OpenAPI 3.1, con una verificación que hace fallar la CI si el código se aparta del contrato.</li>
+<li><b>Agentes de IA:</b> construyo agentes LLM con tool use sobre el SDK de Anthropic, con los resguardos como parte del diseño: herramientas por rol, un rol restringido de PostgreSQL con Row-Level Security por empresa, y una capa de redacción antes de que los datos lleguen al proveedor del modelo. Ejecuto evaluaciones en la CI; los cambios se despliegan por etapas (apagado, sombra, encendido).</li>
+<li><b>Apps móviles:</b> construí y publiqué una app nativa de Android en Kotlin en Google Play (builds firmados, R8, revisión de la tienda, declaraciones de privacidad), y una app nativa de iOS en Swift cuya publicación en el App Store está en su etapa final.</li>
+<li><b>Control de acceso, CCTV y redes:</b> trabajo práctico con control de acceso, videovigilancia (CCTV) y sistemas de red para edificios y comunidades.</li>
+<li><b>Ingeniería con agentes:</b> diseño y opero una flota de agentes de IA que programan (Claude Code, Codex, Grok Bot y otros) en worktrees de git separados, donde el agente que escribe nunca aprueba su propio trabajo; construí la memoria compartida de la flota, una CLI en Python sobre un vault de Markdown versionado en git, indexado con SQLite FTS5 y ordenado con BM25.</li>
+</ul>
+<section>
+<h3>Freelance Software & AI Engineer</h3>
+<p class="meta">Freelance | Independiente · Remoto, Coquimbo · ene. 2021 – ago. 2026</p>
+<ul>
+<li>Desarrollo backend y web en Python, Node.js y React.</li>
+<li>Infraestructura en la nube, Docker, Linux y CI/CD.</li>
+<li>Automatización e integraciones.</li>
+<li>Desarrollo con IA desde 2021.</li>
+</ul>
+</section>
+<h3>Proyectos anteriores</h3>
+<ul>
+<li><b>pharma-server</b> (Rust): ERP y punto de venta para pymes chilenas que funciona sin conexión. Una API en axum con SurrealDB embebida, un servicio de Windows con instalador MSI generado en GitHub Actions, y un protocolo de federación con mensajes JSON firmados con Ed25519.</li>
+<li><b>FarmaciaCompare</b> (Google Cloud): comparador de precios de farmacias chilenas. Scrapers en Python como Cloud Run Job con Cloud Scheduler, y una API en NestJS en Cloud Run con Cloud SQL; hoy fuera de línea.</li>
+<li><b>Tu Farmacia</b> (Next.js y Vercel) · tu-farmacia.cl: tienda en línea de una farmacia, en producción, con PostgreSQL en Cloud SQL y Firebase.</li>
+</ul>
+
+<h2>Código abierto</h2>
+<ul>
+<li><b>pirca</b> · Rust · github.com/pabloalvarez99/pirca. Un shell transaccional para agentes de IA. Cada comando corre en una jaula que el kernel de Linux hace cumplir (namespaces, seccomp y Landlock) sobre una vista copy-on-write; nada toca los archivos reales hasta confirmar.</li>
+<li><b>agent-fleet-kit</b> · Bash y Python · github.com/pabloalvarez99/agent-fleet-kit. Lanza, asigna y vigila una flota de agentes que programan. Ninguna herramienta llama a un modelo: Bash, Python, SQLite, gh y jq toman las decisiones.</li>
+<li><b>production-rag</b> · github.com/pabloalvarez99/production-rag. Preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.</li>
+</ul>
+
+<h2>Educación</h2>
+<p><b>Ingeniería en Tecnologías de la Información</b> · Universidad Católica del Norte (UCN), Coquimbo, Chile · Estudiante de 4° año, carrera en curso</p>
+
+<h2>Idiomas</h2>
+<p>Español: nativo · Inglés: nativo / bilingüe</p>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pablo Figueroa Álvarez, AI & Infrastructure Engineer, CV</title>
+<link rel="stylesheet" href="cv.css">
+<h1>Pablo Figueroa Álvarez</h1>
+<p class="role">AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle) · Full-Stack, DevOps & Platform</p>
+<p class="meta">Coquimbo, Chile · <a href="mailto:pablobfa1999@gmail.com">pablobfa1999@gmail.com</a></p>
+<p class="meta"><a href="https://github.com/pabloalvarez99">github.com/pabloalvarez99</a> · <a href="https://pablofigueroa.vercel.app">pablofigueroa.vercel.app</a> · <a href="https://www.linkedin.com/in/pablo-figueroa-alvarez">linkedin.com/in/pablo-figueroa-alvarez</a></p>
+
+<h2>Profile</h2>
+<p>AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle), where I build AI agents and run the production infrastructure behind web and mobile apps for buildings and communities: Hetzner Cloud, Linux, Docker Compose, PostgreSQL/PostGIS, CI/CD with GitHub Actions and self-hosted runners, and private networks with Tailscale. Developing with AI since 2021 (5+ years). I also have hands-on experience with access control, CCTV and network systems for buildings and communities. Previously five years as a freelance software and AI engineer, working in Python, Node.js, Go and Rust. 4th-year student of Information Technology Engineering at Universidad Católica del Norte (UCN), Coquimbo.</p>
+
+<h2>Skills</h2>
+<p><b>AI and LLM agents:</b> Anthropic SDK · tool use · custom MCP servers · tools generated from OpenAPI 3.1 · evals in CI · shadow mode · guardrails (per-role tools, redaction layer, Row-Level Security) · multi-agent orchestration · RAG · Hugging Face ecosystem · local and self-hosted inference</p>
+<p><b>Languages:</b> Python · TypeScript and Node.js · React and Electron · Go · Rust · Bash · SQL · Kotlin · Swift</p>
+<p><b>Data and backend:</b> PostgreSQL + PostGIS · Redis · MinIO (S3) · SQLite FTS5 · DuckDB · Express · Next.js · REST APIs with OpenAPI</p>
+<p><b>DevOps and infrastructure:</b> Linux · Docker Compose · GitHub Actions with self-hosted runners · CI/CD with verified backups and automatic rollback · Hetzner Cloud · Google Cloud · Vercel · Caddy · nginx · Tailscale (private networks) · systemd</p>
+<p><b>Physical security and networks:</b> access control systems · CCTV / video surveillance · networks for buildings and communities</p>
+<p><b>Security:</b> Linux namespaces, seccomp and Landlock · secret scanning (gitleaks) · argon2id, JWT and Ed25519</p>
+
+<h2>Experience</h2>
+<h3>AI & Infrastructure Engineer</h3>
+<p class="meta">SAFEDIPRO (Safety Circle) · Coquimbo, Chile · Sep 2026 – present</p>
+<ul>
+<li><b>Production infrastructure and DevOps:</b> run the platform on Hetzner Cloud: Linux servers, Docker Compose, PostgreSQL/PostGIS, CI/CD with GitHub Actions and self-hosted runners, verified backups and automatic rollback.</li>
+<li><b>Private networks:</b> connect servers, services and devices over private networks with Tailscale.</li>
+<li><b>Backend and systems:</b> build systems in Go, Python and Rust, including a CLI and MCP server in Go that generate 100+ agent tools from an OpenAPI 3.1 contract, with a CI check that fails if the code drifts from the contract.</li>
+<li><b>AI agents:</b> build LLM agents with tool use on the Anthropic SDK, with guardrails as part of the design: per-role tools, a restricted PostgreSQL role with per-tenant Row-Level Security, and a redaction layer before data reaches the model provider. Run evals in CI; changes roll out in stages (off, shadow, on).</li>
+<li><b>Mobile apps:</b> built and released a native Android app in Kotlin on Google Play (signed builds, R8, store review, privacy declarations), and a native iOS app in Swift whose App Store release is in its final stages.</li>
+<li><b>Access control, CCTV and networks:</b> hands-on work with access control, video surveillance (CCTV) and network systems for buildings and communities.</li>
+<li><b>AI engineering workflow:</b> design and run a fleet of AI coding agents (Claude Code, Codex, Grok Bot and others) in separate git worktrees, where the agent that writes never approves its own work; built the fleet's shared memory, a Python CLI over a git-versioned Markdown vault indexed with SQLite FTS5 and ranked with BM25.</li>
+</ul>
+<section>
+<h3>Freelance Software & AI Engineer</h3>
+<p class="meta">Freelance | Self-Employed · Remote, Coquimbo · Jan 2021 – Aug 2026</p>
+<ul>
+<li>Backend and web development in Python, Node.js and React.</li>
+<li>Cloud infrastructure, Docker, Linux and CI/CD.</li>
+<li>Automation and integrations.</li>
+<li>Developing with AI since 2021.</li>
+</ul>
+</section>
+<h3>Earlier projects</h3>
+<ul>
+<li><b>pharma-server</b> (Rust): offline-first ERP and point of sale for Chilean small businesses. An axum API with embedded SurrealDB, a Windows service with an MSI installer built in GitHub Actions, and a federation protocol with JSON envelopes signed with Ed25519.</li>
+<li><b>FarmaciaCompare</b> (Google Cloud): price comparison for Chilean pharmacies. Python scrapers as a Cloud Run Job with Cloud Scheduler, and a NestJS API on Cloud Run with Cloud SQL; now offline.</li>
+<li><b>Tu Farmacia</b> (Next.js and Vercel) · tu-farmacia.cl: online store for a pharmacy, in production, with PostgreSQL on Cloud SQL and Firebase.</li>
+</ul>
+
+<h2>Open source</h2>
+<ul>
+<li><b>pirca</b> · Rust · github.com/pabloalvarez99/pirca. A transactional shell for AI agents. Every command runs in a jail enforced by the Linux kernel (namespaces, seccomp and Landlock) over a copy-on-write view; nothing touches the real files until commit.</li>
+<li><b>agent-fleet-kit</b> · Bash and Python · github.com/pabloalvarez99/agent-fleet-kit. Launch, assign and watch a coding-agent fleet. None of the tools calls a model: Bash, Python, SQLite, gh and jq make the decisions.</li>
+<li><b>production-rag</b> · github.com/pabloalvarez99/production-rag. Document Q&A that cites its sources and refuses to answer without evidence.</li>
+</ul>
+
+<h2>Education</h2>
+<p><b>Information Technology Engineering</b> (Ingeniería en Tecnologías de la Información) · Universidad Católica del Norte (UCN), Coquimbo, Chile · 4th-year student, degree in progress</p>
+
+<h2>Languages</h2>
+<p>Spanish: native · English: native / bilingual</p>
+</html>
