@@ -1,49 +1,62 @@
 # Pablo Figueroa Álvarez
 
-**Own your intelligence.**
+**AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle)** · Full-Stack, DevOps & Platform
 
-I built mine: the harness, the data, the connections, the runtime, the agents. Most of it isn't on GitHub.
+Coquimbo, Chile · [Website](https://pablofigueroa.vercel.app/) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [Español](https://pablofigueroa.vercel.app/es/)
 
-Coquimbo, Chile · Spanish and English, native · [Website](https://pablofigueroa.vercel.app/) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [CV en español (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV-ES.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com)
+I build LLM agents and run the production infrastructure behind web and mobile apps for buildings and communities. I have been developing with AI since 2021 (5+ years), first as a freelance software and AI engineer and now at SAFEDIPRO (Safety Circle).
 
-<img src="assets/hero.svg" width="100%" alt="Pablo Figueroa Álvarez. Own your intelligence. I built mine: the harness, the data, the connections, the runtime, the agents. Agents in production. A fleet that codes. Native Android and iOS. DevOps and platform. Open to AI and platform roles.">
+I'm open to AI Engineer, AI Infrastructure Engineer and Full-Stack AI Engineer roles, remote worldwide or hybrid and on-site in Santiago.
 
-Here is the proof.
+## What I do at SAFEDIPRO (Safety Circle)
 
-- A personal knowledge base and agent memory of around 1 TB. At work, and on my own PC at home.
-- Open-source and local models where they fit. Options open across providers.
-- Open-weight models from the Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows. A fraction of the cost of proprietary APIs.
+| Area | What I build and run |
+| --- | --- |
+| **AI agents** | LLM agents with tool use on the Anthropic SDK. Each agent gets only the tools its user's role allows. It reads PostgreSQL through a restricted role with per-tenant Row-Level Security, and a redaction layer sits between the data and the model provider. Evals run in CI, and changes roll out in stages: off, shadow, on. |
+| **Agent tools** | A Go CLI and MCP server that generate 100+ agent tools from an OpenAPI 3.1 contract. CI fails if the code drifts from the contract. |
+| **Infrastructure** | Hetzner Cloud, Linux, Docker Compose, PostgreSQL/PostGIS, Caddy and nginx, private networks with Tailscale, and GitHub Actions on self-hosted runners. Deploys have verified backups and automatic rollback. |
+| **Mobile and web** | A native Android app in Kotlin, published on Google Play. A native iOS app (Mando, in Swift and SwiftUI) in its final stages before launch. Web apps in Next.js. |
+| **Physical security and networks** | Hands-on work with access control, CCTV / video surveillance and networks for buildings and communities. |
 
-**I build LLM agents with tool use on the Anthropic SDK.** Guardrails are part of the design.
+The product code is private because it runs a real operation. I can walk through the design and the tooling in an interview.
 
-- An agent gets only the tools its user's role allows.
-- It reads data through a restricted PostgreSQL role with per-tenant Row-Level Security.
-- A redaction layer sits between the data and the model provider.
-- Evals run in CI. No tool ships without its eval case. Changes roll out in stages: off, shadow, on.
+## The multi-agent system behind the code
 
-**I do most of my engineering through multi-agent coding.**
+I designed, built and operate a custom orchestration system for software engineering with AI agents, `SCG/orch`. It runs a fleet of coding agents (Claude Code, Codex, Grok Bot and others), each in its own git worktree. The agents write most of the code. My work is the system around them: how a task is assigned, who checks it, what the fleet remembers and what it costs. The agent that writes a change never approves it.
 
-- I design and run a fleet of AI coding agents: Claude Code, Codex, Grok Bot and others. Each in its own git worktree.
-- One rule: the agent that writes never approves its own work. A named verifier signs every verdict.
-- I build the tools agents need in Go, Rust and Python. A CLI and an MCP server in Go generate 100+ agent tools from an OpenAPI 3.1 contract.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/route-dark.svg">
+  <img src="assets/route-light.svg" width="100%" alt="Eight checkpoints on a closed round: brief, agent, pull request, CI, verify, merge train, release gate, production. A failure found in production comes back as a brief with a failing test.">
+</picture>
 
-**I ship beyond AI.**
+| Part | What it does |
+| --- | --- |
+| `fila` | Task queues that hand work to the agents. |
+| `ws-sync` | Keeps the agents' git worktrees in sync. |
+| `app_entrega` | Automated delivery pipelines for the apps. |
+| `e2e-loop` | Playwright end-to-end verification loops in an isolated network. |
+| `claude-spend` | Token and spend tracking. |
+| `dash` | A dashboard for the whole fleet. |
+| `cb` | The fleet's shared memory: a Python CLI over a git-versioned Markdown vault, indexed with SQLite FTS5 and ranked with BM25. |
+| CI | GitHub Actions on self-hosted runners. |
 
-- **Native Android app (Kotlin):** built and deployed, released on Google Play. I ran the release pipeline: signed builds, R8, store review, privacy declarations.
-- **Native iOS app (Swift):** built; its App Store release is in the final stages.
-- **DevOps and platform:** CI/CD with verified backups and automatic rollback. Self-hosted CI on GitHub Actions. Production on Linux with Docker, on cloud infrastructure I manage myself.
+Measured on 2026-12-07, on the private product repository:
 
-The production code is private. The projects below are public. I can walk through the rest in an interview.
+| | Count | How it was counted |
+| --- | ---: | --- |
+| Pull requests merged | 2,794&nbsp;in&nbsp;82&nbsp;days | GitHub API, from the first pull request on 2026-09-16. The 836 that the merge train opened to land verified ones are not counted. |
+| Median time from opening a pull request to merging it | 7&nbsp;h | GitHub API, over the same 2,794 pull requests. |
+| CI runs | 16,156 | GitHub Actions API. |
+| Self-hosted runners | 23&nbsp;on&nbsp;5&nbsp;machines | GitHub Actions runners API. |
+| Agent sessions | 7,694 | Claude Code transcripts on the workstation, which keeps the last 30 days. |
 
-Open to AI engineering, DevOps and platform roles.
-
-## Start here
+## Open source
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| **[pirca](https://github.com/pabloalvarez99/pirca)** | A safety shell for AI coding agents on Linux. Every command the agent runs is jailed by the Linux kernel and recorded as a step you can review, undo or retry. Nothing touches your real files until you commit. 272 tests, v0.1.0 released. | Rust, Linux namespaces, seccomp, Landlock, MCP |
-| **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | The scripts that run a fleet of coding agents. They launch each agent, track who owns each pull request, and send a separate verifier so the author never approves its own change. Ships with its tests. | Bash, Python, SQLite |
-| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Question answering over documents. It cites the exact passages it used and refuses to answer when the evidence is missing. Hybrid retrieval (dense, BM25, RRF). Runs offline by default, with deterministic components and no LLM call. | Python, FastAPI, Qdrant |
+| **[pirca](https://github.com/pabloalvarez99/pirca)** | A transactional shell for AI agents. Every command runs in a jail that the Linux kernel enforces, over a copy-on-write view. You can read, undo, fork or retry each step, and nothing touches the real files until you commit. | Rust, Linux namespaces, seccomp, Landlock, MCP |
+| **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | Scripts from the fleet above, with their tests. They launch agents, track who owns each pull request, wait for CI and share memory. None of them calls a model. | Bash, Python, SQLite, `gh`, `jq` |
+| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Question answering over documents. It cites the passages it used and refuses to answer without evidence. Hybrid retrieval: dense, BM25 and RRF. | Python, FastAPI, Qdrant |
 
 ```console
 $ pirca exec 'rm -rf *; ls | wc -l'
@@ -53,65 +66,33 @@ $ pirca undo
 main moved from step 1 to step 0. A commit would write nothing.
 ```
 
-## More public work
+Four smaller systems complete the set. Like production-rag, each has a `v1.0.0` release and runs offline by default with deterministic components, so they show control flow, limits and evals, not model quality.
 
-These four have a `v1.0.0` release and run offline, with deterministic components and no LLM call. They show the control flow, limits and evals, not model quality.
+- [ai-platform](https://github.com/pabloalvarez99/ai-platform) is an API gateway for AI services, with auth, rate limits, prefix proxying and aggregate status.
+- [multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration) coordinates research, critic and writer agents under a handoff budget, with a typed degraded mode.
+- [agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research) is a research agent that plans, retrieves and critiques under a step budget, with traces.
+- [repomind](https://github.com/pabloalvarez99/repomind) answers questions about code over AST-aware chunks, with `path:line` citations.
 
-- [agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research): a research agent that plans, retrieves and critiques under a step budget, with traces.
-- [multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration): explicit roles, a handoff budget and a typed degraded mode.
-- [repomind](https://github.com/pabloalvarez99/repomind): code Q&A with `path:line` citations.
-- [ai-platform](https://github.com/pabloalvarez99/ai-platform): an API gateway with auth, rate limits and aggregate status.
+## Other projects
 
-Also public: [pharma-server](https://github.com/pabloalvarez99/pharma-server), an offline-first ERP and point of sale in Rust with Windows and Android clients (public code, proprietary license).
+- **[Tu Farmacia](https://tu-farmacia.cl)** is an online pharmacy in production. It uses Next.js on Vercel, Transbank Webpay Plus payments, PostgreSQL on Cloud SQL, Firebase and Supabase.
+- **pharma-server** (private code) is an offline-first ERP and point of sale for Chilean small businesses, in Rust. It has an axum API, embedded SurrealDB, a Windows service with an MSI installer built in GitHub Actions, and a federation protocol with Ed25519-signed JSON envelopes.
+- **[FarmaciaCompare](https://github.com/pabloalvarez99/FarmaciaCompare)** compared prices across Chilean pharmacies on Google Cloud, with Python scrapers on Cloud Run Jobs and a NestJS API on Cloud Run and Cloud SQL. It is now offline.
+- **[portero](https://github.com/pabloalvarez99/portero)** is a condo access-control system in Go and Kotlin, in lab stage.
 
 ## Skills
 
 | | |
 | --- | --- |
-| **AI** | Anthropic SDK (Claude API) with tool use, MCP servers, RAG, evals in CI, multi-agent orchestration, prompt and token cost control |
-| **Open models** | Hugging Face ecosystem: Transformers, local and self-hosted inference, fine-tuning workflows |
-| **Mobile** | Native Android in Kotlin, released on Google Play. Native iOS in Swift, App Store release in its final stages |
-| **DevOps and platform** | Docker, CI/CD, GitHub Actions, self-hosted runners, Linux, Hetzner, Google Cloud and AWS |
-| **Languages and data** | Python, SQL, TypeScript, Go, Rust, Kotlin, Swift, Bash, PostgreSQL with row-level security |
+| **AI and LLM agents** | Anthropic SDK, tool use, custom MCP servers, tools generated from OpenAPI 3.1, evals in CI, shadow mode, guardrails, multi-agent orchestration, RAG, Hugging Face ecosystem, local and self-hosted inference |
+| **Languages** | Python, TypeScript and Node.js, React and Electron, Go, Rust, Bash, SQL, Kotlin, Swift |
+| **Data and backend** | PostgreSQL with PostGIS, Redis, MinIO (S3), SQLite FTS5, DuckDB, Express, Next.js, REST APIs with OpenAPI |
+| **DevOps and infrastructure** | Linux, Docker Compose, GitHub Actions with self-hosted runners, CI/CD with verified backups and automatic rollback, Hetzner Cloud, Google Cloud, Vercel, Caddy, nginx, Tailscale, systemd |
+| **Physical security and networks** | Access control systems, CCTV / video surveillance, networks for buildings and communities |
+| **Security** | Linux namespaces, seccomp, Landlock, secret scanning with gitleaks, argon2id, JWT, Ed25519 |
 
-<details>
-<summary>En español</summary>
+## Education and languages
 
-<br>
+Fourth-year student of Information Technology Engineering at Universidad Católica del Norte (UCN) in Coquimbo. I started in 2023 and the degree is in progress. Spanish is my native language, and my English is native / bilingual.
 
-**Sé dueño de tu inteligencia.**
-
-Yo construí la mía: el harness, los datos, las conexiones, el runtime, los agentes. La mayor parte no está en GitHub.
-
-Aquí está la prueba.
-
-- Una base de conocimiento personal y memoria de agentes de alrededor de 1 TB. En el trabajo y en mi PC de casa.
-- Modelos abiertos y locales donde calzan. Opciones abiertas entre proveedores.
-- Modelos de pesos abiertos del ecosistema de Hugging Face: Transformers, inferencia local y autoalojada, flujos de fine-tuning. Una fracción del costo de las API propietarias.
-
-**Construyo agentes LLM con tool use sobre el SDK de Anthropic.** Los resguardos son parte del diseño.
-
-- Un agente recibe solo las herramientas que permite el rol de su usuario.
-- Lee los datos con un rol restringido de PostgreSQL, con seguridad a nivel de fila por empresa.
-- Una capa de redacción queda entre los datos y el proveedor del modelo.
-- Las evaluaciones corren en la CI. Ninguna herramienta sale sin su caso de evaluación. Los cambios se despliegan por etapas: apagado, sombra, encendido.
-
-**Hago la mayor parte de mi ingeniería con varios agentes que programan a la vez.**
-
-- Diseño y opero una flota de agentes de IA que programan: Claude Code, Codex, Grok Bot y otros. Cada uno en su propio worktree de git.
-- Una regla: el agente que escribe nunca aprueba su propio trabajo. Un verificador con nombre firma cada veredicto.
-- Construyo las herramientas que los agentes necesitan en Go, Rust y Python. Una CLI y un servidor MCP en Go generan más de 100 herramientas desde un contrato OpenAPI 3.1.
-
-**También publico fuera de la IA.**
-
-- **App nativa de Android (Kotlin):** construida y desplegada, publicada en Google Play. Llevé el proceso de publicación: builds firmados, R8, revisión de la tienda, declaraciones de privacidad.
-- **App nativa de iOS (Swift):** construida; su publicación en el App Store está en la etapa final.
-- **DevOps y plataforma:** CI/CD con respaldos verificados y rollback automático. CI con runners propios en GitHub Actions. Producción en Linux con Docker, en infraestructura en la nube que administro yo mismo.
-
-Para empezar: [pirca](https://github.com/pabloalvarez99/pirca), un shell seguro para agentes de IA donde nada toca tus archivos hasta confirmar. [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit), los scripts que lanzan, asignan y vigilan una flota. [production-rag](https://github.com/pabloalvarez99/production-rag), preguntas sobre documentos que cita sus fuentes y se niega a responder sin evidencia.
-
-Coquimbo, Chile. Español e inglés, nativos. Busco trabajo en ingeniería de IA, y también en DevOps y plataforma. [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV-ES.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [La web en español](https://pablofigueroa.vercel.app/es/)
-
-</details>
-
-<sub>The graphics are set in PFA Text and PFA Mono, subsets of iA Writer Quattro S and iA Writer Mono S, used under the <a href="assets/OFL.txt">SIL Open Font License</a>.</sub>
+<sub>The graphic is set in PFA Text and PFA Mono, subsets of iA Writer Quattro S and iA Writer Mono S, used under the <a href="assets/OFL.txt">SIL Open Font License</a>.</sub>
