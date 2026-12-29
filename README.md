@@ -52,6 +52,16 @@ Measured on 2026-12-07 on the private product repository:
 
 ## Open source
 
+### New: Aporte series
+
+Civic and climate tools, MIT licensed.
+
+- **[suelovivo](https://github.com/pabloalvarez99/suelovivo)** (Rust) — How much the ground under your city is moving, measured from orbit.
+- **[abrigo](https://github.com/pabloalvarez99/abrigo)** (Rust) — Where your home loses its heat, and what to fix first.
+- **[cauce](https://github.com/pabloalvarez99/cauce)** (Rust) — Which ravines and rivers wake up with the coming rain.
+
+### AI agents & infra
+
 | Project | What it is | Stack |
 | --- | --- | --- |
 | **[pirca](https://github.com/pabloalvarez99/pirca)** | Transactional shell for AI agents. Every command runs in a Linux kernel jail over a copy-on-write view; inspect, undo, fork or retry steps — nothing touches real files until commit. | Rust, Linux namespaces, seccomp, Landlock, MCP |
@@ -68,17 +78,21 @@ main moved from step 1 to step 0. A commit would write nothing.
 
 Four companion `v1.0.0` systems run offline by default with deterministic components to demonstrate control flow, budgets, observability and evals:
 
-- **[ai-platform](https://github.com/pabloalvarez99/ai-platform)** — API gateway for AI services (auth, rate limits, prefix proxying, aggregate status).
-- **[multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration)** — Multi-agent orchestrator with explicit roles, handoff budgets, typed degraded mode and auditable traces.
-- **[agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research)** — Research agent that plans, retrieves and critiques under a step budget, with cited reports and evals.
-- **[repomind](https://github.com/pabloalvarez99/repomind)** — Code Q&A over AST-aware chunks with `path:line` citations.
+- **[ai-platform](https://github.com/pabloalvarez99/ai-platform)** (Python) — API gateway for AI services (auth, rate limits, prefix proxying, aggregate status).
+- **[multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration)** (Python) — Multi-agent orchestrator with explicit roles, handoff budgets, typed degraded mode and auditable traces.
+- **[agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research)** (Python) — Research agent that plans, retrieves and critiques under a step budget, with cited reports and evals.
+- **[repomind](https://github.com/pabloalvarez99/repomind)** (Python) — Code Q&A over AST-aware chunks with `path:line` citations.
 
-## Selected projects
+### Products
 
 - **[Tu Farmacia](https://tu-farmacia.cl)** — Production online pharmacy built with TypeScript / Next.js on Vercel, Supabase, PostgreSQL on Google Cloud SQL, Firebase and Transbank Webpay Plus.
 - **pharma-server** ([releases](https://github.com/pabloalvarez99/pharma-server-releases)) — Offline-first ERP and point of sale in Rust (private source): axum API, embedded SurrealDB, Windows MSI installer built in GitHub Actions, and Ed25519-signed federation envelopes.
-- **[FarmaciaCompare](https://github.com/pabloalvarez99/FarmaciaCompare)** — Chilean pharmacy price comparison on Google Cloud: Python scrapers on Cloud Run Jobs, NestJS API on Cloud Run / Cloud SQL, Next.js web (now offline).
-- **[portero](https://github.com/pabloalvarez99/portero)** — Lab-stage condo access-control system: Go API, Kotlin Android guard app and edge service with QR invites.
+- **[FarmaciaCompare](https://github.com/pabloalvarez99/FarmaciaCompare)** (Python) — Chilean pharmacy price comparison on Google Cloud: Python scrapers on Cloud Run Jobs, NestJS API on Cloud Run / Cloud SQL, Next.js web (now offline).
+- **[portero](https://github.com/pabloalvarez99/portero)** (Go) — Lab-stage condo access-control system: Go API, Kotlin Android guard app and edge service with QR invites.
+- **[prescribo](https://github.com/pabloalvarez99/prescribo)** (TypeScript) — Prototype for digital prescriptions, medical orders and certificates in Chile. Demo data only.
+- **[GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App)** (TypeScript) — Field geology data capture: Kotlin Android app, Next.js web and desktop app, synced through Firebase and Supabase.
+- **[portafolio-3d](https://github.com/pabloalvarez99/portafolio-3d)** (HTML) — Interactive three.js walkthrough in 22 scales, from a silicon crystal lattice to a fleet of AI agents.
+- **[ChileArrienda](https://github.com/pabloalvarez99/ChileArrienda)** (TypeScript) — Early prototype of a rental platform for Chile: Rust modular monolith with a Next.js web app. Not in production.
 
 ## Skills
 

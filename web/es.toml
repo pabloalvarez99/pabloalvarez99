@@ -163,6 +163,9 @@ open = "Código abierto"
 products_h = "Productos"
 more_h = "Más repositorios públicos"
 more_p = "Sistemas pequeños que muestran la recuperación, el flujo de control y las evaluaciones. Los de Python corren sin conexión por defecto, sin clave de API."
+aporte_h = "Nuevo: serie Aporte"
+aporte_p = "Herramientas cívicas y climáticas, con licencia MIT."
+agents_h = "Agentes de IA e infraestructura"
 
 [projects.pirca]
 lead = "Un shell transaccional para agentes de IA."
@@ -219,26 +222,77 @@ made = "Rust"
 text = "Un ERP y punto de venta para pymes chilenas que funciona sin conexión. Una API en axum con SurrealDB embebida, un servicio de Windows con instalador MSI generado en GitHub Actions, y un protocolo de federación con mensajes JSON firmados con Ed25519."
 [[projects.products]]
 name = "FarmaciaCompare"
+repo = "FarmaciaCompare"
 state = "Hoy fuera de línea"
 tone = "off"
 made = "Google Cloud"
 text = "Comparador de precios de farmacias chilenas. Scrapers en Python sobre Cloud Run Jobs con Cloud Scheduler, y una API en NestJS sobre Cloud Run con Cloud SQL."
 
+[[projects.products]]
+name = "portero"
+repo = "portero"
+state = "En laboratorio"
+tone = "off"
+made = "Go"
+text = "Control de acceso para condominios: una API en Go, una app de guardia en Kotlin e invitaciones por QR. No está en producción."
+[[projects.products]]
+name = "prescribo"
+repo = "prescribo"
+state = "Prototipo"
+tone = "off"
+made = "TypeScript"
+text = "Recetas, órdenes médicas y certificados digitales para Chile. Solo datos de demostración."
+[[projects.products]]
+name = "GeoAgent-App"
+repo = "GeoAgent-App"
+state = "Código abierto"
+tone = "off"
+made = "TypeScript"
+text = "Captura de datos de geología en terreno: una app Android en Kotlin y una app web y de escritorio en Next.js, sincronizadas con Firebase y Supabase."
+[[projects.products]]
+name = "portafolio-3d"
+repo = "portafolio-3d"
+state = "Código abierto"
+tone = "off"
+made = "HTML"
+text = "Un recorrido interactivo en three.js por 22 escalas, desde una red cristalina de silicio hasta una flota de agentes de IA."
+[[projects.products]]
+name = "ChileArrienda"
+repo = "ChileArrienda"
+state = "Prototipo inicial"
+tone = "off"
+made = "TypeScript"
+text = "Una plataforma de arriendo para Chile: un monolito modular en Rust con una web en Next.js. No está en producción."
+
+[[projects.aporte]]
+repo = "suelovivo"
+made = "Rust"
+text = "Cuánto se mueve el suelo bajo tu ciudad, medido desde la órbita."
+[[projects.aporte]]
+repo = "abrigo"
+made = "Rust"
+text = "Por dónde pierde calor tu casa y qué arreglar primero."
+[[projects.aporte]]
+repo = "cauce"
+made = "Rust"
+text = "Qué quebradas y ríos se activan con la lluvia que viene."
+
 [[projects.more]]
 repo = "agentic-rag-research"
+made = "Python"
 text = "Un agente de investigación que planifica, recupera y critica con un presupuesto de pasos, con trazas."
 [[projects.more]]
 repo = "multi-agent-orchestration"
+made = "Python"
 text = "Roles explícitos, un presupuesto de traspasos y un modo degradado con tipos."
 [[projects.more]]
 repo = "repomind"
+made = "Python"
 text = "Preguntas sobre código con fragmentos cortados según el AST y citas `ruta:línea`."
 [[projects.more]]
 repo = "ai-platform"
+made = "Python"
 text = "Una pasarela con autenticación, límites de tasa, proxy por prefijo y estado agregado."
-[[projects.more]]
-repo = "portero"
-text = "Control de acceso para condominios: una API en Go, una app para guardias en Kotlin e invitaciones con QR. En etapa de laboratorio."
 
 [fleet]
 h = "El sistema donde trabajan mis agentes"

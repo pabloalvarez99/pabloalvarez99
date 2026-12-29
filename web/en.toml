@@ -163,6 +163,9 @@ open = "Open source"
 products_h = "Products"
 more_h = "More public repositories"
 more_p = "Small systems that show retrieval, control flow and evals. The Python ones run offline by default, with no API key."
+aporte_h = "New: Aporte series"
+aporte_p = "Civic and climate tools, MIT licensed."
+agents_h = "AI agents & infra"
 
 [projects.pirca]
 lead = "A transactional shell for AI agents."
@@ -219,26 +222,77 @@ made = "Rust"
 text = "An offline-first ERP and point of sale for Chilean small businesses. An axum API with embedded SurrealDB, a Windows service with an MSI installer built in GitHub Actions, and a federation protocol whose JSON envelopes are signed with Ed25519."
 [[projects.products]]
 name = "FarmaciaCompare"
+repo = "FarmaciaCompare"
 state = "Now offline"
 tone = "off"
 made = "Google Cloud"
 text = "Price comparison for Chilean pharmacies. Python scrapers on Cloud Run Jobs with Cloud Scheduler, and a NestJS API on Cloud Run with Cloud SQL."
 
+[[projects.products]]
+name = "portero"
+repo = "portero"
+state = "Lab stage"
+tone = "off"
+made = "Go"
+text = "Access control for condos: a Go API, a Kotlin guard app and QR invitations. Not in production."
+[[projects.products]]
+name = "prescribo"
+repo = "prescribo"
+state = "Prototype"
+tone = "off"
+made = "TypeScript"
+text = "Digital prescriptions, medical orders and certificates for Chile. Demo data only."
+[[projects.products]]
+name = "GeoAgent-App"
+repo = "GeoAgent-App"
+state = "Open source"
+tone = "off"
+made = "TypeScript"
+text = "Field geology data capture: a Kotlin Android app and a Next.js web and desktop app, synced through Firebase and Supabase."
+[[projects.products]]
+name = "portafolio-3d"
+repo = "portafolio-3d"
+state = "Open source"
+tone = "off"
+made = "HTML"
+text = "An interactive three.js walkthrough in 22 scales, from a silicon crystal lattice to a fleet of AI agents."
+[[projects.products]]
+name = "ChileArrienda"
+repo = "ChileArrienda"
+state = "Early prototype"
+tone = "off"
+made = "TypeScript"
+text = "A rental platform for Chile: a Rust modular monolith with a Next.js web app. Not in production."
+
+[[projects.aporte]]
+repo = "suelovivo"
+made = "Rust"
+text = "How much the ground under your city is moving, measured from orbit."
+[[projects.aporte]]
+repo = "abrigo"
+made = "Rust"
+text = "Where your home loses its heat, and what to fix first."
+[[projects.aporte]]
+repo = "cauce"
+made = "Rust"
+text = "Which ravines and rivers wake up with the coming rain."
+
 [[projects.more]]
 repo = "agentic-rag-research"
+made = "Python"
 text = "A research agent that plans, retrieves and critiques under a step budget, with traces."
 [[projects.more]]
 repo = "multi-agent-orchestration"
+made = "Python"
 text = "Explicit roles, a handoff budget and a typed degraded mode."
 [[projects.more]]
 repo = "repomind"
+made = "Python"
 text = "Code Q&A over AST-aware chunks, with `path:line` citations."
 [[projects.more]]
 repo = "ai-platform"
+made = "Python"
 text = "A gateway with auth, rate limits, prefix proxying and aggregate status."
-[[projects.more]]
-repo = "portero"
-text = "Access control for condos: a Go API, a Kotlin guard app and QR invitations. Lab stage."
 
 [fleet]
 h = "The system my coding agents work inside"

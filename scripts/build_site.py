@@ -251,13 +251,20 @@ class Pagina:
             for f, color in zip(P["featured"], ("agents", "data"))
         )
         productos = "".join(
-            f'<li><div><h4>{esc(f["name"])}</h4><p class="made">{self.estado(f)}<span>{esc(f["made"])}</span></p></div><p>{self.t(f["text"])}</p></li>'
+            f'<li><div><h4>{self.repo(f["repo"], f["name"]) if "repo" in f else esc(f["name"])}</h4><p class="made">{self.estado(f)}<span>{esc(f["made"])}</span></p></div><p>{self.t(f["text"])}</p></li>'
             for f in P["products"]
         )
-        otros = "".join(f'<li>{self.repo(f["repo"])}<p>{self.t(f["text"])}</p></li>' for f in P["more"])
+        fichas = lambda filas: "".join(
+            f'<li>{self.repo(f["repo"])}<p class="made">{esc(f["made"])}</p><p>{self.t(f["text"])}</p></li>' for f in filas
+        )
+        aporte, otros = fichas(P["aporte"]), fichas(P["more"])
         return f"""<section id="projects" class="wrap">
 <h2>{self.t(P["h"])}</h2>
 <p class="lead">{self.t(P["p"])}</p>
+<h3>{self.t(P["aporte_h"])}</h3>
+<p>{self.t(P["aporte_p"])}</p>
+<ul class="repos">{aporte}</ul>
+<h3>{self.t(P["agents_h"])}</h3>
 <div class="cards">
 <article id="pirca" class="card big glass" style="--c:var(--tools)"><div><h3>{self.repo("pirca")}</h3>{hecho(K)}
 <p class="say">{self.t(K["lead"])}</p><p>{self.t(K["text"])}</p></div>
@@ -265,11 +272,11 @@ class Pagina:
 {self.plegable(K["how"], self.piezas(K["rows"]) + f"<p>{self.t(K['more'])}</p>")}</article>
 {destacados}
 </div>
-<h3>{self.t(P["products_h"])}</h3>
-<ul class="products">{productos}</ul>
 <h3>{self.t(P["more_h"])}</h3>
 <p>{self.t(P["more_p"])}</p>
 <ul class="repos">{otros}</ul>
+<h3>{self.t(P["products_h"])}</h3>
+<ul class="products">{productos}</ul>
 </section>"""
 
     # ---------------------------------------------------------------- orquestación
