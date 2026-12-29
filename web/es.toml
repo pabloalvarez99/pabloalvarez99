@@ -1,8 +1,8 @@
 # Texto de la página en español. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/. `código`, **negrita**, [texto](enlace). Debe tener las mismas claves que en.toml.
 
-title = "Pablo Figueroa Álvarez, AI & Infrastructure Engineer en SAFEDIPRO"
-description = "Construyo agentes LLM y opero la infraestructura que los sostiene en SAFEDIPRO (Safety Circle). Desarrollo con IA desde 2021. También control de acceso, CCTV y redes."
+title = "Pablo Figueroa Álvarez · AI Engineer · LLM agents, RAG & ML infrastructure"
+description = "AI Engineer · LLM agents, RAG & ML infrastructure. AI & Infrastructure Engineer en SAFEDIPRO (Safety Circle), Chile. Desarrollando con IA desde 2021."
 skip = "Saltar al contenido"
 other = "English"
 menu = "Menú"
@@ -23,8 +23,8 @@ contact = "Contacto"
 job = "AI & Infrastructure Engineer"
 org = "SAFEDIPRO (Safety Circle)"
 at = "en"
-lead = "Desarrollo con IA desde 2021, ya son más de 5 años. Construyo agentes y los sistemas que los sostienen: herramientas, apps, datos y servidores, hasta el control de acceso, el CCTV y las redes de edificios y comunidades."
-card = "Desarrollo con IA desde 2021. Agentes, infraestructura, control de acceso, CCTV y redes."  # en la imagen para compartir
+lead = "AI Engineer · LLM agents, RAG & ML infrastructure. Desarrollo con IA desde 2021: agentes y los sistemas que los sostienen, desde las herramientas y la recuperación hasta los datos, los servidores y las entregas."
+card = "AI Engineer · LLM agents, RAG & ML infrastructure. Desarrollando con IA desde 2021."
 email = "Escríbeme"
 cv = "Descargar CV"
 linkedin = "LinkedIn"
@@ -601,23 +601,23 @@ h = "Habilidades"
 [[skills.rows]]
 floor = "agents"
 name = "IA y agentes LLM"
-text = "SDK de Anthropic, tool use, servidores MCP propios, herramientas generadas desde OpenAPI 3.1, evaluaciones en la CI, modo sombra, resguardos, orquestación multiagente, RAG, ecosistema de Hugging Face, inferencia local y autoalojada"
+text = "SDK de Anthropic, tool use, MCP, orquestación multiagente, RAG con recuperación híbrida y reranking, evaluaciones, Hugging Face (sentence-transformers)"
 [[skills.rows]]
 floor = "tools"
 name = "Lenguajes"
-text = "Python, TypeScript y Node.js, React y Electron, Go, Rust, Bash, SQL, Kotlin, Swift"
+text = "Python, TypeScript, Rust, Go, Kotlin"
 [[skills.rows]]
 floor = "data"
 name = "Datos y backend"
-text = "PostgreSQL y PostGIS, Redis, MinIO (S3), SQLite FTS5, DuckDB, Express, Next.js, API REST con OpenAPI"
+text = "FastAPI, NestJS, Node.js, Next.js, React, Electron, Three.js, PostgreSQL, Supabase, Qdrant"
 [[skills.rows]]
 floor = "infra"
 name = "DevOps e infraestructura"
-text = "Linux, Docker Compose, GitHub Actions con runners propios, CI/CD con respaldos verificados y rollback automático, Hetzner Cloud, Google Cloud, Vercel, Caddy, nginx, Tailscale, systemd"
+text = "Linux, Docker, GitHub Actions, Google Cloud (Cloud Run), AWS, Vercel, Cloudflare, Hetzner, Playwright"
 [[skills.rows]]
 floor = "doors"
 name = "Seguridad física y redes"
-text = "Sistemas de control de acceso, CCTV y videovigilancia, redes para edificios y comunidades"
+text = "Redes, control de acceso y CCTV"
 [[skills.rows]]
 floor = "apps"
 name = "Seguridad de software"

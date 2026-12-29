@@ -1,8 +1,8 @@
 # Texto de la página en inglés. Las {marcas} las llena scripts/build_site.py desde metrics.json
 # y data/. `código`, **negrita**, [texto](enlace). Debe tener las mismas claves que es.toml.
 
-title = "Pablo Figueroa Álvarez, AI & Infrastructure Engineer at SAFEDIPRO"
-description = "I build LLM agents and run the infrastructure under them at SAFEDIPRO (Safety Circle). Developing with AI since 2021. Access control, CCTV and networks too."
+title = "Pablo Figueroa Álvarez · AI Engineer · LLM agents, RAG & ML infrastructure"
+description = "AI Engineer · LLM agents, RAG & ML infrastructure. AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle), Chile. Building with AI since 2021."
 skip = "Skip to content"
 other = "Español"
 menu = "Menu"
@@ -23,8 +23,8 @@ contact = "Contact"
 job = "AI & Infrastructure Engineer"
 org = "SAFEDIPRO (Safety Circle)"
 at = "at"
-lead = "I have been developing with AI since 2021, 5+ years now. I build agents and the systems under them: tools, apps, data and servers, down to access control, CCTV and networks for buildings and communities."
-card = "Developing with AI since 2021. Agents, infrastructure, access control, CCTV and networks."  # en la imagen para compartir
+lead = "AI Engineer · LLM agents, RAG & ML infrastructure. Building with AI since 2021: agents and the systems under them, from tool contracts and retrieval to data, servers and delivery."
+card = "AI Engineer · LLM agents, RAG & ML infrastructure. Building with AI since 2021."  # en la imagen para compartir
 email = "Email me"
 cv = "Download CV"
 linkedin = "LinkedIn"
@@ -601,23 +601,23 @@ h = "Skills"
 [[skills.rows]]
 floor = "agents"
 name = "AI and LLM agents"
-text = "Anthropic SDK, tool use, custom MCP servers, tools generated from OpenAPI 3.1, evals in CI, shadow mode, guardrails, multi-agent orchestration, RAG, Hugging Face ecosystem, local and self-hosted inference"
+text = "Anthropic SDK, tool use, MCP, multi-agent orchestration, RAG with hybrid retrieval and reranking, evals, Hugging Face (sentence-transformers)"
 [[skills.rows]]
 floor = "tools"
 name = "Languages"
-text = "Python, TypeScript and Node.js, React and Electron, Go, Rust, Bash, SQL, Kotlin, Swift"
+text = "Python, TypeScript, Rust, Go, Kotlin"
 [[skills.rows]]
 floor = "data"
 name = "Data and backend"
-text = "PostgreSQL and PostGIS, Redis, MinIO (S3), SQLite FTS5, DuckDB, Express, Next.js, REST APIs with OpenAPI"
+text = "FastAPI, NestJS, Node.js, Next.js, React, Electron, Three.js, PostgreSQL, Supabase, Qdrant"
 [[skills.rows]]
 floor = "infra"
 name = "DevOps and infrastructure"
-text = "Linux, Docker Compose, GitHub Actions with self-hosted runners, CI/CD with verified backups and automatic rollback, Hetzner Cloud, Google Cloud, Vercel, Caddy, nginx, Tailscale, systemd"
+text = "Linux, Docker, GitHub Actions, Google Cloud (Cloud Run), AWS, Vercel, Cloudflare, Hetzner, Playwright"
 [[skills.rows]]
 floor = "doors"
 name = "Physical security and networks"
-text = "Access control systems, CCTV and video surveillance, networks for buildings and communities"
+text = "Networking, access control and CCTV"
 [[skills.rows]]
 floor = "apps"
 name = "Software security"

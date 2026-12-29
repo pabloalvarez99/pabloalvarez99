@@ -1,12 +1,13 @@
 # Pablo Figueroa Álvarez
 
-**AI Engineer** · AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle) · Full-Stack TypeScript · DevOps & Platform (secondary)
+**AI Engineer · LLM agents, RAG & ML infrastructure**
+AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle), Chile
 
 Coquimbo, Chile · [Website](https://pablofigueroa.vercel.app/) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [Español](https://pablofigueroa.vercel.app/es/)
 
-I build production LLM agents, tool-calling systems and the multi-agent workflows behind them. I have been **developing with AI since 2021 (5+ years)** and building **TypeScript full-stack** applications for **2+ years**, first as a freelance software and AI engineer and now at **SAFEDIPRO (Safety Circle)**.
+I design and run LLM agent systems end to end: tool contracts, permissions, retrieval, evals and the infrastructure underneath. **Building with AI since 2021 (5+ years)**, with **2+ years** of TypeScript full-stack.
 
-Open to **AI Engineer** roles (and AI Infrastructure or Full-Stack AI secondarily) — remote worldwide, or hybrid/on-site in Santiago, Chile.
+Based in Coquimbo and Santiago, Chile. Open to **AI Engineer** roles, remote or hybrid.
 
 ## SAFEDIPRO (Safety Circle)
 
@@ -98,12 +99,12 @@ Four companion `v1.0.0` systems run offline by default with deterministic compon
 
 | Area | Technologies |
 | --- | --- |
-| **AI & LLM agents** | Anthropic SDK, tool use, custom MCP servers, OpenAPI 3.1 → tool generation, CI evals, shadow mode, guardrails (per-role tools, RLS, redaction), multi-agent orchestration, RAG, Hugging Face ecosystem, local/self-hosted inference |
-| **Languages** | Python, TypeScript / Node.js, Go, Rust, Bash, SQL, Kotlin, Swift |
-| **Backend, web & data** | FastAPI, Next.js, React, Electron, Express, PostgreSQL + PostGIS, Redis, Supabase, MinIO (S3), SQLite FTS5, DuckDB, REST / OpenAPI |
-| **DevOps & infra (secondary)** | Linux, Docker Compose, GitHub Actions (self-hosted runners), CI/CD with verified backups and rollback, Hetzner Cloud, Google Cloud, Vercel, Caddy, nginx, Tailscale, systemd |
-| **Physical security & networks** | Access control systems, CCTV / video surveillance, networks for buildings and communities |
-| **Security** | Linux namespaces, seccomp, Landlock, gitleaks, argon2id, JWT, Ed25519 |
+| **LLM systems** | Anthropic SDK, tool use, MCP, multi-agent orchestration, RAG with hybrid retrieval and reranking, evals, Hugging Face (sentence-transformers) |
+| **Languages** | Python, TypeScript, Rust, Go, Kotlin |
+| **Backend & web** | FastAPI, NestJS, Node.js, Next.js, React, Electron, Three.js |
+| **Infrastructure** | Linux, Docker, GitHub Actions, Google Cloud (Cloud Run), AWS, Vercel, Cloudflare, Hetzner |
+| **Data & testing** | PostgreSQL, Supabase, Qdrant, Playwright |
+| **Networks & physical security** | Networking, access control and CCTV |
 
 ## Education & languages
 
