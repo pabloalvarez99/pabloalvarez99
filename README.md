@@ -60,6 +60,8 @@ Civic and climate tools, MIT licensed.
 - **[suelovivo](https://github.com/pabloalvarez99/suelovivo)** (Rust) — How much the ground under your city is moving, measured from orbit.
 - **[abrigo](https://github.com/pabloalvarez99/abrigo)** (Rust) — Where your home loses its heat, and what to fix first.
 - **[cauce](https://github.com/pabloalvarez99/cauce)** (Rust) — Which ravines and rivers wake up with the coming rain.
+- **[bruma](https://github.com/pabloalvarez99/bruma)** (Rust) — Neighbourhood smoke and PM2.5 in Temuco, mapped, with its limits stated.
+- **[riegocero](https://github.com/pabloalvarez99/riegocero)** (Rust) — How much to water your plot today. No sensors.
 
 ### AI agents & infra
 
