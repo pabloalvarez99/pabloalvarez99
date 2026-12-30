@@ -89,7 +89,8 @@ Four companion `v1.0.0` systems run offline by default with deterministic compon
 ### Products
 
 - **[Tu Farmacia](https://tu-farmacia.cl)** — Production online pharmacy built with TypeScript / Next.js on Vercel, Supabase, PostgreSQL on Google Cloud SQL, Firebase and Transbank Webpay Plus.
-- **pharma-server** ([releases](https://github.com/pabloalvarez99/pharma-server-releases)) — Offline-first ERP and point of sale in Rust (private source): axum API, embedded SurrealDB, Windows MSI installer built in GitHub Actions, and Ed25519-signed federation envelopes.
+- **[RutBusiness](https://github.com/pabloalvarez99/rutbusiness)** (Rust) — Offline-first ERP and point of sale for Chilean small businesses: axum API, embedded SurrealDB, web, desktop and Android clients, and Ed25519-signed federation envelopes. Prototype.
+- **[getfactura](https://github.com/pabloalvarez99/getfactura)** (Rust) — Invoices on your own computer: a free, local-first program and API for Chilean small businesses. Prototype; it does not send to the tax authority (SII) yet.
 - **[FarmaciaCompare](https://github.com/pabloalvarez99/FarmaciaCompare)** (Python) — Chilean pharmacy price comparison on Google Cloud: Python scrapers on Cloud Run Jobs, NestJS API on Cloud Run / Cloud SQL, Next.js web (now offline).
 - **[portero](https://github.com/pabloalvarez99/portero)** (Go) — Lab-stage condo access-control system: Go API, Kotlin Android guard app and edge service with QR invites.
 - **[prescribo](https://github.com/pabloalvarez99/prescribo)** (TypeScript) — Prototype for digital prescriptions, medical orders and certificates in Chile. Demo data only.
