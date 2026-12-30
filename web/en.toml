@@ -276,6 +276,14 @@ text = "Where your home loses its heat, and what to fix first."
 repo = "cauce"
 made = "Rust"
 text = "Which ravines and rivers wake up with the coming rain."
+[[projects.aporte]]
+repo = "bruma"
+made = "Rust"
+text = "Neighbourhood smoke and PM2.5 in Temuco, mapped, with its limits stated."
+[[projects.aporte]]
+repo = "riegocero"
+made = "Rust"
+text = "How much to water your plot today. No sensors."
 
 [[projects.more]]
 repo = "agentic-rag-research"

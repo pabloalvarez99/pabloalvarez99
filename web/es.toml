@@ -276,6 +276,14 @@ text = "Por dónde pierde calor tu casa y qué arreglar primero."
 repo = "cauce"
 made = "Rust"
 text = "Qué quebradas y ríos se activan con la lluvia que viene."
+[[projects.aporte]]
+repo = "bruma"
+made = "Rust"
+text = "Humo y PM2.5 en los barrios de Temuco, en un mapa que dice sus límites."
+[[projects.aporte]]
+repo = "riegocero"
+made = "Rust"
+text = "Cuánto regar hoy tu parcela, sin sensores."
 
 [[projects.more]]
 repo = "agentic-rag-research"
