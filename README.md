@@ -1,118 +1,59 @@
-# Pablo Figueroa Álvarez
-
-**AI Engineer · LLM agents, RAG & ML infrastructure**
-AI & Infrastructure Engineer at SAFEDIPRO (Safety Circle), Chile
-
-Coquimbo, Chile · [Website](https://pablofigueroa.vercel.app/) · [CV (PDF)](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [pablobfa1999@gmail.com](mailto:pablobfa1999@gmail.com) · [Español](https://pablofigueroa.vercel.app/es/)
-
-I design and run LLM agent systems end to end: tool contracts, permissions, retrieval, evals and the infrastructure underneath. **Building with AI since 2021 (5+ years)**, with **2+ years** of TypeScript full-stack.
-
-Based in Coquimbo and Santiago, Chile. Open to **AI Engineer** roles, remote or hybrid.
-
-## SAFEDIPRO CTO (https://safedipro.com/)
-
-| Area | What I build and run |
-| --- | --- |
-| **AI agents & evals** | LLM agents with tool use on the Anthropic SDK. Per-role tool permissions, restricted PostgreSQL role with per-tenant Row-Level Security, and a redaction layer before data reaches the model provider. Evals run in CI, with staged rollouts (`off`, `shadow`, `on`). |
-| **MCP & agent tools** | A Go CLI and MCP server generating 100+ agent tools from an OpenAPI 3.1 contract. CI fails if code drifts from the contract. |
-| **Infrastructure (secondary)** | Hetzner Cloud, Linux, Docker Compose, PostgreSQL/PostGIS, Redis, Caddy/nginx, private networks with Tailscale, and GitHub Actions on self-hosted runners. Verified backups and automatic rollback. |
-| **Mobile & web** | Native Android app in Kotlin (published on Google Play), native iOS app **Mando** (Swift/SwiftUI, final stages before launch), and web apps in TypeScript / Next.js. |
-| **Physical security & networks** | Hands-on experience with access control, CCTV / video surveillance and networks for buildings and communities. |
-
-The product repository is private because it runs a live operation; I can walk through the architecture and tooling in an interview.
-
-## Multi-agent engineering: `SCG/orch`
-
-I designed, built and operate `SCG/orch`, a custom orchestration system that runs a fleet of AI coding agents (Claude Code, Codex, Grok Bot and others) in isolated git worktrees. Agents write most of the code; I engineer the control plane around them — task assignment, independent verification, shared memory and cost tracking. The agent that writes a change never approves it.
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/route-dark.svg">
-  <img src="assets/route-light.svg" width="100%" alt="Eight checkpoints on a closed round: brief, agent, pull request, CI, verify, merge train, release gate, production. A failure found in production comes back as a brief with a failing test.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Pablo Figueroa Álvarez, AI Engineer: LLM agents, RAG and ML infrastructure">
 </picture>
 
-| Component | Role |
+I build AI agents that work safely with real company data, and I run the systems behind them.
+
+CTO at [SAFEDIPRO](https://safedipro.com/) · Chile · Building with AI since 2021
+
+[Website](https://pablofigueroa.vercel.app/) · [CV](https://pablofigueroa.vercel.app/cv/Pablo-Figueroa-Alvarez-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) · [Español](https://pablofigueroa.vercel.app/es/)
+
+## Selected work
+
+### [cauce](https://github.com/pabloalvarez99/cauce)
+
+Shows which rivers and ravines run near a town, and tests a flood model against real past floods. It is not a hazard warning, and [the test it failed](https://github.com/pabloalvarez99/cauce#the-test-it-failed) comes first in its README. `Rust` `WebAssembly` `TypeScript`
+
+<img src="assets/cauce-town.png" width="440" alt="cauce showing Chañaral: official and computed watercourses over contour lines and census blocks, with the caveat that the line may be off">
+
+### [pirca](https://github.com/pabloalvarez99/pirca)
+
+Lets an AI agent run a command without touching your real files until you approve the result. `Rust` `Linux namespaces` `seccomp` `Landlock`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pirca-dark.svg">
+  <img src="assets/pirca-light.svg" width="600" alt="Terminal session: pirca runs rm -rf inside a workspace, the real files stay, and pirca undo reverts the step">
+</picture>
+
+### [production-rag](https://github.com/pabloalvarez99/production-rag)
+
+Answers questions from your documents, cites the passages it used, and refuses when the evidence is missing. `Python` `FastAPI` `Qdrant`
+
+<img src="assets/rag-refusal.png" width="600" alt="production-rag refusing to answer a question its documents do not support">
+
+<sub>A refusal in the free demo mode, which uses a fake model and no API key.</sub>
+
+## Tools for people
+
+Five open projects about water, air, heat and ground in Chile.
+
+| Project | The question it looks at |
 | --- | --- |
-| `fila` | Task queue assigning work to agents. |
-| `ws-sync` | Keeps agent git worktrees in sync. |
-| `app_entrega` | Automated delivery pipelines for the apps. |
-| `e2e-loop` | Playwright end-to-end verification loops on an isolated network. |
-| `claude-spend` | Token and spend tracking. |
-| `dash` | Fleet-wide monitoring dashboard. |
-| `cb` | Shared fleet memory: Python CLI over a git-versioned Markdown vault indexed with SQLite FTS5 and ranked with BM25. |
-| CI | GitHub Actions on self-hosted runners. |
+| [cauce](https://github.com/pabloalvarez99/cauce) | Which watercourses pass near my town? |
+| [bruma](https://github.com/pabloalvarez99/bruma) | What do I do about wood smoke in Temuco tonight? |
+| [abrigo](https://github.com/pabloalvarez99/abrigo) | Where does my home lose its heat? |
+| [riegocero](https://github.com/pabloalvarez99/riegocero) | How much should I water today? |
+| [suelovivo](https://github.com/pabloalvarez99/suelovivo) | How much is the ground under my city moving? The viewer shows a simulation for now. |
 
-Measured on 2026-12-07 on the private product repository:
+Each README states its limits. Read them before relying on any of these.
 
-| Metric | Count | How it was counted |
-| --- | ---: | --- |
-| Pull requests merged | 2,794&nbsp;in&nbsp;82&nbsp;days | GitHub API since the first PR on 2026-09-16 (excludes 836 merge-train PRs). |
-| Median PR open-to-merge time | 7&nbsp;h | GitHub API over the same 2,794 PRs. |
-| CI runs | 16,156 | GitHub Actions API. |
-| Self-hosted runners | 23&nbsp;on&nbsp;5&nbsp;machines | GitHub Actions runners API. |
-| Agent sessions | 7,694 | Claude Code transcripts on the workstation (30-day retention). |
+## How I work
 
-## Open source
+I run several coding agents in parallel, each in its own git worktree. The one that writes a change never approves it: another agent reads it and CI has to pass. The launch, ownership and memory scripts are public in [agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit).
 
-### New: Aporte series
+On the private SAFEDIPRO repository, measured on 2026-12-07: 2,794 pull requests merged in 82 days (GitHub API, merge-train PRs excluded).
 
-Civic and climate tools, MIT licensed.
+## Contact
 
-- **[suelovivo](https://github.com/pabloalvarez99/suelovivo)** (Rust) — How much the ground under your city is moving, measured from orbit.
-- **[abrigo](https://github.com/pabloalvarez99/abrigo)** (Rust) — Where your home loses its heat, and what to fix first.
-- **[cauce](https://github.com/pabloalvarez99/cauce)** (Rust) — Which ravines and rivers wake up with the coming rain.
-- **[bruma](https://github.com/pabloalvarez99/bruma)** (Rust) — Neighbourhood smoke and PM2.5 in Temuco, mapped, with its limits stated.
-- **[riegocero](https://github.com/pabloalvarez99/riegocero)** (Rust) — How much to water your plot today. No sensors.
-
-### AI agents & infra
-
-| Project | What it is | Stack |
-| --- | --- | --- |
-| **[pirca](https://github.com/pabloalvarez99/pirca)** | Transactional shell for AI agents. Every command runs in a Linux kernel jail over a copy-on-write view; inspect, undo, fork or retry steps — nothing touches real files until commit. | Rust, Linux namespaces, seccomp, Landlock, MCP |
-| **[agent-fleet-kit](https://github.com/pabloalvarez99/agent-fleet-kit)** | Deterministic scripts extracted from `SCG/orch` (launch, PR ownership, CI watchdog, shared memory) with tests. No script calls a model. | Bash, Python, SQLite, `gh`, `jq` |
-| **[production-rag](https://github.com/pabloalvarez99/production-rag)** | Document Q&A that cites sources and refuses to answer without evidence. Hybrid retrieval (dense + BM25 + RRF), reranking and offline evals. | Python, FastAPI, Qdrant |
-
-```console
-$ pirca exec 'rm -rf *; ls | wc -l'
-0
-pirca: step 1 exited 0 after 57ms, deleted 2 paths. /home/you/code/app is untouched.
-$ pirca undo
-main moved from step 1 to step 0. A commit would write nothing.
-```
-
-Four companion `v1.0.0` systems run offline by default with deterministic components to demonstrate control flow, budgets, observability and evals:
-
-- **[ai-platform](https://github.com/pabloalvarez99/ai-platform)** (Python) — API gateway for AI services (auth, rate limits, prefix proxying, aggregate status).
-- **[multi-agent-orchestration](https://github.com/pabloalvarez99/multi-agent-orchestration)** (Python) — Multi-agent orchestrator with explicit roles, handoff budgets, typed degraded mode and auditable traces.
-- **[agentic-rag-research](https://github.com/pabloalvarez99/agentic-rag-research)** (Python) — Research agent that plans, retrieves and critiques under a step budget, with cited reports and evals.
-- **[repomind](https://github.com/pabloalvarez99/repomind)** (Python) — Code Q&A over AST-aware chunks with `path:line` citations.
-
-### Products
-
-- **[Tu Farmacia](https://tu-farmacia.cl)** — Production online pharmacy built with TypeScript / Next.js on Vercel, Supabase, PostgreSQL on Google Cloud SQL, Firebase and Transbank Webpay Plus.
-- **[RutBusiness](https://github.com/pabloalvarez99/rutbusiness)** (Rust) — Offline-first ERP and point of sale for Chilean small businesses: axum API, embedded SurrealDB, web, desktop and Android clients, and Ed25519-signed federation envelopes. Prototype.
-- **[getfactura](https://github.com/pabloalvarez99/getfactura)** (Rust) — Invoices on your own computer: a free, local-first program and API for Chilean small businesses. Prototype; it does not send to the tax authority (SII) yet.
-- **[FarmaciaCompare](https://github.com/pabloalvarez99/FarmaciaCompare)** (Python) — Chilean pharmacy price comparison on Google Cloud: Python scrapers on Cloud Run Jobs, NestJS API on Cloud Run / Cloud SQL, Next.js web (now offline).
-- **[portero](https://github.com/pabloalvarez99/portero)** (Go) — Lab-stage condo access-control system: Go API, Kotlin Android guard app and edge service with QR invites.
-- **[prescribo](https://github.com/pabloalvarez99/prescribo)** (TypeScript) — Prototype for digital prescriptions, medical orders and certificates in Chile. Demo data only.
-- **[GeoAgent-App](https://github.com/pabloalvarez99/GeoAgent-App)** (TypeScript) — Field geology data capture: Kotlin Android app, Next.js web and desktop app, synced through Firebase and Supabase.
-- **[portafolio-3d](https://github.com/pabloalvarez99/portafolio-3d)** (HTML) — Interactive three.js walkthrough in 22 scales, from a silicon crystal lattice to a fleet of AI agents.
-- **[ChileArrienda](https://github.com/pabloalvarez99/ChileArrienda)** (TypeScript) — Early prototype of a rental platform for Chile: Rust modular monolith with a Next.js web app. Not in production.
-
-## Skills
-
-| Area | Technologies |
-| --- | --- |
-| **LLM systems** | Anthropic SDK, tool use, MCP, multi-agent orchestration, RAG with hybrid retrieval and reranking, evals, Hugging Face (sentence-transformers) |
-| **Languages** | Python, TypeScript, Rust, Go, Kotlin |
-| **Backend & web** | FastAPI, NestJS, Node.js, Next.js, React, Electron, Three.js |
-| **Infrastructure** | Linux, Docker, GitHub Actions, Google Cloud (Cloud Run), AWS, Vercel, Cloudflare, Hetzner |
-| **Data & testing** | PostgreSQL, Supabase, Qdrant, Playwright |
-| **Networks & physical security** | Networking, access control and CCTV |
-
-## Education & languages
-
-Information Technology Engineering (*Ingeniería en Tecnologías de la Información*, ITI) — Universidad Católica del Norte (UCN), Coquimbo, Chile. Started 2023 (4th year, in progress).
-
-Spanish: native · English: native / bilingual
-
-<sub>The graphic is set in PFA Text and PFA Mono, subsets of iA Writer Quattro S and iA Writer Mono S, used under the <a href="assets/OFL.txt">SIL Open Font License</a>.</sub>
+I'm open to AI Engineer roles: remote anywhere, or hybrid and on-site in Santiago. Write to me on [LinkedIn](https://www.linkedin.com/in/pablo-figueroa-alvarez) or through [my website](https://pablofigueroa.vercel.app/).

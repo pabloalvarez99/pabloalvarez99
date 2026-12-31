@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 600 240" role="img" aria-label="Pablo Figueroa Álvarez, AI Engineer: LLM agents, RAG and ML infrastructure">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071827"/><stop offset="1" stop-color="#113049"/></linearGradient><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff8f7a"/></linearGradient><clipPath id="r"><rect width="600" height="240" rx="14"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="600" height="240" fill="url(#s)"/><circle cx="500" cy="196" r="64" fill="url(#o)"/>
+<path d="M0 214 L110 188 L210 212 L320 182 L430 210 L515 176 L600 204 V240 H0Z" fill="#1d4363"/>
+<path d="M0 232 L140 210 L270 232 L400 214 L500 230 L600 216 V240 H0Z" fill="#071827"/></g>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#f3f8fc"><text x="36" y="76" font-size="42" font-weight="800">Pablo Figueroa Álvarez</text>
+<text x="36" y="120" font-size="24" font-weight="700" fill="#ffc46b">AI Engineer</text>
+<text x="36" y="152" font-size="21" fill="#c3d5e3">LLM agents, RAG &amp; ML infrastructure</text></g></svg>
