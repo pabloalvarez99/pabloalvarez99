@@ -9,7 +9,7 @@ I design and run LLM agent systems end to end: tool contracts, permissions, retr
 
 Based in Coquimbo and Santiago, Chile. Open to **AI Engineer** roles, remote or hybrid.
 
-## SAFEDIPRO (Safety Circle)
+## SAFEDIPRO CTO (https://safedipro.com/)
 
 | Area | What I build and run |
 | --- | --- |
